@@ -1,0 +1,1540 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Steady Calendar 0.6.4\n"
+"POT-Creation-Date: 2026-10-28 21:52+0000\n"
+"PO-Revision-Date: 2026-10-28 21:52+0000\n"
+"Language-Team: Hungarian\n"
+"Language: hu_HU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: steady-calendar\n"
+
+msgid "Every 15 minutes (Steady Calendar)"
+msgstr "15 percenként (Steady Calendar)"
+
+msgid "Another sync is already running. Try again in a minute."
+msgstr "Már fut egy másik szinkronizálás. Próbálja újra egy perc múlva."
+
+msgid "Google did not return a sync token."
+msgstr "A Google nem küldött szinkronizálási tokent."
+
+msgid "Could not save events to the database."
+msgstr "Nem sikerült menteni az eseményeket az adatbázisba."
+
+msgid ""
+"Google says this calendar no longer exists or is no longer shared with this "
+"account. Click “Refresh calendar list”."
+msgstr ""
+"A Google szerint ez a naptár már nem létezik, vagy már nincs megosztva ezzel"
+" a fiókkal. Kattintson a „Naptárlista frissítése” gombra."
+
+msgid "Steady Calendar"
+msgstr "Steady Calendar"
+
+msgid "Copied"
+msgstr "Másolva"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid ""
+"The connection attempt expired or did not start from this site. Please click"
+" “Connect” again."
+msgstr ""
+"A csatlakozási kísérlet lejárt, vagy nem erről a webhelyről indult. "
+"Kattintson újra a „Csatlakoztatás” gombra."
+
+msgid "Connection cancelled on the Google screen. Nothing was changed."
+msgstr ""
+"A csatlakozást megszakították a Google képernyőjén. Semmi sem változott."
+
+msgid "Google did not complete the connection (%s). Please try again."
+msgstr "A Google nem fejezte be a csatlakozást (%s). Próbálja újra."
+
+msgid "Connected to Google."
+msgstr "Csatlakozva a Google-hoz."
+
+msgid "Connected to Google. Now choose which calendars to show."
+msgstr ""
+"Csatlakozva a Google-hoz. Most válassza ki, mely naptárak jelenjenek meg."
+
+msgid "Client ID is required."
+msgstr "A Client ID megadása kötelező."
+
+msgid ""
+"This does not look like a Google OAuth Client ID. It should end with "
+"“.apps.googleusercontent.com”. Make sure you copied the Client ID, not the "
+"project ID or the secret."
+msgstr ""
+"Ez nem tűnik Google OAuth Client ID-nek. A végének "
+"„.apps.googleusercontent.com”-nak kell lennie. Ellenőrizze, hogy a Client "
+"ID-t másolta-e ki, nem a projektazonosítót vagy a titkos kulcsot."
+
+msgid "Client Secret is required."
+msgstr "A Client Secret megadása kötelező."
+
+msgid "The saved Client Secret can no longer be read. Please enter it again."
+msgstr "A mentett Client Secret már nem olvasható. Adja meg újra."
+
+msgid "Credentials saved. Please connect your Google account again."
+msgstr "Hitelesítési adatok elmentve. Csatlakoztassa újra a Google-fiókját."
+
+msgid "Credentials saved."
+msgstr "Hitelesítési adatok elmentve."
+
+msgid "Credentials saved. Now click “Connect Google account”."
+msgstr ""
+"Hitelesítési adatok elmentve. Most kattintson a „Google-fiók "
+"csatlakoztatása” gombra."
+
+msgid "Enter and save your Client ID and Client Secret first."
+msgstr "Előbb adja meg és mentse el a Client ID-t és a Client Secretet."
+
+msgid ""
+"Disconnected from Google and removed the cached events. Your calendar "
+"choices are kept for when you reconnect."
+msgstr ""
+"Leválasztva a Google-ról, a gyorsítótárazott események törölve. A "
+"naptárválasztás megmarad az újracsatlakozáshoz."
+
+msgid "Calendar list updated: %d calendar found."
+msgid_plural "Calendar list updated: %d calendars found."
+msgstr[0] "Naptárlista frissítve: %d naptár található."
+msgstr[1] "Naptárlista frissítve: %d naptár található."
+
+msgid ""
+"Saved. No calendars are selected, so nothing will be shown on the site."
+msgstr ""
+"Elmentve. Nincs kiválasztott naptár, így semmi sem jelenik meg a webhelyen."
+
+msgid "Saved: %d calendar selected."
+msgid_plural "Saved: %d calendars selected."
+msgstr[0] "Elmentve: %d naptár kiválasztva."
+msgstr[1] "Elmentve: %d naptár kiválasztva."
+
+msgid ""
+"Nothing to sync: connect Google and choose at least one calendar first."
+msgstr ""
+"Nincs mit szinkronizálni: előbb csatlakoztassa a Google-t, és válasszon ki "
+"legalább egy naptárat."
+
+msgid ""
+"Display settings saved. Calendars on the site use them unless a block "
+"overrides them."
+msgstr ""
+"Megjelenítési beállítások elmentve. A webhely naptárai ezeket használják, "
+"hacsak egy blokk felül nem írja őket."
+
+msgid "Show on your site"
+msgstr "Megjelenítés a webhelyen"
+
+msgid ""
+"In the block editor, add the <strong>Steady Calendar</strong> block — every "
+"option below can be changed per block in its sidebar. Elsewhere use the "
+"shortcode <code>[steady_calendar]</code>."
+msgstr ""
+"A blokkszerkesztőben adja hozzá a <strong>Steady Calendar</strong> blokkot —"
+" az alábbi beállítások mindegyike blokkonként módosítható az oldalsávban. "
+"Máshol használja a <code>[steady_calendar]</code> rövidkódot."
+
+msgid "Shortcode examples and calendar keys"
+msgstr "Rövidkód-példák és naptárkulcsok"
+
+msgid "Any appearance option can be added to the shortcode, for example:"
+msgstr "Bármelyik megjelenési beállítás hozzáadható a rövidkódhoz, például:"
+
+msgid "Views and content"
+msgstr "Nézetek és tartalom"
+
+msgid "Month"
+msgstr "Hónap"
+
+msgid "Week"
+msgstr "Hét"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Starting view"
+msgstr "Kezdő nézet"
+
+msgid "Views visitors can switch to"
+msgstr "A látogatók által választható nézetek"
+
+msgid "Event colours"
+msgstr "Eseményszínek"
+
+msgid "Theme / settings colour"
+msgstr "Sablon / beállítások színe"
+
+msgid "Colours from Google Calendar"
+msgstr "A Google Naptár színei"
+
+msgid "Details"
+msgstr "Részletek"
+
+msgid ""
+"Show location and description when a visitor opens an event (private events "
+"always show only “Busy”)"
+msgstr ""
+"Helyszín és leírás megjelenítése, amikor a látogató megnyit egy eseményt (a "
+"privát események mindig csak „Foglalt” jelzést mutatnak)"
+
+msgid "Switch to the list view on narrow screens (phones)"
+msgstr "Váltás listanézetre keskeny képernyőn (telefonokon)"
+
+msgid "Dates, times and week start"
+msgstr "Dátumok, időpontok és a hét kezdete"
+
+msgid ""
+"Follow the language of the page (recommended for multilingual sites): month "
+"names, 24- or 12-hour clock and the first day of the week come from that "
+"language automatically"
+msgstr ""
+"Az oldal nyelvének követése (többnyelvű webhelyekhez ajánlott): a "
+"hónapnevek, a 24 vagy 12 órás formátum és a hét első napja automatikusan az "
+"adott nyelvből származik"
+
+msgid ""
+"Use the time format and “Week Starts On” from Settings → General for every "
+"language"
+msgstr ""
+"A Beállítások → Általános menüpont időformátumának és „A hét kezdőnapja” "
+"értékének használata minden nyelvhez"
+
+msgid "Colours"
+msgstr "Színek"
+
+msgid ""
+"Leave a colour empty to take it from your theme automatically. Swatches are "
+"your theme’s palette."
+msgstr ""
+"Ha egy színt üresen hagy, automatikusan a sablonból veszi át. A színminták a"
+" sablon palettáját mutatják."
+
+msgid "Accent"
+msgstr "Kiemelőszín"
+
+msgid "Event background"
+msgstr "Esemény háttere"
+
+msgid "Event text"
+msgstr "Esemény szövege"
+
+msgid "Buttons"
+msgstr "Gombok"
+
+msgid "Button text"
+msgstr "Gomb szövege"
+
+msgid "Today highlight"
+msgstr "Mai nap kiemelése"
+
+msgid "Grid lines"
+msgstr "Rácsvonalak"
+
+msgid "Calendar background"
+msgstr "Naptár háttere"
+
+msgid "Title"
+msgstr "Cím"
+
+msgid "automatic"
+msgstr "automatikus"
+
+msgid "Title font"
+msgstr "Cím betűtípusa"
+
+msgid "Same as theme headings"
+msgstr "A sablon címsoraival azonos"
+
+msgid "Same as body text"
+msgstr "A szövegtörzzsel azonos"
+
+msgid "Title size"
+msgstr "Cím mérete"
+
+msgid "Event text size"
+msgstr "Esemény szövegmérete"
+
+msgid "UPPERCASE"
+msgstr "NAGYBETŰS"
+
+msgid "Event style"
+msgstr "Eseménystílus"
+
+msgid "Filled"
+msgstr "Kitöltött"
+
+msgid "Soft tint"
+msgstr "Halvány árnyalat"
+
+msgid "Outline"
+msgstr "Körvonal"
+
+msgid "Dot"
+msgstr "Pont"
+
+msgid "Button style"
+msgstr "Gombstílus"
+
+msgid "Text only"
+msgstr "Csak szöveg"
+
+msgid "Full grid"
+msgstr "Teljes rács"
+
+msgid "Horizontal only"
+msgstr "Csak vízszintes"
+
+msgid "No lines (tiles)"
+msgstr "Vonalak nélkül (csempék)"
+
+msgid "Spacing"
+msgstr "Térköz"
+
+msgid "Compact"
+msgstr "Tömör"
+
+msgid "Roomy"
+msgstr "Tágas"
+
+msgid "Shadow"
+msgstr "Árnyék"
+
+msgid "None"
+msgstr "Nincs"
+
+msgid "Soft card"
+msgstr "Lágy kártya"
+
+msgid "Toolbar layout"
+msgstr "Eszköztár elrendezése"
+
+msgid "Title in the centre"
+msgstr "Cím középen"
+
+msgid "Title on the left"
+msgstr "Cím bal oldalon"
+
+msgid "“Today” button"
+msgstr "„Ma” gomb"
+
+msgid "Show"
+msgstr "Megjelenítés"
+
+msgid "Hide"
+msgstr "Elrejtés"
+
+msgid "View switcher"
+msgstr "Nézetváltó"
+
+msgid "Weekends"
+msgstr "Hétvégék"
+
+msgid "Week numbers"
+msgstr "Hetek száma"
+
+msgid "Times in month view"
+msgstr "Időpontok a havi nézetben"
+
+msgid "Typography, shape and toolbar"
+msgstr "Tipográfia, forma és eszköztár"
+
+msgid "Corner radius"
+msgstr "Sarkok lekerekítése"
+
+msgid "Custom CSS"
+msgstr "Egyéni CSS"
+
+msgid ""
+"For fine-tuning. Loaded only on pages with a calendar. Useful selectors: "
+"<code>.steady-calendar</code>, <code>.fc-toolbar-title</code>, <code>.fc-"
+"event</code>, <code>.fc-day-today</code>, <code>.steady-"
+"calendar__dialog</code>. Variables: <code>--steady-accent</code>, "
+"<code>--steady-radius</code>."
+msgstr ""
+"Finomhangoláshoz. Csak a naptárat tartalmazó oldalakon töltődik be. Hasznos "
+"szelektorok: <code>.steady-calendar</code>, <code>.fc-toolbar-title</code>, "
+"<code>.fc-event</code>, <code>.fc-day-today</code>, <code>.steady-"
+"calendar__dialog</code>. Változók: <code>--steady-accent</code>, "
+"<code>--steady-radius</code>."
+
+msgid "Save display settings"
+msgstr "Megjelenítési beállítások mentése"
+
+msgid "Instant updates are on."
+msgstr "Az azonnali frissítések be vannak kapcsolva."
+
+msgid "Synced: %d event in the local copy."
+msgid_plural "Synced: %d events in the local copy."
+msgstr[0] "Szinkronizálva: %d esemény a helyi másolatban."
+msgstr[1] "Szinkronizálva: %d esemény a helyi másolatban."
+
+msgid "Problems:"
+msgstr "Problémák:"
+
+msgid "Connection lost"
+msgstr "A kapcsolat megszakadt"
+
+msgid "Not set up yet"
+msgstr "Még nincs beállítva"
+
+msgid "Not connected"
+msgstr "Nincs csatlakoztatva"
+
+msgid "Connected, with a recent problem"
+msgstr "Csatlakoztatva, nemrég probléma történt"
+
+msgid "Connected, but %d calendar has a sync problem (see below)"
+msgid_plural "Connected, but %d calendars have sync problems (see below)"
+msgstr[0] ""
+"Csatlakoztatva, de %d naptár szinkronizálásával probléma van (lásd lent)"
+msgstr[1] ""
+"Csatlakoztatva, de %d naptár szinkronizálásával probléma van (lásd lent)"
+
+msgid "Connected"
+msgstr "Csatlakoztatva"
+
+msgid "Google account: %1$s · connected %2$s ago"
+msgstr "Google-fiók: %1$s · csatlakoztatva %2$s ezelőtt"
+
+msgid "%s ago"
+msgstr "%s ezelőtt"
+
+msgid ""
+"Follow the setup guide below: create a Google Cloud OAuth client, paste its "
+"Client ID and Secret, then connect."
+msgstr ""
+"Kövesse az alábbi beállítási útmutatót: hozzon létre egy Google Cloud OAuth-"
+"klienst, illessze be a Client ID-t és a Secretet, majd csatlakozzon."
+
+msgid ""
+"Enter the Client Secret again in “Google Cloud setup” below, then reconnect."
+msgstr ""
+"Adja meg újra a Client Secretet lent, a „Google Cloud beállítása” részben, "
+"majd csatlakozzon újra."
+
+msgid "Reconnect Google account"
+msgstr "Google-fiók újracsatlakoztatása"
+
+msgid "Connect Google account"
+msgstr "Google-fiók csatlakoztatása"
+
+msgid "Sync now"
+msgstr "Szinkronizálás most"
+
+msgid "Refresh calendar list"
+msgstr "Naptárlista frissítése"
+
+msgid "Reconnect"
+msgstr "Újracsatlakozás"
+
+msgid "Disconnect"
+msgstr "Leválasztás"
+
+msgid "Calendars to show"
+msgstr "Megjelenítendő naptárak"
+
+msgid ""
+"List fetched from Google %s ago. Private calendars work too: only events "
+"from the calendars you tick here will ever be read."
+msgstr ""
+"A lista %s ezelőtt lett lekérve a Google-tól. Privát naptárak is "
+"használhatók: csak az itt bejelölt naptárak eseményei lesznek valaha "
+"beolvasva."
+
+msgid "Calendars"
+msgstr "Naptárak"
+
+msgid "main"
+msgstr "fő"
+
+msgid "Save selection"
+msgstr "Kiválasztás mentése"
+
+msgid "No calendars selected yet, so nothing is being synced."
+msgstr "Még nincs kiválasztott naptár, így nem történik szinkronizálás."
+
+msgid "%1$s from %2$s"
+msgstr "%1$s, %2$s alapján"
+
+msgid "%d event"
+msgid_plural "%d events"
+msgstr[0] "%d esemény"
+msgstr[1] "%d esemény"
+
+msgid "%d calendar"
+msgid_plural "%d calendars"
+msgstr[0] "%d naptár"
+msgstr[1] "%d naptár"
+
+msgid "checked with Google %s ago"
+msgstr "%s ezelőtt ellenőrizve a Google-nál"
+
+msgid "not synced yet"
+msgstr "még nincs szinkronizálva"
+
+msgid "next automatic check in %s"
+msgstr "következő automatikus ellenőrzés %s múlva"
+
+msgid "next automatic check is due (runs on the next site visit)"
+msgstr ""
+"a következő automatikus ellenőrzés esedékes (a webhely következő "
+"látogatásakor fut le)"
+
+msgid "Events:"
+msgstr "Események:"
+
+msgid "Changes are still picked up by the regular check every 15 minutes."
+msgstr ""
+"A változásokat a 15 percenkénti rendszeres ellenőrzés továbbra is észleli."
+
+msgid "Instant updates:"
+msgstr "Azonnali frissítések:"
+
+msgid "off, because %1$s. %2$s"
+msgstr "kikapcsolva, mert %1$s. %2$s"
+
+msgid "Next automatic attempt in %s."
+msgstr "Következő automatikus próbálkozás %s múlva."
+
+msgid "Try instant updates again"
+msgstr "Azonnali frissítések újrapróbálása"
+
+msgid "starting with the next check."
+msgstr "a következő ellenőrzéstől indulnak."
+
+msgid "on for %1$d of %2$d calendars"
+msgstr "bekapcsolva %2$d naptárból %1$d esetében"
+
+msgid "last change notice from Google %s ago"
+msgstr "utolsó változásértesítés a Google-tól %s ezelőtt"
+
+msgid "no change notices received yet"
+msgstr "még nem érkezett változásértesítés"
+
+msgid "renewed automatically, next renewal in %s"
+msgstr "automatikusan megújítva, a következő megújítás %s múlva"
+
+msgid ""
+"%d calendar does not support instant updates (typical for holiday calendars)"
+" and is checked every 15 minutes"
+msgid_plural ""
+"%d calendars do not support instant updates (typical for holiday calendars) "
+"and are checked every 15 minutes"
+msgstr[0] ""
+"%d naptár nem támogatja az azonnali frissítéseket (ünnepnapi naptáraknál ez "
+"jellemző), ezért 15 percenként ellenőrizzük"
+msgstr[1] ""
+"%d naptár nem támogatja az azonnali frissítéseket (ünnepnapi naptáraknál ez "
+"jellemző), ezért 15 percenként ellenőrizzük"
+
+msgid "%1$s · checked %2$s ago"
+msgstr "%1$s · %2$s ezelőtt ellenőrizve"
+
+msgid "Coming up (from the local copy)"
+msgstr "Közelgő események (a helyi másolatból)"
+
+msgid ""
+"This is exactly what the site will read. Visitors do not see this preview."
+msgstr ""
+"Pontosan ezt fogja beolvasni a webhely. A látogatók nem látják ezt az "
+"előnézetet."
+
+msgid "No upcoming events in the selected calendars."
+msgstr "Nincs közelgő esemény a kiválasztott naptárakban."
+
+msgid "When"
+msgstr "Időpont"
+
+msgid "Event"
+msgstr "Esemény"
+
+msgid "Calendar"
+msgstr "Naptár"
+
+msgid "(no title)"
+msgstr "(nincs cím)"
+
+msgid "private"
+msgstr "privát"
+
+msgid "all day"
+msgstr "egész nap"
+
+msgid "Google Cloud setup"
+msgstr "Google Cloud beállítása"
+
+msgid "Open %s and create a project (any name)."
+msgstr ""
+"Nyissa meg a(z) %s felületet, és hozzon létre egy projektet (tetszőleges "
+"névvel)."
+
+msgid "APIs & Services → Library → find “Google Calendar API” → Enable."
+msgstr ""
+"„APIs & Services → Library” → keresse meg a „Google Calendar API”-t → "
+"„Enable” (engedélyezés)."
+
+msgid ""
+"Google Auth Platform (OAuth consent screen) → user type “External” → fill in"
+" app name and your email. Under Data access, add the scope "
+"“…/auth/calendar.readonly”."
+msgstr ""
+"„Google Auth Platform” (OAuth hozzájárulási képernyő) → felhasználótípus: "
+"„External” → adja meg az alkalmazás nevét és az e-mail-címét. A „Data "
+"access” részben adja hozzá a „…/auth/calendar.readonly” hatókört."
+
+msgid ""
+"Clients → Create client → type “Web application”. Under “Authorized redirect"
+" URIs” add exactly this address:"
+msgstr ""
+"„Clients” → „Create client” → típus: „Web application”. Az „Authorized "
+"redirect URIs” részben adja hozzá pontosan ezt a címet:"
+
+msgid "Copy"
+msgstr "Másolás"
+
+msgid "Copy the Client ID and Client Secret into the form below and save."
+msgstr ""
+"Másolja be a Client ID-t és a Client Secretet az alábbi űrlapba, majd "
+"mentse."
+
+msgid "Important:"
+msgstr "Fontos:"
+
+msgid ""
+"on the Audience page, click “Publish app” to move it to “In production”. "
+"While the app is in “Testing”, Google cuts off access every 7 days. Google "
+"will show an “unverified app” warning when you connect — that is expected "
+"for your own private app: click “Advanced” → “Go to … (unsafe)”."
+msgstr ""
+"az „Audience” oldalon kattintson a „Publish app” gombra, hogy az alkalmazás "
+"„In production” állapotba kerüljön. Amíg az alkalmazás „Testing” állapotban "
+"van, a Google 7 naponta megszünteti a hozzáférést. Csatlakozáskor a Google "
+"„unverified app” (nem ellenőrzött alkalmazás) figyelmeztetést jelenít meg — "
+"ez a saját, privát alkalmazásnál várható: kattintson az „Advanced” → „Go to "
+"… (unsafe)” lehetőségre."
+
+msgid "Client ID"
+msgstr "Client ID"
+
+msgid "Client Secret"
+msgstr "Client Secret"
+
+msgid "Saved — leave empty to keep it"
+msgstr "Elmentve — hagyja üresen a megtartáshoz"
+
+msgid ""
+"Stored encrypted with your site’s security keys. Never shown again after "
+"saving."
+msgstr ""
+"A webhely biztonsági kulcsaival titkosítva tárolva. Mentés után soha többé "
+"nem jelenik meg."
+
+msgid "Save credentials"
+msgstr "Hitelesítési adatok mentése"
+
+msgid "You are not allowed to change Steady Calendar settings."
+msgstr "Nincs jogosultsága a Steady Calendar beállításainak módosításához."
+
+msgid ""
+"Steady Calendar: no calendar to show yet. Connect Google and choose "
+"calendars under Steady Calendar in the admin. (Only administrators see this "
+"message.)"
+msgstr ""
+"Steady Calendar: még nincs megjeleníthető naptár. Csatlakoztassa a Google-t,"
+" és válasszon naptárakat az adminban, a Steady Calendar menüpontban. (Ezt az"
+" üzenetet csak az adminisztrátorok látják.)"
+
+msgid "Busy"
+msgstr "Foglalt"
+
+msgid "All day"
+msgstr "Egész nap"
+
+msgid "Location"
+msgstr "Helyszín"
+
+msgid "Add to my Google Calendar"
+msgstr "Hozzáadás a Google Naptáramhoz"
+
+msgid "Close"
+msgstr "Bezárás"
+
+msgid "Events could not be loaded right now. Please try again later."
+msgstr "Az eseményeket most nem sikerült betölteni. Próbáld újra később."
+
+msgid "Open in Google Maps"
+msgstr "Megnyitás a Google Térképben"
+
+msgid "No upcoming events."
+msgstr "Nincs közelgő esemény."
+
+msgid ""
+"Stored credentials can no longer be decrypted (the security keys in wp-"
+"config.php were changed). Please enter the Client Secret again and "
+"reconnect."
+msgstr ""
+"A tárolt hitelesítési adatok már nem fejthetők vissza (megváltoztak a "
+"biztonsági kulcsok a wp-config.php fájlban). Adja meg újra a Client "
+"Secretet, és csatlakozzon újra."
+
+msgid ""
+"Google did not return a long-term access token. Remove Steady Calendar from "
+"your Google account’s third-party access page and connect again."
+msgstr ""
+"A Google nem adott hosszú távú hozzáférési tokent. Távolítsa el a Steady "
+"Calendart a Google-fiókja harmadik féltől származó hozzáféréseinek "
+"oldaláról, és csatlakozzon újra."
+
+msgid "Not connected to Google."
+msgstr "Nincs csatlakoztatva a Google-hoz."
+
+msgid "Google returned an unexpected response while issuing an access token."
+msgstr "A Google váratlan választ adott a hozzáférési token kiadásakor."
+
+msgid ""
+"Could not reach Google: %s. This is usually temporary; if it keeps "
+"happening, your host may be blocking outgoing connections."
+msgstr ""
+"Nem sikerült elérni a Google-t: %s. Ez általában átmeneti; ha továbbra is "
+"előfordul, lehet, hogy a tárhelyszolgáltató blokkolja a kimenő "
+"kapcsolatokat."
+
+msgid ""
+"Google revoked access. Common causes: the Google Cloud app is still in "
+"“Testing” mode (access then expires after 7 days), the account password was "
+"changed, or access was removed in the Google account settings. Publish the "
+"app to “In production” and reconnect."
+msgstr ""
+"A Google visszavonta a hozzáférést. Gyakori okok: a Google Cloud-alkalmazás "
+"még „Testing” módban van (ekkor a hozzáférés 7 nap után lejár), megváltozott"
+" a fiók jelszava, vagy a hozzáférést eltávolították a Google-fiók "
+"beállításaiban. Tegye az alkalmazást „In production” állapotba, és "
+"csatlakozzon újra."
+
+msgid ""
+"Google rejected the Client ID or Client Secret. Check both values in the "
+"settings below — they must come from the same OAuth client in Google Cloud."
+msgstr ""
+"A Google elutasította a Client ID-t vagy a Client Secretet. Ellenőrizze "
+"mindkét értéket az alábbi beállításokban — ugyanabból a Google Cloud OAuth-"
+"kliensből kell származniuk."
+
+msgid ""
+"The redirect URI does not match. Copy the redirect URI shown below into your"
+" OAuth client in Google Cloud exactly as written."
+msgstr ""
+"Az átirányítási URI nem egyezik. Másolja be az alább látható átirányítási "
+"URI-t pontosan így a Google Cloud OAuth-kliensébe."
+
+msgid "Google no longer accepts the saved access. Please reconnect."
+msgstr "A Google már nem fogadja el a mentett hozzáférést. Csatlakozzon újra."
+
+msgid ""
+"Google Calendar API is not enabled in your Google Cloud project. Enable it "
+"under APIs & Services → Library."
+msgstr ""
+"A Google Calendar API nincs engedélyezve a Google Cloud-projektjében. "
+"Engedélyezze az „APIs & Services → Library” menüpontban."
+
+msgid ""
+"Calendar access was not granted. Reconnect and tick the calendar permission "
+"on the Google consent screen."
+msgstr ""
+"Nem kapott engedélyt a naptár elérésére. Csatlakozzon újra, és jelölje be a "
+"naptárengedélyt a Google hozzájárulási képernyőjén."
+
+msgid ""
+"Google is temporarily limiting requests. Steady Calendar will retry "
+"automatically."
+msgstr ""
+"A Google átmenetileg korlátozza a kéréseket. A Steady Calendar automatikusan"
+" újrapróbálkozik."
+
+msgid ""
+"Google is having temporary problems. Steady Calendar will retry "
+"automatically."
+msgstr ""
+"A Google-nál átmeneti problémák vannak. A Steady Calendar automatikusan "
+"újrapróbálkozik."
+
+msgid "Google returned an error (%1$d %2$s): %3$s"
+msgstr "A Google hibát adott vissza (%1$d %2$s): %3$s"
+
+msgid "no details"
+msgstr "nincsenek részletek"
+
+msgid ""
+"the site is not served over HTTPS, and Google only sends notifications to "
+"HTTPS addresses"
+msgstr ""
+"a webhely nem HTTPS-en keresztül működik, a Google pedig csak HTTPS-címekre "
+"küld értesítéseket"
+
+msgid "the site runs on a local address that Google cannot reach"
+msgstr "a webhely helyi címen fut, amelyet a Google nem ér el"
+
+msgid ""
+"Google refused to send notifications to this site’s address. Google may "
+"require the domain to be verified for this Google Cloud project (Search "
+"Console). Google said: %s"
+msgstr ""
+"A Google megtagadta az értesítések küldését erre a webhelycímre. "
+"Előfordulhat, hogy a Google megköveteli a domain ellenőrzését ehhez a Google"
+" Cloud-projekthez (Search Console). A Google válasza: %s"
+
+msgid ""
+"Google did not accept the notification address. It must be a public HTTPS "
+"address with a valid certificate. Google said: %s"
+msgstr ""
+"A Google nem fogadta el az értesítési címet. Nyilvános, érvényes "
+"tanúsítvánnyal rendelkező HTTPS-címnek kell lennie. A Google válasza: %s"
+
+msgid "Google could not start instant updates: %s"
+msgstr "A Google nem tudta elindítani az azonnali frissítéseket: %s"
+
+msgid ""
+"No calendars selected yet. Go to Steady Calendar in the admin menu to "
+"connect Google and choose calendars."
+msgstr ""
+"Még nincs kiválasztott naptár. Lépjen az adminmenü Steady Calendar pontjára "
+"a Google csatlakoztatásához és a naptárak kiválasztásához."
+
+msgid "Leave all unticked to show every selected calendar."
+msgstr "Ha egyiket sem jelöli be, minden kiválasztott naptár megjelenik."
+
+msgid "Default (site settings)"
+msgstr "Alapértelmezett (webhelybeállítások)"
+
+msgid "Calendar colours"
+msgstr "Naptárszínek"
+
+msgid "Typography & shape"
+msgstr "Tipográfia és forma"
+
+msgid "Same as headings in the theme"
+msgstr "A sablon címsoraival azonos"
+
+msgid "Corner radius (px)"
+msgstr "Sarkok lekerekítése (px)"
+
+msgid "Toolbar & content"
+msgstr "Eszköztár és tartalom"
+
+msgid "Default (from plugin settings)"
+msgstr "Alapértelmezett (a bővítmény beállításaiból)"
+
+msgid "Theme accent colour"
+msgstr "A sablon kiemelőszíne"
+
+msgid ""
+"upcoming events preview. The interactive calendar appears on the published "
+"page."
+msgstr ""
+"közelgő események előnézete. Az interaktív naptár a közzétett oldalon "
+"jelenik meg."
+
+msgid "Today"
+msgstr "Ma"
+
+msgid ""
+"The connection to Google was lost: %s Open the plugin page and click "
+"“Reconnect Google account”."
+msgstr ""
+"A Google-kapcsolat megszakadt: %s Nyissa meg a bővítmény oldalát, és "
+"kattintson a „Google-fiók újracsatlakoztatása” gombra."
+
+msgid ""
+"Automatic checks for calendar changes have not run for %s, so the site may "
+"show outdated events. WordPress runs scheduled tasks when someone visits the"
+" site; if “DISABLE_WP_CRON” is set in wp-config.php, make sure a real cron "
+"job calls wp-cron.php, or ask your host."
+msgstr ""
+"A naptárváltozások automatikus ellenőrzése %s óta nem futott le, ezért a "
+"webhely elavult eseményeket mutathat. A WordPress akkor futtatja az "
+"ütemezett feladatokat, amikor valaki meglátogatja a webhelyet; ha a wp-"
+"config.php fájlban be van állítva a „DISABLE_WP_CRON”, gondoskodjon róla, "
+"hogy egy valódi cron-feladat meghívja a wp-cron.php fájlt, vagy kérdezze meg"
+" a tárhelyszolgáltatót."
+
+msgid "[%s] Steady Calendar: test e-mail"
+msgstr "[%s] Steady Calendar: teszt e-mail"
+
+msgid ""
+"This is a test from Steady Calendar. Alerts about calendar problems will "
+"arrive at this address."
+msgstr ""
+"Ez egy tesztüzenet a Steady Calendartól. A naptárproblémákról szóló "
+"értesítések erre a címre érkeznek."
+
+msgid ""
+"WordPress could not send the e-mail. Many hosts need an SMTP plugin for "
+"e-mail to work."
+msgstr ""
+"A WordPress nem tudta elküldeni az e-mailt. Sok tárhelyen SMTP-bővítmény "
+"szükséges az e-mailek küldéséhez."
+
+msgid ""
+"Steady Calendar noticed a problem: the calendar on your site may not be "
+"showing current events."
+msgstr ""
+"A Steady Calendar problémát észlelt: előfordulhat, hogy a webhelyén lévő "
+"naptár nem a naprakész eseményeket mutatja."
+
+msgid ""
+"The site keeps showing the last events it received until this is fixed."
+msgstr ""
+"Amíg a hiba fennáll, a webhely az utoljára kapott eseményeket mutatja."
+
+msgid "Details and fixes: %s"
+msgstr "Részletek és megoldások: %s"
+
+msgid "You will get one more e-mail when everything works again."
+msgstr "Amikor minden újra működik, kap még egy e-mailt."
+
+msgid "[%s] Steady Calendar: calendar updates need attention"
+msgstr "[%s] Steady Calendar: a naptárfrissítések figyelmet igényelnek"
+
+msgid "[%s] Steady Calendar: everything works again"
+msgstr "[%s] Steady Calendar: minden újra működik"
+
+msgid ""
+"The calendar problems reported earlier are solved. Your site shows current "
+"events again."
+msgstr ""
+"A korábban jelzett naptárproblémák megoldódtak. A webhelye ismét a naprakész"
+" eseményeket mutatja."
+
+msgid ""
+"This does not look like a calendar link. It should start with https:// or "
+"webcal:// — in Google Calendar, Outlook or Apple Calendar look for “iCal”, "
+"“ICS” or “Subscribe” / “Publish calendar”."
+msgstr ""
+"Ez nem tűnik naptárhivatkozásnak. https:// vagy webcal:// előtaggal kell "
+"kezdődnie — a Google Naptárban, az Outlookban vagy az Apple Naptárban "
+"keresse az „iCal”, „ICS” vagy „Feliratkozás” / „Naptár közzététele” "
+"lehetőséget."
+
+msgid "You have reached the maximum number of calendar links."
+msgstr "Elérte a naptárhivatkozások maximális számát."
+
+msgid "This calendar link has already been added."
+msgstr "Ez a naptárhivatkozás már hozzá van adva."
+
+msgid "The calendar link did not return any content."
+msgstr "A naptárhivatkozás nem adott vissza tartalmat."
+
+msgid ""
+"This address cannot be used: it must be a public web address (not a local or"
+" private network address)."
+msgstr ""
+"Ez a cím nem használható: nyilvános webcímnek kell lennie (nem helyi vagy "
+"magánhálózati címnek)."
+
+msgid ""
+"The calendar server did not answer in time. It will be tried again "
+"automatically."
+msgstr ""
+"A naptárszerver nem válaszolt időben. A rendszer automatikusan "
+"újrapróbálkozik."
+
+msgid ""
+"Could not download the calendar (%s). It will be tried again automatically."
+msgstr ""
+"Nem sikerült letölteni a naptárat (%s). A rendszer automatikusan "
+"újrapróbálkozik."
+
+msgid ""
+"The calendar server refused access. If this is a private (secret) link, it "
+"may have been reset — copy the current link from your calendar app and add "
+"it again."
+msgstr ""
+"A naptárszerver megtagadta a hozzáférést. Ha ez egy privát (titkos) "
+"hivatkozás, lehet, hogy visszaállították — másolja ki az aktuális "
+"hivatkozást a naptáralkalmazásból, és adja hozzá újra."
+
+msgid ""
+"The calendar was not found at this link. It may have been deleted, "
+"unpublished, or the link changed."
+msgstr ""
+"Ezen a hivatkozáson nem található naptár. Lehet, hogy törölték, visszavonták"
+" a közzétételét, vagy megváltozott a hivatkozás."
+
+msgid ""
+"The calendar server answered with an error (HTTP %d). It will be tried again"
+" automatically."
+msgstr ""
+"A naptárszerver hibával válaszolt (HTTP %d). A rendszer automatikusan "
+"újrapróbálkozik."
+
+msgid ""
+"This link opens a web page, not a calendar file. Use the link labelled "
+"“iCal”, “ICS” or “Subscribe”, not the address of the calendar’s web page."
+msgstr ""
+"Ez a hivatkozás egy weboldalt nyit meg, nem naptárfájlt. Az „iCal”, „ICS” "
+"vagy „Feliratkozás” feliratú hivatkozást használja, ne a naptár weboldalának"
+" címét."
+
+msgid ""
+"Nothing to sync: connect Google and choose a calendar, or add a calendar "
+"link first."
+msgstr ""
+"Nincs mit szinkronizálni: előbb csatlakoztassa a Google-t és válasszon "
+"naptárat, vagy adjon hozzá egy naptárhivatkozást."
+
+msgid ""
+"Calendar “%1$s” added: %2$d event in the next 12 months. It now appears in "
+"every calendar on the site that shows all calendars."
+msgid_plural ""
+"Calendar “%1$s” added: %2$d events in the next 12 months. It now appears in "
+"every calendar on the site that shows all calendars."
+msgstr[0] ""
+"A(z) „%1$s” naptár hozzáadva: %2$d esemény a következő 12 hónapban. "
+"Mostantól a webhely minden olyan naptárában megjelenik, amely az összes "
+"naptárat mutatja."
+msgstr[1] ""
+"A(z) „%1$s” naptár hozzáadva: %2$d esemény a következő 12 hónapban. "
+"Mostantól a webhely minden olyan naptárában megjelenik, amely az összes "
+"naptárat mutatja."
+
+msgid "Calendar “%s” removed, together with its events on the site."
+msgstr "A(z) „%s” naptár eltávolítva, a webhelyen lévő eseményeivel együtt."
+
+msgid "Calendar links saved."
+msgstr "Naptárhivatkozások elmentve."
+
+msgid "Show events"
+msgstr "Események megjelenítése"
+
+msgid "Only “Busy”, no details"
+msgstr "Csak „Foglalt”, részletek nélkül"
+
+msgid "Hidden — only blocks free slots"
+msgstr "Rejtett — csak a szabad időpontokat blokkolja"
+
+msgid "What visitors see"
+msgstr "Mit látnak a látogatók"
+
+msgid "Calendar links (iCal)"
+msgstr "Naptárhivatkozások (iCal)"
+
+msgid ""
+"Show any calendar that offers an iCal / ICS / webcal link: Outlook, Apple "
+"iCloud, Airbnb, Booking.com, Teamup, public holidays — or Google’s “secret "
+"address in iCal format” without any Google Cloud setup. Links are stored "
+"encrypted and checked for changes every 15 minutes."
+msgstr ""
+"Bármilyen naptárat megjeleníthet, amely iCal / ICS / webcal hivatkozást "
+"kínál: Outlook, Apple iCloud, Airbnb, Booking.com, Teamup, munkaszüneti "
+"napok — vagy a Google „Titkos cím iCal formátumban” hivatkozását, mindenféle"
+" Google Cloud-beállítás nélkül. A hivatkozások titkosítva tárolódnak, és a "
+"rendszer 15 percenként ellenőrzi őket változásokért."
+
+msgid "Name"
+msgstr "Név"
+
+msgid "Status"
+msgstr "Állapot"
+
+msgid "Remove"
+msgstr "Eltávolítás"
+
+msgid "Very large calendar: only the first 5000 events are shown."
+msgstr "Nagyon nagy naptár: csak az első 5000 esemény jelenik meg."
+
+msgid "Save changes"
+msgstr "Módosítások mentése"
+
+msgid "Add a calendar link"
+msgstr "Naptárhivatkozás hozzáadása"
+
+msgid "iCal link"
+msgstr "iCal-hivatkozás"
+
+msgid "Name (optional)"
+msgstr "Név (nem kötelező)"
+
+msgid "Taken from the calendar if empty"
+msgstr "Üresen hagyva a naptárból veszi át"
+
+msgid "Add calendar"
+msgstr "Naptár hozzáadása"
+
+msgid "Where do I find the iCal link?"
+msgstr "Hol találom az iCal-hivatkozást?"
+
+msgid ""
+"Google Calendar: Settings → click the calendar → “Integrate calendar” → "
+"“Secret address in iCal format” (private calendars) or “Public address in "
+"iCal format”."
+msgstr ""
+"Google Naptár: „Beállítások” → kattintson a naptárra → „Naptár integrálása” "
+"→ „Titkos cím iCal formátumban” (privát naptáraknál) vagy „Nyilvános cím "
+"iCal formátumban”."
+
+msgid ""
+"Outlook.com / Microsoft 365: Settings → Calendar → Shared calendars → "
+"Publish a calendar → copy the ICS link."
+msgstr ""
+"Outlook.com / Microsoft 365: „Beállítások” → „Naptár” → „Megosztott "
+"naptárak” → „Naptár közzététele” → másolja ki az ICS-hivatkozást."
+
+msgid ""
+"Apple iCloud: in the Calendar app, share the calendar as a “Public Calendar”"
+" and copy the webcal:// link."
+msgstr ""
+"Apple iCloud: a Naptár appban kapcsolja be a naptárnál a „Nyilvános naptár” "
+"beállítást, és másolja ki a webcal:// hivatkozást."
+
+msgid ""
+"Airbnb: Calendar → Availability → Connect calendars → Export calendar. "
+"Booking.com: Rates & Availability → Sync calendars → Export."
+msgstr ""
+"Airbnb: „Calendar → Availability → Connect calendars → Export calendar”. "
+"Booking.com: „Rates & Availability → Sync calendars → Export”."
+
+msgid "Free-slot settings saved."
+msgstr "A szabad időpontok beállításai elmentve."
+
+msgid "Free slots"
+msgstr "Szabad időpontok"
+
+msgid ""
+"Show visitors when you are free instead of what you are doing: add the "
+"<strong>Steady Calendar</strong> block and choose “Free slots”, or use "
+"<code>[steady_calendar mode=\"availability\"]</code>. Visitors see only free"
+" times — never your events — and send a request with one click. Calendars "
+"set to “Hidden” still block time here."
+msgstr ""
+"Mutassa meg a látogatóknak, mikor szabad, ahelyett, hogy mit csinál: adja "
+"hozzá a <strong>Steady Calendar</strong> blokkot, és válassza a „Szabad "
+"időpontok” lehetőséget, vagy használja a <code>[steady_calendar "
+"mode=\"availability\"]</code> rövidkódot. A látogatók csak a szabad "
+"időpontokat látják — az eseményeit soha —, és egy kattintással küldhetnek "
+"kérést. A „Rejtett” beállítású naptárak itt is lefoglalják az időt."
+
+msgid "Working hours"
+msgstr "Munkaidő"
+
+msgid ""
+"Leave a day empty if you do not take bookings that day. The second range is "
+"optional (for example, after a lunch break). Times are in the site’s time "
+"zone."
+msgstr ""
+"Hagyjon üresen egy napot, ha azon a napon nem fogad foglalást. A második "
+"idősáv nem kötelező (például ebédszünet utánra). Az időpontok a webhely "
+"időzónájában értendők."
+
+msgid "From"
+msgstr "Ettől"
+
+msgid "To"
+msgstr "Eddig"
+
+msgid "Slots"
+msgstr "Időpontok"
+
+msgid "Length of a slot"
+msgstr "Egy időpont hossza"
+
+msgid "minutes"
+msgstr "perc"
+
+msgid "New slot starts every"
+msgstr "Új időpont kezdődik"
+
+msgid "minutes (0 = right after the previous one)"
+msgstr "percenként (0 = közvetlenül az előző után)"
+
+msgid "Free time around busy events"
+msgstr "Szabad idő a foglalt események körül"
+
+msgid "minutes before and after"
+msgstr "perc előtte és utána"
+
+msgid "Earliest booking"
+msgstr "Legkorábbi foglalás"
+
+msgid "hours from now"
+msgstr "órával a mostani időponttól"
+
+msgid "Show free slots for"
+msgstr "Szabad időpontok megjelenítése"
+
+msgid "days ahead"
+msgstr "napra előre"
+
+msgid "How visitors send a request"
+msgstr "Hogyan küldhetnek kérést a látogatók"
+
+msgid ""
+"Fill in one or more. The visitor picks a slot and gets a ready message with "
+"the date and time."
+msgstr ""
+"Töltsön ki egyet vagy többet. A látogató kiválaszt egy időpontot, és kap egy"
+" kész üzenetet a dátummal és az időponttal."
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Phone number with country code."
+msgstr "Telefonszám országkóddal."
+
+msgid ""
+"Telegram does not let websites pre-fill a message, so the text is copied for"
+" the visitor to paste."
+msgstr ""
+"A Telegram nem engedi, hogy a webhelyek előre kitöltsék az üzenetet, ezért a"
+" szöveg a vágólapra kerül, és a látogató beillesztheti."
+
+msgid "Opens a direct message; the text is copied for the visitor to paste."
+msgstr ""
+"Közvetlen üzenetet nyit; a szöveg a vágólapra kerül, és a látogató "
+"beillesztheti."
+
+msgid "Own booking link"
+msgstr "Saját foglalási hivatkozás"
+
+msgid "Optional placeholders: {date} {time} {start} {end}."
+msgstr "Választható helyőrzők: {date} {time} {start} {end}."
+
+msgid "Message text"
+msgstr "Üzenet szövege"
+
+msgid "Hello! I would like to book {date}, {time}. Is this time still free?"
+msgstr ""
+"Szia! Szeretnék időpontot foglalni: {date}, {time}. Szabad még ez az "
+"időpont?"
+
+msgid ""
+"{date} and {time} are replaced with the chosen slot. Leave empty to use a "
+"ready-made text in the language of each page."
+msgstr ""
+"A {date} és a {time} helyére a kiválasztott időpont kerül. Hagyja üresen, ha"
+" az egyes oldalak nyelvén megírt kész szöveget szeretné használni."
+
+msgid "Save free-slot settings"
+msgstr "Szabad időpontok beállításainak mentése"
+
+msgid "Alert settings saved."
+msgstr "Értesítési beállítások elmentve."
+
+msgid "Alerts are off. Problems are still shown on this page."
+msgstr ""
+"Az értesítések ki vannak kapcsolva. A problémák továbbra is megjelennek ezen"
+" az oldalon."
+
+msgid ""
+"Test e-mail sent to %s. If it does not arrive within a few minutes, check "
+"the spam folder or set up an SMTP plugin."
+msgstr ""
+"Tesztüzenet elküldve ide: %s. Ha néhány percen belül nem érkezik meg, nézze "
+"meg a levélszemét mappát, vagy állítson be egy SMTP-bővítményt."
+
+msgid "E-mail alerts"
+msgstr "E-mail-értesítések"
+
+msgid ""
+"Get one e-mail when the calendar on your site stops updating — the Google "
+"connection is lost, a calendar link fails for over an hour, or automatic "
+"checks stop running — and one when it works again."
+msgstr ""
+"Kapjon egy e-mailt, ha a webhelyén lévő naptár nem frissül tovább — "
+"megszakadt a Google-kapcsolat, egy naptárhivatkozás több mint egy órája "
+"hibás, vagy leálltak az automatikus ellenőrzések —, és egy újabbat, amikor "
+"ismét minden működik."
+
+msgid "Right now: no problems."
+msgstr "Jelenleg: nincs probléma."
+
+msgid "Right now:"
+msgstr "Jelenleg:"
+
+msgid "Send e-mail alerts"
+msgstr "E-mail-értesítések küldése"
+
+msgid "Send to"
+msgstr "Címzett"
+
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Send a test e-mail"
+msgstr "Tesztüzenet küldése"
+
+msgid "Search engines"
+msgstr "Keresőmotorok"
+
+msgid ""
+"Describe upcoming events to Google and other search engines (Schema.org "
+"“Event”), so they can appear in search results. Only events whose calendar "
+"is set to “Show events” and that are not private."
+msgstr ""
+"A közelgő események leírása a Google és más keresőmotorok számára "
+"(Schema.org „Event”), hogy megjelenhessenek a találatok között. Csak az "
+"„Események megjelenítése” beállítású naptárak nem privát eseményei."
+
+msgid "Address used when an event has no location"
+msgstr "Cím a helyszín nélküli eseményekhez"
+
+msgid "e.g. studio address"
+msgstr "pl. a stúdió címe"
+
+msgid "Google account: not connected (optional)"
+msgstr "Google-fiók: nincs csatlakoztatva (nem kötelező)"
+
+msgid ""
+"Calendar links work without it. Connect Google only if you want live updates"
+" within seconds and private calendars without sharing a secret link — see "
+"“Google Cloud setup” below."
+msgstr ""
+"A naptárhivatkozások nélküle is működnek. Csak akkor csatlakoztassa a "
+"Google-t, ha másodperceken belüli frissítéseket és titkos hivatkozás "
+"megosztása nélküli privát naptárakat szeretne — lásd lent a „Google Cloud "
+"beállítása” részt."
+
+msgid ""
+"Either add a calendar link (iCal) below — quickest — or follow “Google Cloud"
+" setup” at the bottom to connect a Google account directly."
+msgstr ""
+"Adjon hozzá lent egy naptárhivatkozást (iCal) — ez a leggyorsabb —, vagy "
+"kövesse a lap alján a „Google Cloud beállítása” lépéseit a Google-fiók "
+"közvetlen csatlakoztatásához."
+
+msgid "hidden on the site"
+msgstr "rejtve a webhelyen"
+
+msgid "shown as “Busy”"
+msgstr "„Foglalt”-ként jelenik meg"
+
+msgid ""
+"Steady Calendar: no calendar to show yet. Connect Google or add a calendar "
+"link under Steady Calendar in the admin. (Only administrators see this "
+"message.)"
+msgstr ""
+"Steady Calendar: még nincs megjeleníthető naptár. Csatlakoztassa a Google-t,"
+" vagy adjon hozzá naptárhivatkozást az adminban, a Steady Calendar "
+"menüpontban. (Ezt az üzenetet csak az adminisztrátorok látják.)"
+
+msgid "Booking request"
+msgstr "Foglalási kérés"
+
+msgid "Previous days"
+msgstr "Előző napok"
+
+msgid "Next days"
+msgstr "Következő napok"
+
+msgid "No free time"
+msgstr "Nincs szabad időpont"
+
+msgid "No free time on these days."
+msgstr "Ezeken a napokon nincs szabad időpont."
+
+msgid "Next free day:"
+msgstr "Következő szabad nap:"
+
+msgid "No free time in the coming weeks. Please contact us directly."
+msgstr ""
+"A következő hetekben nincs szabad időpont. Kérjük, vedd fel velünk "
+"közvetlenül a kapcsolatot."
+
+msgid "Request this time"
+msgstr "Ezt az időpontot kérem"
+
+msgid "Send a request — we will confirm the time:"
+msgstr "Küldj kérést — visszaigazoljuk az időpontot:"
+
+msgid "Book online"
+msgstr "Online foglalás"
+
+msgid "The message is copied — paste it into the chat."
+msgstr "Az üzenetet kimásoltuk — illeszd be a csetbe."
+
+msgid "Contact us to book this time."
+msgstr "Vedd fel velünk a kapcsolatot, hogy lefoglald ezt az időpontot."
+
+msgid ""
+"Administrators only: add an e-mail, WhatsApp, Telegram, Instagram or booking"
+" link under Steady Calendar → Free slots, so visitors can send a request."
+msgstr ""
+"Csak adminisztrátoroknak: adjon meg e-mail-címet, WhatsApp-, Telegram- vagy "
+"Instagram-elérhetőséget, illetve foglalási hivatkozást a Steady Calendar → "
+"Szabad időpontok menüpontban, hogy a látogatók kérést küldhessenek."
+
+msgid "Free times"
+msgstr "Szabad időpontok"
+
+msgid ""
+"Free times are shown here. If you do not see them, please enable JavaScript "
+"or contact us directly."
+msgstr ""
+"Itt jelennek meg a szabad időpontok. Ha nem látod őket, kapcsold be a "
+"JavaScriptet, vagy vedd fel velünk közvetlenül a kapcsolatot."
+
+msgid ""
+"No calendars yet. Go to Steady Calendar in the admin menu to add a calendar "
+"link or connect Google."
+msgstr ""
+"Még nincsenek naptárak. Lépjen az adminmenü Steady Calendar pontjára "
+"naptárhivatkozás hozzáadásához vagy a Google csatlakoztatásához."
+
+msgid "Leave all unticked to use every calendar."
+msgstr "Ha egyiket sem jelöli be, minden naptár használatban lesz."
+
+msgid "hidden, blocks free slots only"
+msgstr "rejtett, csak a szabad időpontokat blokkolja"
+
+msgid "Events (calendar)"
+msgstr "Események (naptár)"
+
+msgid "Free slots for booking"
+msgstr "Szabad időpontok foglaláshoz"
+
+msgid ""
+"Visitors see only free times, never your events. Working hours and request "
+"options: Steady Calendar → Free slots."
+msgstr ""
+"A látogatók csak a szabad időpontokat látják, az eseményeit soha. Munkaidő "
+"és kérési lehetőségek: Steady Calendar → Szabad időpontok."
+
+msgid "free slots. The interactive view appears on the published page."
+msgstr ""
+"szabad időpontok. Az interaktív nézet a közzétett oldalon jelenik meg."
+
+msgid "Connect a calendar"
+msgstr "Naptár csatlakoztatása"
+
+msgid ""
+"Choose one way or use both: calendars from all sources can be shown "
+"together."
+msgstr ""
+"Válasszon egy módot, vagy használja mindkettőt: a különböző forrásokból "
+"származó naptárak együtt is megjeleníthetők."
+
+msgid "By link (iCal)"
+msgstr "Hivatkozással (iCal)"
+
+msgid ""
+"Quickest: copy the iCal link of any calendar — Google, Outlook, Apple "
+"iCloud, Airbnb, Booking.com — and paste it. No setup, no account access. "
+"Changes appear within 15 minutes."
+msgstr ""
+"A leggyorsabb: másolja ki bármely naptár iCal-hivatkozását — Google, "
+"Outlook, Apple iCloud, Airbnb, Booking.com —, és illessze be. Nincs "
+"beállítás, nincs fiókhozzáférés. A változások 15 percen belül megjelennek."
+
+msgid "No links yet."
+msgstr "Még nincs hivatkozás."
+
+msgid "Google account"
+msgstr "Google-fiók"
+
+msgid ""
+"Direct connection: changes appear on the site within seconds, and private "
+"calendars work without sharing a secret link. Needs a one-time Google Cloud "
+"setup (about 10 minutes)."
+msgstr ""
+"Közvetlen kapcsolat: a változások másodperceken belül megjelennek a "
+"webhelyen, a privát naptárak pedig titkos hivatkozás nélkül is működnek. "
+"Egyszeri Google Cloud-beállítás szükséges (kb. 10 perc)."
+
+msgid "Connected: %s"
+msgstr "Csatlakoztatva: %s"
+
+msgid "Google settings"
+msgstr "Google-beállítások"
+
+msgid "Not connected."
+msgstr "Nincs csatlakoztatva."
+
+msgid "Set up Google connection"
+msgstr "Google-kapcsolat beállítása"
+
+msgid "Check all links now"
+msgstr "Összes hivatkozás ellenőrzése most"
+
+msgid "%d link connected."
+msgid_plural "%d links connected."
+msgstr[0] "%d hivatkozás csatlakoztatva."
+msgstr[1] "%d hivatkozás csatlakoztatva."
+
+msgid "Show “%s” on the site as"
+msgstr "„%s” megjelenítése a webhelyen így"
+
+msgid "Rename events"
+msgstr "Események átnevezése"
+
+msgid ""
+"Leave a field empty to keep the original title. Useful to translate a "
+"holiday calendar for a language version of the site, or to shorten long "
+"titles. Applies everywhere this calendar is shown."
+msgstr ""
+"Hagyja üresen a mezőt az eredeti cím megtartásához. Hasznos egy ünnepnaptár "
+"lefordításához a webhely egyik nyelvi változatához vagy a hosszú címek "
+"rövidítéséhez. Mindenhol érvényes, ahol ez a naptár megjelenik."
+
+msgid "Title in the calendar"
+msgstr "Cím a naptárban"
+
+msgid "Shown on the site as"
+msgstr "A webhelyen így jelenik meg"
+
+msgid "%d renamed"
+msgid_plural "%d renamed"
+msgstr[0] "%d átnevezve"
+msgstr[1] "%d átnevezve"
+
+msgid "Colour"
+msgstr "Szín"
+
+msgid ""
+"With calendar colours: show a legend under a calendar that combines several "
+"calendars (visitors can switch each one off)"
+msgstr ""
+"Naptárszínek esetén: jelmagyarázat megjelenítése a több naptárat egyesítő "
+"naptár alatt (a látogatók mindegyiket kikapcsolhatják)"
+
+msgid "Calendars shown"
+msgstr "Megjelenített naptárak"
+
+msgid "Day"
+msgstr "Nap"
+
+msgid "15 minutes"
+msgstr "15 perc"
+
+msgid "30 minutes"
+msgstr "30 perc"
+
+msgid "1 hour"
+msgstr "1 óra"
+
+msgid "2 hours"
+msgstr "2 óra"
+
+msgid "Day and week view"
+msgstr "Napi és heti nézet"
+
+msgid "Rows every"
+msgstr "Sorok lépésköze"
+
+msgid ""
+"Which hours the time grid shows and how they are divided. Events outside "
+"these hours are still listed in the month and list views."
+msgstr ""
+"Mely órákat mutassa az idősáv, és hogyan legyenek felosztva. Az ezen kívül "
+"eső események továbbra is láthatók a havi és a lista nézetben."
+
+msgctxt "text case"
+msgid "Normal"
+msgstr "Normál"
+
+msgctxt "spacing"
+msgid "Normal"
+msgstr "Normál"

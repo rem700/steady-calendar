@@ -1,0 +1,1560 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Steady Calendar 0.6.4\n"
+"POT-Creation-Date: 2026-10-28 21:52+0000\n"
+"PO-Revision-Date: 2026-10-28 21:52+0000\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: steady-calendar\n"
+
+msgid "Every 15 minutes (Steady Calendar)"
+msgstr "Alle 15 Minuten (Steady Calendar)"
+
+msgid "Another sync is already running. Try again in a minute."
+msgstr ""
+"Es läuft bereits eine andere Synchronisierung. Versuche es in einer Minute "
+"erneut."
+
+msgid "Google did not return a sync token."
+msgstr "Google hat kein Sync-Token zurückgegeben."
+
+msgid "Could not save events to the database."
+msgstr "Die Termine konnten nicht in der Datenbank gespeichert werden."
+
+msgid ""
+"Google says this calendar no longer exists or is no longer shared with this "
+"account. Click “Refresh calendar list”."
+msgstr ""
+"Laut Google existiert dieser Kalender nicht mehr oder ist nicht mehr für "
+"dieses Konto freigegeben. Klicke auf „Kalenderliste aktualisieren“."
+
+msgid "Steady Calendar"
+msgstr "Steady Calendar"
+
+msgid "Copied"
+msgstr "Kopiert"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid ""
+"The connection attempt expired or did not start from this site. Please click"
+" “Connect” again."
+msgstr ""
+"Der Verbindungsversuch ist abgelaufen oder wurde nicht von dieser Website "
+"gestartet. Bitte klicke erneut auf „Verbinden“."
+
+msgid "Connection cancelled on the Google screen. Nothing was changed."
+msgstr ""
+"Die Verbindung wurde auf der Google-Seite abgebrochen. Es wurde nichts "
+"geändert."
+
+msgid "Google did not complete the connection (%s). Please try again."
+msgstr ""
+"Google hat die Verbindung nicht abgeschlossen (%s). Bitte versuche es "
+"erneut."
+
+msgid "Connected to Google."
+msgstr "Mit Google verbunden."
+
+msgid "Connected to Google. Now choose which calendars to show."
+msgstr ""
+"Mit Google verbunden. Wähle jetzt aus, welche Kalender angezeigt werden "
+"sollen."
+
+msgid "Client ID is required."
+msgstr "Die Client ID ist erforderlich."
+
+msgid ""
+"This does not look like a Google OAuth Client ID. It should end with "
+"“.apps.googleusercontent.com”. Make sure you copied the Client ID, not the "
+"project ID or the secret."
+msgstr ""
+"Das sieht nicht nach einer Google OAuth Client ID aus. Sie sollte auf "
+"„.apps.googleusercontent.com“ enden. Stelle sicher, dass du die Client ID "
+"kopiert hast – nicht die Projekt-ID oder das Secret."
+
+msgid "Client Secret is required."
+msgstr "Das Client Secret ist erforderlich."
+
+msgid "The saved Client Secret can no longer be read. Please enter it again."
+msgstr ""
+"Das gespeicherte Client Secret kann nicht mehr gelesen werden. Bitte gib es "
+"erneut ein."
+
+msgid "Credentials saved. Please connect your Google account again."
+msgstr "Zugangsdaten gespeichert. Bitte verbinde dein Google-Konto erneut."
+
+msgid "Credentials saved."
+msgstr "Zugangsdaten gespeichert."
+
+msgid "Credentials saved. Now click “Connect Google account”."
+msgstr "Zugangsdaten gespeichert. Klicke jetzt auf „Google-Konto verbinden“."
+
+msgid "Enter and save your Client ID and Client Secret first."
+msgstr ""
+"Gib zuerst deine Client ID und dein Client Secret ein und speichere sie."
+
+msgid ""
+"Disconnected from Google and removed the cached events. Your calendar "
+"choices are kept for when you reconnect."
+msgstr ""
+"Die Verbindung zu Google wurde getrennt und die zwischengespeicherten "
+"Termine wurden entfernt. Deine Kalenderauswahl bleibt für eine erneute "
+"Verbindung erhalten."
+
+msgid "Calendar list updated: %d calendar found."
+msgid_plural "Calendar list updated: %d calendars found."
+msgstr[0] "Kalenderliste aktualisiert: %d Kalender gefunden."
+msgstr[1] "Kalenderliste aktualisiert: %d Kalender gefunden."
+
+msgid ""
+"Saved. No calendars are selected, so nothing will be shown on the site."
+msgstr ""
+"Gespeichert. Es sind keine Kalender ausgewählt, daher wird auf der Website "
+"nichts angezeigt."
+
+msgid "Saved: %d calendar selected."
+msgid_plural "Saved: %d calendars selected."
+msgstr[0] "Gespeichert: %d Kalender ausgewählt."
+msgstr[1] "Gespeichert: %d Kalender ausgewählt."
+
+msgid ""
+"Nothing to sync: connect Google and choose at least one calendar first."
+msgstr ""
+"Nichts zu synchronisieren: Verbinde zuerst Google und wähle mindestens einen"
+" Kalender aus."
+
+msgid ""
+"Display settings saved. Calendars on the site use them unless a block "
+"overrides them."
+msgstr ""
+"Anzeige-Einstellungen gespeichert. Die Kalender auf der Website verwenden "
+"sie, sofern ein Block sie nicht überschreibt."
+
+msgid "Show on your site"
+msgstr "Auf deiner Website anzeigen"
+
+msgid ""
+"In the block editor, add the <strong>Steady Calendar</strong> block — every "
+"option below can be changed per block in its sidebar. Elsewhere use the "
+"shortcode <code>[steady_calendar]</code>."
+msgstr ""
+"Füge im Block-Editor den Block <strong>Steady Calendar</strong> hinzu – jede"
+" der folgenden Optionen lässt sich pro Block in dessen Seitenleiste ändern. "
+"An anderen Stellen verwendest du den Shortcode "
+"<code>[steady_calendar]</code>."
+
+msgid "Shortcode examples and calendar keys"
+msgstr "Shortcode-Beispiele und Kalender-Schlüssel"
+
+msgid "Any appearance option can be added to the shortcode, for example:"
+msgstr ""
+"Jede Darstellungsoption kann dem Shortcode hinzugefügt werden, zum Beispiel:"
+
+msgid "Views and content"
+msgstr "Ansichten und Inhalt"
+
+msgid "Month"
+msgstr "Monat"
+
+msgid "Week"
+msgstr "Woche"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Starting view"
+msgstr "Startansicht"
+
+msgid "Views visitors can switch to"
+msgstr "Ansichten, zwischen denen Besucher wechseln können"
+
+msgid "Event colours"
+msgstr "Terminfarben"
+
+msgid "Theme / settings colour"
+msgstr "Farbe aus Theme / Einstellungen"
+
+msgid "Colours from Google Calendar"
+msgstr "Farben aus Google Kalender"
+
+msgid "Details"
+msgstr "Details"
+
+msgid ""
+"Show location and description when a visitor opens an event (private events "
+"always show only “Busy”)"
+msgstr ""
+"Ort und Beschreibung anzeigen, wenn ein Besucher einen Termin öffnet "
+"(private Termine zeigen immer nur „Belegt“)"
+
+msgid "Switch to the list view on narrow screens (phones)"
+msgstr "Auf schmalen Bildschirmen (Smartphones) zur Listenansicht wechseln"
+
+msgid "Dates, times and week start"
+msgstr "Datum, Uhrzeit und Wochenbeginn"
+
+msgid ""
+"Follow the language of the page (recommended for multilingual sites): month "
+"names, 24- or 12-hour clock and the first day of the week come from that "
+"language automatically"
+msgstr ""
+"Der Sprache der Seite folgen (empfohlen für mehrsprachige Websites): "
+"Monatsnamen, 24- oder 12-Stunden-Format und der erste Wochentag werden "
+"automatisch aus dieser Sprache übernommen"
+
+msgid ""
+"Use the time format and “Week Starts On” from Settings → General for every "
+"language"
+msgstr ""
+"Für alle Sprachen das Zeitformat und „Woche beginnt am“ aus Einstellungen → "
+"Allgemein verwenden"
+
+msgid "Colours"
+msgstr "Farben"
+
+msgid ""
+"Leave a colour empty to take it from your theme automatically. Swatches are "
+"your theme’s palette."
+msgstr ""
+"Lass eine Farbe leer, um sie automatisch aus deinem Theme zu übernehmen. Die"
+" Farbfelder entsprechen der Palette deines Themes."
+
+msgid "Accent"
+msgstr "Akzent"
+
+msgid "Event background"
+msgstr "Termin-Hintergrund"
+
+msgid "Event text"
+msgstr "Termin-Text"
+
+msgid "Buttons"
+msgstr "Buttons"
+
+msgid "Button text"
+msgstr "Button-Text"
+
+msgid "Today highlight"
+msgstr "Hervorhebung von heute"
+
+msgid "Grid lines"
+msgstr "Rasterlinien"
+
+msgid "Calendar background"
+msgstr "Kalender-Hintergrund"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "automatic"
+msgstr "automatisch"
+
+msgid "Title font"
+msgstr "Schriftart des Titels"
+
+msgid "Same as theme headings"
+msgstr "Wie die Überschriften des Themes"
+
+msgid "Same as body text"
+msgstr "Wie der Fließtext"
+
+msgid "Title size"
+msgstr "Titelgröße"
+
+msgid "Event text size"
+msgstr "Textgröße der Termine"
+
+msgid "UPPERCASE"
+msgstr "GROSSBUCHSTABEN"
+
+msgid "Event style"
+msgstr "Termin-Stil"
+
+msgid "Filled"
+msgstr "Gefüllt"
+
+msgid "Soft tint"
+msgstr "Leichte Tönung"
+
+msgid "Outline"
+msgstr "Umriss"
+
+msgid "Dot"
+msgstr "Punkt"
+
+msgid "Button style"
+msgstr "Button-Stil"
+
+msgid "Text only"
+msgstr "Nur Text"
+
+msgid "Full grid"
+msgstr "Vollständiges Raster"
+
+msgid "Horizontal only"
+msgstr "Nur horizontal"
+
+msgid "No lines (tiles)"
+msgstr "Keine Linien (Kacheln)"
+
+msgid "Spacing"
+msgstr "Abstände"
+
+msgid "Compact"
+msgstr "Kompakt"
+
+msgid "Roomy"
+msgstr "Großzügig"
+
+msgid "Shadow"
+msgstr "Schatten"
+
+msgid "None"
+msgstr "Keiner"
+
+msgid "Soft card"
+msgstr "Weiche Karte"
+
+msgid "Toolbar layout"
+msgstr "Layout der Werkzeugleiste"
+
+msgid "Title in the centre"
+msgstr "Titel in der Mitte"
+
+msgid "Title on the left"
+msgstr "Titel links"
+
+msgid "“Today” button"
+msgstr "„Heute“-Button"
+
+msgid "Show"
+msgstr "Anzeigen"
+
+msgid "Hide"
+msgstr "Ausblenden"
+
+msgid "View switcher"
+msgstr "Ansichtsumschalter"
+
+msgid "Weekends"
+msgstr "Wochenenden"
+
+msgid "Week numbers"
+msgstr "Kalenderwochen"
+
+msgid "Times in month view"
+msgstr "Uhrzeiten in der Monatsansicht"
+
+msgid "Typography, shape and toolbar"
+msgstr "Typografie, Form und Werkzeugleiste"
+
+msgid "Corner radius"
+msgstr "Eckenradius"
+
+msgid "Custom CSS"
+msgstr "Individuelles CSS"
+
+msgid ""
+"For fine-tuning. Loaded only on pages with a calendar. Useful selectors: "
+"<code>.steady-calendar</code>, <code>.fc-toolbar-title</code>, <code>.fc-"
+"event</code>, <code>.fc-day-today</code>, <code>.steady-"
+"calendar__dialog</code>. Variables: <code>--steady-accent</code>, "
+"<code>--steady-radius</code>."
+msgstr ""
+"Für die Feinabstimmung. Wird nur auf Seiten mit einem Kalender geladen. "
+"Nützliche Selektoren: <code>.steady-calendar</code>, <code>.fc-toolbar-"
+"title</code>, <code>.fc-event</code>, <code>.fc-day-today</code>, "
+"<code>.steady-calendar__dialog</code>. Variablen: <code>--steady-"
+"accent</code>, <code>--steady-radius</code>."
+
+msgid "Save display settings"
+msgstr "Anzeige-Einstellungen speichern"
+
+msgid "Instant updates are on."
+msgstr "Sofort-Aktualisierungen sind aktiviert."
+
+msgid "Synced: %d event in the local copy."
+msgid_plural "Synced: %d events in the local copy."
+msgstr[0] "Synchronisiert: %d Termin in der lokalen Kopie."
+msgstr[1] "Synchronisiert: %d Termine in der lokalen Kopie."
+
+msgid "Problems:"
+msgstr "Probleme:"
+
+msgid "Connection lost"
+msgstr "Verbindung verloren"
+
+msgid "Not set up yet"
+msgstr "Noch nicht eingerichtet"
+
+msgid "Not connected"
+msgstr "Nicht verbunden"
+
+msgid "Connected, with a recent problem"
+msgstr "Verbunden, mit einem kürzlich aufgetretenen Problem"
+
+msgid "Connected, but %d calendar has a sync problem (see below)"
+msgid_plural "Connected, but %d calendars have sync problems (see below)"
+msgstr[0] ""
+"Verbunden, aber %d Kalender hat ein Synchronisierungsproblem (siehe unten)"
+msgstr[1] ""
+"Verbunden, aber %d Kalender haben Synchronisierungsprobleme (siehe unten)"
+
+msgid "Connected"
+msgstr "Verbunden"
+
+msgid "Google account: %1$s · connected %2$s ago"
+msgstr "Google-Konto: %1$s · verbunden vor %2$s"
+
+msgid "%s ago"
+msgstr "vor %s"
+
+msgid ""
+"Follow the setup guide below: create a Google Cloud OAuth client, paste its "
+"Client ID and Secret, then connect."
+msgstr ""
+"Folge der Einrichtungsanleitung unten: Erstelle einen Google Cloud OAuth-"
+"Client, füge seine Client ID und sein Secret ein und verbinde dich dann."
+
+msgid ""
+"Enter the Client Secret again in “Google Cloud setup” below, then reconnect."
+msgstr ""
+"Gib das Client Secret unten unter „Google Cloud einrichten“ erneut ein und "
+"verbinde dich dann neu."
+
+msgid "Reconnect Google account"
+msgstr "Google-Konto erneut verbinden"
+
+msgid "Connect Google account"
+msgstr "Google-Konto verbinden"
+
+msgid "Sync now"
+msgstr "Jetzt synchronisieren"
+
+msgid "Refresh calendar list"
+msgstr "Kalenderliste aktualisieren"
+
+msgid "Reconnect"
+msgstr "Erneut verbinden"
+
+msgid "Disconnect"
+msgstr "Verbindung trennen"
+
+msgid "Calendars to show"
+msgstr "Anzuzeigende Kalender"
+
+msgid ""
+"List fetched from Google %s ago. Private calendars work too: only events "
+"from the calendars you tick here will ever be read."
+msgstr ""
+"Liste vor %s von Google abgerufen. Private Kalender funktionieren auch: Es "
+"werden immer nur Termine aus den Kalendern gelesen, die du hier anhakst."
+
+msgid "Calendars"
+msgstr "Kalender"
+
+msgid "main"
+msgstr "Hauptkalender"
+
+msgid "Save selection"
+msgstr "Auswahl speichern"
+
+msgid "No calendars selected yet, so nothing is being synced."
+msgstr "Noch keine Kalender ausgewählt, daher wird nichts synchronisiert."
+
+msgid "%1$s from %2$s"
+msgstr "%1$s aus %2$s"
+
+msgid "%d event"
+msgid_plural "%d events"
+msgstr[0] "%d Termin"
+msgstr[1] "%d Termine"
+
+msgid "%d calendar"
+msgid_plural "%d calendars"
+msgstr[0] "%d Kalender"
+msgstr[1] "%d Kalendern"
+
+msgid "checked with Google %s ago"
+msgstr "vor %s mit Google abgeglichen"
+
+msgid "not synced yet"
+msgstr "noch nicht synchronisiert"
+
+msgid "next automatic check in %s"
+msgstr "nächste automatische Prüfung in %s"
+
+msgid "next automatic check is due (runs on the next site visit)"
+msgstr ""
+"nächste automatische Prüfung ist fällig (läuft beim nächsten Website-Besuch)"
+
+msgid "Events:"
+msgstr "Termine:"
+
+msgid "Changes are still picked up by the regular check every 15 minutes."
+msgstr ""
+"Änderungen werden weiterhin durch die reguläre Prüfung alle 15 Minuten "
+"übernommen."
+
+msgid "Instant updates:"
+msgstr "Sofort-Aktualisierungen:"
+
+msgid "off, because %1$s. %2$s"
+msgstr "deaktiviert, weil %1$s. %2$s"
+
+msgid "Next automatic attempt in %s."
+msgstr "Nächster automatischer Versuch in %s."
+
+msgid "Try instant updates again"
+msgstr "Sofort-Aktualisierungen erneut versuchen"
+
+msgid "starting with the next check."
+msgstr "ab der nächsten Prüfung."
+
+msgid "on for %1$d of %2$d calendars"
+msgstr "aktiviert für %1$d von %2$d Kalendern"
+
+msgid "last change notice from Google %s ago"
+msgstr "letzte Änderungsmeldung von Google vor %s"
+
+msgid "no change notices received yet"
+msgstr "noch keine Änderungsmeldungen erhalten"
+
+msgid "renewed automatically, next renewal in %s"
+msgstr "wird automatisch erneuert, nächste Erneuerung in %s"
+
+msgid ""
+"%d calendar does not support instant updates (typical for holiday calendars)"
+" and is checked every 15 minutes"
+msgid_plural ""
+"%d calendars do not support instant updates (typical for holiday calendars) "
+"and are checked every 15 minutes"
+msgstr[0] ""
+"%d Kalender unterstützt keine Sofort-Aktualisierungen (typisch für "
+"Feiertagskalender) und wird alle 15 Minuten geprüft"
+msgstr[1] ""
+"%d Kalender unterstützen keine Sofort-Aktualisierungen (typisch für "
+"Feiertagskalender) und werden alle 15 Minuten geprüft"
+
+msgid "%1$s · checked %2$s ago"
+msgstr "%1$s · geprüft vor %2$s"
+
+msgid "Coming up (from the local copy)"
+msgstr "Demnächst (aus der lokalen Kopie)"
+
+msgid ""
+"This is exactly what the site will read. Visitors do not see this preview."
+msgstr "Genau das liest die Website aus. Besucher sehen diese Vorschau nicht."
+
+msgid "No upcoming events in the selected calendars."
+msgstr "Keine anstehenden Termine in den ausgewählten Kalendern."
+
+msgid "When"
+msgstr "Wann"
+
+msgid "Event"
+msgstr "Termin"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "(no title)"
+msgstr "(ohne Titel)"
+
+msgid "private"
+msgstr "privat"
+
+msgid "all day"
+msgstr "ganztägig"
+
+msgid "Google Cloud setup"
+msgstr "Google Cloud einrichten"
+
+msgid "Open %s and create a project (any name)."
+msgstr "Öffne %s und erstelle ein Projekt (beliebiger Name)."
+
+msgid "APIs & Services → Library → find “Google Calendar API” → Enable."
+msgstr ""
+"„APIs & Services → Library“ → „Google Calendar API“ suchen → „Enable“ "
+"(Aktivieren)."
+
+msgid ""
+"Google Auth Platform (OAuth consent screen) → user type “External” → fill in"
+" app name and your email. Under Data access, add the scope "
+"“…/auth/calendar.readonly”."
+msgstr ""
+"„Google Auth Platform“ (OAuth-Zustimmungsbildschirm) → Nutzertyp „External“ "
+"→ App-Namen und deine E-Mail-Adresse eintragen. Füge unter „Data access“ den"
+" Bereich „…/auth/calendar.readonly“ hinzu."
+
+msgid ""
+"Clients → Create client → type “Web application”. Under “Authorized redirect"
+" URIs” add exactly this address:"
+msgstr ""
+"„Clients“ → „Create client“ → Typ „Web application“. Füge unter „Authorized "
+"redirect URIs“ genau diese Adresse hinzu:"
+
+msgid "Copy"
+msgstr "Kopieren"
+
+msgid "Copy the Client ID and Client Secret into the form below and save."
+msgstr ""
+"Kopiere die Client ID und das Client Secret in das Formular unten und "
+"speichere."
+
+msgid "Important:"
+msgstr "Wichtig:"
+
+msgid ""
+"on the Audience page, click “Publish app” to move it to “In production”. "
+"While the app is in “Testing”, Google cuts off access every 7 days. Google "
+"will show an “unverified app” warning when you connect — that is expected "
+"for your own private app: click “Advanced” → “Go to … (unsafe)”."
+msgstr ""
+"Klicke auf der Seite „Audience“ auf „Publish app“, um sie in den Status „In "
+"production“ zu versetzen. Solange sich die App im Status „Testing“ befindet,"
+" sperrt Google den Zugriff alle 7 Tage. Beim Verbinden zeigt Google eine "
+"Warnung zu einer „unverified app“ (nicht überprüfte App) an – das ist bei "
+"deiner eigenen privaten App zu erwarten: Klicke auf „Advanced“ → „Go to … "
+"(unsafe)“."
+
+msgid "Client ID"
+msgstr "Client ID"
+
+msgid "Client Secret"
+msgstr "Client Secret"
+
+msgid "Saved — leave empty to keep it"
+msgstr "Gespeichert – leer lassen, um es beizubehalten"
+
+msgid ""
+"Stored encrypted with your site’s security keys. Never shown again after "
+"saving."
+msgstr ""
+"Wird mit den Sicherheitsschlüsseln deiner Website verschlüsselt gespeichert."
+" Nach dem Speichern wird es nie wieder angezeigt."
+
+msgid "Save credentials"
+msgstr "Zugangsdaten speichern"
+
+msgid "You are not allowed to change Steady Calendar settings."
+msgstr "Du darfst die Einstellungen von Steady Calendar nicht ändern."
+
+msgid ""
+"Steady Calendar: no calendar to show yet. Connect Google and choose "
+"calendars under Steady Calendar in the admin. (Only administrators see this "
+"message.)"
+msgstr ""
+"Steady Calendar: Noch kein Kalender zum Anzeigen vorhanden. Verbinde Google "
+"und wähle im Adminbereich unter Steady Calendar Kalender aus. (Nur "
+"Administratoren sehen diese Meldung.)"
+
+msgid "Busy"
+msgstr "Belegt"
+
+msgid "All day"
+msgstr "Ganztägig"
+
+msgid "Location"
+msgstr "Ort"
+
+msgid "Add to my Google Calendar"
+msgstr "Zu meinem Google Kalender hinzufügen"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Events could not be loaded right now. Please try again later."
+msgstr ""
+"Die Termine konnten gerade nicht geladen werden. Bitte versuche es später "
+"erneut."
+
+msgid "Open in Google Maps"
+msgstr "In Google Maps öffnen"
+
+msgid "No upcoming events."
+msgstr "Keine anstehenden Termine."
+
+msgid ""
+"Stored credentials can no longer be decrypted (the security keys in wp-"
+"config.php were changed). Please enter the Client Secret again and "
+"reconnect."
+msgstr ""
+"Die gespeicherten Zugangsdaten können nicht mehr entschlüsselt werden (die "
+"Sicherheitsschlüssel in wp-config.php wurden geändert). Bitte gib das Client"
+" Secret erneut ein und verbinde dich neu."
+
+msgid ""
+"Google did not return a long-term access token. Remove Steady Calendar from "
+"your Google account’s third-party access page and connect again."
+msgstr ""
+"Google hat kein langfristiges Zugriffstoken zurückgegeben. Entferne Steady "
+"Calendar auf der Seite für Drittanbieter-Zugriff deines Google-Kontos und "
+"verbinde dich erneut."
+
+msgid "Not connected to Google."
+msgstr "Nicht mit Google verbunden."
+
+msgid "Google returned an unexpected response while issuing an access token."
+msgstr ""
+"Google hat beim Ausstellen eines Zugriffstokens eine unerwartete Antwort "
+"zurückgegeben."
+
+msgid ""
+"Could not reach Google: %s. This is usually temporary; if it keeps "
+"happening, your host may be blocking outgoing connections."
+msgstr ""
+"Google konnte nicht erreicht werden: %s. Das ist meist nur vorübergehend; "
+"wenn es immer wieder passiert, blockiert dein Hoster möglicherweise "
+"ausgehende Verbindungen."
+
+msgid ""
+"Google revoked access. Common causes: the Google Cloud app is still in "
+"“Testing” mode (access then expires after 7 days), the account password was "
+"changed, or access was removed in the Google account settings. Publish the "
+"app to “In production” and reconnect."
+msgstr ""
+"Google hat den Zugriff widerrufen. Häufige Ursachen: Die Google Cloud App "
+"befindet sich noch im Modus „Testing“ (der Zugriff läuft dann nach 7 Tagen "
+"ab), das Passwort des Kontos wurde geändert oder der Zugriff wurde in den "
+"Einstellungen des Google-Kontos entfernt. Veröffentliche die App mit „In "
+"production“ und verbinde dich erneut."
+
+msgid ""
+"Google rejected the Client ID or Client Secret. Check both values in the "
+"settings below — they must come from the same OAuth client in Google Cloud."
+msgstr ""
+"Google hat die Client ID oder das Client Secret abgelehnt. Prüfe beide Werte"
+" in den Einstellungen unten – sie müssen vom selben OAuth-Client in Google "
+"Cloud stammen."
+
+msgid ""
+"The redirect URI does not match. Copy the redirect URI shown below into your"
+" OAuth client in Google Cloud exactly as written."
+msgstr ""
+"Die Weiterleitungs-URI stimmt nicht überein. Kopiere die unten angezeigte "
+"Weiterleitungs-URI exakt so in deinen OAuth-Client in Google Cloud."
+
+msgid "Google no longer accepts the saved access. Please reconnect."
+msgstr ""
+"Google akzeptiert den gespeicherten Zugriff nicht mehr. Bitte verbinde dich "
+"erneut."
+
+msgid ""
+"Google Calendar API is not enabled in your Google Cloud project. Enable it "
+"under APIs & Services → Library."
+msgstr ""
+"Die Google Calendar API ist in deinem Google Cloud Projekt nicht aktiviert. "
+"Aktiviere sie unter „APIs & Services → Library“."
+
+msgid ""
+"Calendar access was not granted. Reconnect and tick the calendar permission "
+"on the Google consent screen."
+msgstr ""
+"Der Kalenderzugriff wurde nicht gewährt. Verbinde dich erneut und hake auf "
+"dem Google-Zustimmungsbildschirm die Kalenderberechtigung an."
+
+msgid ""
+"Google is temporarily limiting requests. Steady Calendar will retry "
+"automatically."
+msgstr ""
+"Google begrenzt vorübergehend die Anfragen. Steady Calendar versucht es "
+"automatisch erneut."
+
+msgid ""
+"Google is having temporary problems. Steady Calendar will retry "
+"automatically."
+msgstr ""
+"Bei Google gibt es vorübergehende Probleme. Steady Calendar versucht es "
+"automatisch erneut."
+
+msgid "Google returned an error (%1$d %2$s): %3$s"
+msgstr "Google hat einen Fehler zurückgegeben (%1$d %2$s): %3$s"
+
+msgid "no details"
+msgstr "keine Details"
+
+msgid ""
+"the site is not served over HTTPS, and Google only sends notifications to "
+"HTTPS addresses"
+msgstr ""
+"die Website nicht über HTTPS ausgeliefert wird und Google Benachrichtigungen"
+" nur an HTTPS-Adressen sendet"
+
+msgid "the site runs on a local address that Google cannot reach"
+msgstr ""
+"die Website unter einer lokalen Adresse läuft, die Google nicht erreichen "
+"kann"
+
+msgid ""
+"Google refused to send notifications to this site’s address. Google may "
+"require the domain to be verified for this Google Cloud project (Search "
+"Console). Google said: %s"
+msgstr ""
+"Google hat sich geweigert, Benachrichtigungen an die Adresse dieser Website "
+"zu senden. Möglicherweise verlangt Google, dass die Domain für dieses Google"
+" Cloud Projekt bestätigt wird (Search Console). Meldung von Google: %s"
+
+msgid ""
+"Google did not accept the notification address. It must be a public HTTPS "
+"address with a valid certificate. Google said: %s"
+msgstr ""
+"Google hat die Benachrichtigungsadresse nicht akzeptiert. Sie muss eine "
+"öffentliche HTTPS-Adresse mit gültigem Zertifikat sein. Meldung von Google: "
+"%s"
+
+msgid "Google could not start instant updates: %s"
+msgstr "Google konnte die Sofort-Aktualisierungen nicht starten: %s"
+
+msgid ""
+"No calendars selected yet. Go to Steady Calendar in the admin menu to "
+"connect Google and choose calendars."
+msgstr ""
+"Noch keine Kalender ausgewählt. Öffne Steady Calendar im Admin-Menü, um "
+"Google zu verbinden und Kalender auszuwählen."
+
+msgid "Leave all unticked to show every selected calendar."
+msgstr "Lass alle Häkchen weg, um alle ausgewählten Kalender anzuzeigen."
+
+msgid "Default (site settings)"
+msgstr "Standard (Website-Einstellungen)"
+
+msgid "Calendar colours"
+msgstr "Kalenderfarben"
+
+msgid "Typography & shape"
+msgstr "Typografie & Form"
+
+msgid "Same as headings in the theme"
+msgstr "Wie die Überschriften im Theme"
+
+msgid "Corner radius (px)"
+msgstr "Eckenradius (px)"
+
+msgid "Toolbar & content"
+msgstr "Werkzeugleiste & Inhalt"
+
+msgid "Default (from plugin settings)"
+msgstr "Standard (aus den Plugin-Einstellungen)"
+
+msgid "Theme accent colour"
+msgstr "Akzentfarbe des Themes"
+
+msgid ""
+"upcoming events preview. The interactive calendar appears on the published "
+"page."
+msgstr ""
+"Vorschau der anstehenden Termine. Der interaktive Kalender erscheint auf der"
+" veröffentlichten Seite."
+
+msgid "Today"
+msgstr "Heute"
+
+msgid ""
+"The connection to Google was lost: %s Open the plugin page and click "
+"“Reconnect Google account”."
+msgstr ""
+"Die Verbindung zu Google wurde unterbrochen: %s Öffne die Plugin-Seite und "
+"klicke auf „Google-Konto erneut verbinden“."
+
+msgid ""
+"Automatic checks for calendar changes have not run for %s, so the site may "
+"show outdated events. WordPress runs scheduled tasks when someone visits the"
+" site; if “DISABLE_WP_CRON” is set in wp-config.php, make sure a real cron "
+"job calls wp-cron.php, or ask your host."
+msgstr ""
+"Die automatischen Prüfungen auf Kalenderänderungen sind %s lang nicht "
+"gelaufen, daher zeigt die Website möglicherweise veraltete Termine. "
+"WordPress führt geplante Aufgaben aus, wenn jemand die Website besucht; wenn"
+" in wp-config.php „DISABLE_WP_CRON“ gesetzt ist, stelle sicher, dass ein "
+"echter Cronjob wp-cron.php aufruft, oder frage deinen Hoster."
+
+msgid "[%s] Steady Calendar: test e-mail"
+msgstr "[%s] Steady Calendar: Test-E-Mail"
+
+msgid ""
+"This is a test from Steady Calendar. Alerts about calendar problems will "
+"arrive at this address."
+msgstr ""
+"Dies ist eine Test-E-Mail von Steady Calendar. Benachrichtigungen über "
+"Kalenderprobleme werden an diese Adresse gesendet."
+
+msgid ""
+"WordPress could not send the e-mail. Many hosts need an SMTP plugin for "
+"e-mail to work."
+msgstr ""
+"WordPress konnte die E-Mail nicht senden. Bei vielen Hostern ist für den "
+"E-Mail-Versand ein SMTP-Plugin nötig."
+
+msgid ""
+"Steady Calendar noticed a problem: the calendar on your site may not be "
+"showing current events."
+msgstr ""
+"Steady Calendar hat ein Problem bemerkt: Der Kalender auf deiner Website "
+"zeigt möglicherweise keine aktuellen Termine."
+
+msgid ""
+"The site keeps showing the last events it received until this is fixed."
+msgstr ""
+"Bis das behoben ist, zeigt die Website weiterhin die zuletzt empfangenen "
+"Termine."
+
+msgid "Details and fixes: %s"
+msgstr "Details und Lösungen: %s"
+
+msgid "You will get one more e-mail when everything works again."
+msgstr "Sobald wieder alles funktioniert, bekommst du noch eine E-Mail."
+
+msgid "[%s] Steady Calendar: calendar updates need attention"
+msgstr ""
+"[%s] Steady Calendar: Kalender-Aktualisierungen brauchen Aufmerksamkeit"
+
+msgid "[%s] Steady Calendar: everything works again"
+msgstr "[%s] Steady Calendar: Alles funktioniert wieder"
+
+msgid ""
+"The calendar problems reported earlier are solved. Your site shows current "
+"events again."
+msgstr ""
+"Die zuvor gemeldeten Kalenderprobleme sind behoben. Deine Website zeigt "
+"wieder aktuelle Termine."
+
+msgid ""
+"This does not look like a calendar link. It should start with https:// or "
+"webcal:// — in Google Calendar, Outlook or Apple Calendar look for “iCal”, "
+"“ICS” or “Subscribe” / “Publish calendar”."
+msgstr ""
+"Das sieht nicht nach einem Kalenderlink aus. Er sollte mit https:// oder "
+"webcal:// beginnen – suche in Google Kalender, Outlook oder Apple Kalender "
+"nach „iCal“, „ICS“ oder „Abonnieren“ / „Kalender veröffentlichen“."
+
+msgid "You have reached the maximum number of calendar links."
+msgstr "Du hast die maximale Anzahl an Kalenderlinks erreicht."
+
+msgid "This calendar link has already been added."
+msgstr "Dieser Kalenderlink wurde bereits hinzugefügt."
+
+msgid "The calendar link did not return any content."
+msgstr "Der Kalenderlink hat keinen Inhalt geliefert."
+
+msgid ""
+"This address cannot be used: it must be a public web address (not a local or"
+" private network address)."
+msgstr ""
+"Diese Adresse kann nicht verwendet werden: Sie muss eine öffentliche "
+"Webadresse sein (keine Adresse aus einem lokalen oder privaten Netzwerk)."
+
+msgid ""
+"The calendar server did not answer in time. It will be tried again "
+"automatically."
+msgstr ""
+"Der Kalenderserver hat nicht rechtzeitig geantwortet. Es wird automatisch "
+"erneut versucht."
+
+msgid ""
+"Could not download the calendar (%s). It will be tried again automatically."
+msgstr ""
+"Der Kalender konnte nicht heruntergeladen werden (%s). Es wird automatisch "
+"erneut versucht."
+
+msgid ""
+"The calendar server refused access. If this is a private (secret) link, it "
+"may have been reset — copy the current link from your calendar app and add "
+"it again."
+msgstr ""
+"Der Kalenderserver hat den Zugriff verweigert. Wenn es ein privater "
+"(geheimer) Link ist, wurde er möglicherweise zurückgesetzt – kopiere den "
+"aktuellen Link aus deiner Kalender-App und füge ihn erneut hinzu."
+
+msgid ""
+"The calendar was not found at this link. It may have been deleted, "
+"unpublished, or the link changed."
+msgstr ""
+"Unter diesem Link wurde kein Kalender gefunden. Er wurde möglicherweise "
+"gelöscht oder nicht mehr veröffentlicht, oder der Link hat sich geändert."
+
+msgid ""
+"The calendar server answered with an error (HTTP %d). It will be tried again"
+" automatically."
+msgstr ""
+"Der Kalenderserver hat mit einem Fehler geantwortet (HTTP %d). Es wird "
+"automatisch erneut versucht."
+
+msgid ""
+"This link opens a web page, not a calendar file. Use the link labelled "
+"“iCal”, “ICS” or “Subscribe”, not the address of the calendar’s web page."
+msgstr ""
+"Dieser Link öffnet eine Webseite, keine Kalenderdatei. Verwende den Link mit"
+" der Bezeichnung „iCal“, „ICS“ oder „Abonnieren“, nicht die Adresse der "
+"Webseite des Kalenders."
+
+msgid ""
+"Nothing to sync: connect Google and choose a calendar, or add a calendar "
+"link first."
+msgstr ""
+"Nichts zu synchronisieren: Verbinde zuerst Google und wähle einen Kalender "
+"aus oder füge einen Kalenderlink hinzu."
+
+msgid ""
+"Calendar “%1$s” added: %2$d event in the next 12 months. It now appears in "
+"every calendar on the site that shows all calendars."
+msgid_plural ""
+"Calendar “%1$s” added: %2$d events in the next 12 months. It now appears in "
+"every calendar on the site that shows all calendars."
+msgstr[0] ""
+"Kalender „%1$s“ hinzugefügt: %2$d Termin in den nächsten 12 Monaten. Er "
+"erscheint jetzt in jedem Kalender auf der Website, der alle Kalender "
+"anzeigt."
+msgstr[1] ""
+"Kalender „%1$s“ hinzugefügt: %2$d Termine in den nächsten 12 Monaten. Er "
+"erscheint jetzt in jedem Kalender auf der Website, der alle Kalender "
+"anzeigt."
+
+msgid "Calendar “%s” removed, together with its events on the site."
+msgstr ""
+"Kalender „%s“ wurde zusammen mit seinen Terminen auf der Website entfernt."
+
+msgid "Calendar links saved."
+msgstr "Kalenderlinks gespeichert."
+
+msgid "Show events"
+msgstr "Termine anzeigen"
+
+msgid "Only “Busy”, no details"
+msgstr "Nur „Belegt“, ohne Details"
+
+msgid "Hidden — only blocks free slots"
+msgstr "Ausgeblendet – blockiert nur freie Zeitfenster"
+
+msgid "What visitors see"
+msgstr "Was Besucher sehen"
+
+msgid "Calendar links (iCal)"
+msgstr "Kalenderlinks (iCal)"
+
+msgid ""
+"Show any calendar that offers an iCal / ICS / webcal link: Outlook, Apple "
+"iCloud, Airbnb, Booking.com, Teamup, public holidays — or Google’s “secret "
+"address in iCal format” without any Google Cloud setup. Links are stored "
+"encrypted and checked for changes every 15 minutes."
+msgstr ""
+"Zeige jeden Kalender an, der einen iCal-/ICS-/webcal-Link anbietet: Outlook,"
+" Apple iCloud, Airbnb, Booking.com, Teamup, Feiertage – oder Googles "
+"„Privatadresse im iCal-Format“, ganz ohne Einrichtung in Google Cloud. Links"
+" werden verschlüsselt gespeichert und alle 15 Minuten auf Änderungen "
+"geprüft."
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Very large calendar: only the first 5000 events are shown."
+msgstr ""
+"Sehr großer Kalender: Es werden nur die ersten 5000 Termine angezeigt."
+
+msgid "Save changes"
+msgstr "Änderungen speichern"
+
+msgid "Add a calendar link"
+msgstr "Kalenderlink hinzufügen"
+
+msgid "iCal link"
+msgstr "iCal-Link"
+
+msgid "Name (optional)"
+msgstr "Name (optional)"
+
+msgid "Taken from the calendar if empty"
+msgstr "Wird aus dem Kalender übernommen, wenn leer"
+
+msgid "Add calendar"
+msgstr "Kalender hinzufügen"
+
+msgid "Where do I find the iCal link?"
+msgstr "Wo finde ich den iCal-Link?"
+
+msgid ""
+"Google Calendar: Settings → click the calendar → “Integrate calendar” → "
+"“Secret address in iCal format” (private calendars) or “Public address in "
+"iCal format”."
+msgstr ""
+"Google Kalender: „Einstellungen“ → auf den Kalender klicken → „Kalender "
+"integrieren“ → „Privatadresse im iCal-Format“ (private Kalender) oder "
+"„Öffentliche Adresse im iCal-Format“."
+
+msgid ""
+"Outlook.com / Microsoft 365: Settings → Calendar → Shared calendars → "
+"Publish a calendar → copy the ICS link."
+msgstr ""
+"Outlook.com / Microsoft 365: „Einstellungen“ → „Kalender“ → „Freigegebene "
+"Kalender“ → „Kalender veröffentlichen“ → ICS-Link kopieren."
+
+msgid ""
+"Apple iCloud: in the Calendar app, share the calendar as a “Public Calendar”"
+" and copy the webcal:// link."
+msgstr ""
+"Apple iCloud: Gib den Kalender in der Kalender-App als „Öffentlicher "
+"Kalender“ frei und kopiere den webcal://-Link."
+
+msgid ""
+"Airbnb: Calendar → Availability → Connect calendars → Export calendar. "
+"Booking.com: Rates & Availability → Sync calendars → Export."
+msgstr ""
+"Airbnb: „Calendar → Availability → Connect calendars → Export calendar“. "
+"Booking.com: „Rates & Availability → Sync calendars → Export“."
+
+msgid "Free-slot settings saved."
+msgstr "Einstellungen für freie Zeitfenster gespeichert."
+
+msgid "Free slots"
+msgstr "Freie Zeitfenster"
+
+msgid ""
+"Show visitors when you are free instead of what you are doing: add the "
+"<strong>Steady Calendar</strong> block and choose “Free slots”, or use "
+"<code>[steady_calendar mode=\"availability\"]</code>. Visitors see only free"
+" times — never your events — and send a request with one click. Calendars "
+"set to “Hidden” still block time here."
+msgstr ""
+"Zeige Besuchern, wann du frei bist, statt was du machst: Füge den Block "
+"<strong>Steady Calendar</strong> hinzu und wähle „Freie Zeitfenster“ oder "
+"verwende <code>[steady_calendar mode=\"availability\"]</code>. Besucher "
+"sehen nur freie Zeiten – niemals deine Termine – und senden mit einem Klick "
+"eine Anfrage. Kalender, die auf „Ausgeblendet“ stehen, blockieren hier "
+"trotzdem Zeit."
+
+msgid "Working hours"
+msgstr "Arbeitszeiten"
+
+msgid ""
+"Leave a day empty if you do not take bookings that day. The second range is "
+"optional (for example, after a lunch break). Times are in the site’s time "
+"zone."
+msgstr ""
+"Lass einen Tag leer, wenn du an diesem Tag keine Buchungen annimmst. Der "
+"zweite Zeitraum ist optional (zum Beispiel nach einer Mittagspause). Die "
+"Zeiten gelten in der Zeitzone der Website."
+
+msgid "From"
+msgstr "Von"
+
+msgid "To"
+msgstr "Bis"
+
+msgid "Slots"
+msgstr "Zeitfenster"
+
+msgid "Length of a slot"
+msgstr "Länge eines Zeitfensters"
+
+msgid "minutes"
+msgstr "Minuten"
+
+msgid "New slot starts every"
+msgstr "Neues Zeitfenster beginnt alle"
+
+msgid "minutes (0 = right after the previous one)"
+msgstr "Minuten (0 = direkt nach dem vorherigen)"
+
+msgid "Free time around busy events"
+msgstr "Pufferzeit um belegte Termine"
+
+msgid "minutes before and after"
+msgstr "Minuten davor und danach"
+
+msgid "Earliest booking"
+msgstr "Früheste Buchung"
+
+msgid "hours from now"
+msgstr "Stunden ab jetzt"
+
+msgid "Show free slots for"
+msgstr "Freie Zeitfenster anzeigen für"
+
+msgid "days ahead"
+msgstr "Tage im Voraus"
+
+msgid "How visitors send a request"
+msgstr "Wie Besucher eine Anfrage senden"
+
+msgid ""
+"Fill in one or more. The visitor picks a slot and gets a ready message with "
+"the date and time."
+msgstr ""
+"Fülle eines oder mehrere Felder aus. Der Besucher wählt ein Zeitfenster und "
+"erhält eine fertige Nachricht mit Datum und Uhrzeit."
+
+msgid "E-mail"
+msgstr "E-Mail"
+
+msgid "Phone number with country code."
+msgstr "Telefonnummer mit Ländervorwahl."
+
+msgid ""
+"Telegram does not let websites pre-fill a message, so the text is copied for"
+" the visitor to paste."
+msgstr ""
+"Telegram erlaubt Websites nicht, eine Nachricht vorauszufüllen, daher wird "
+"der Text kopiert, damit der Besucher ihn einfügen kann."
+
+msgid "Opens a direct message; the text is copied for the visitor to paste."
+msgstr ""
+"Öffnet eine Direktnachricht; der Text wird kopiert, damit der Besucher ihn "
+"einfügen kann."
+
+msgid "Own booking link"
+msgstr "Eigener Buchungslink"
+
+msgid "Optional placeholders: {date} {time} {start} {end}."
+msgstr "Optionale Platzhalter: {date} {time} {start} {end}."
+
+msgid "Message text"
+msgstr "Nachrichtentext"
+
+msgid "Hello! I would like to book {date}, {time}. Is this time still free?"
+msgstr ""
+"Hallo! Ich würde gerne folgenden Termin buchen: {date}, {time}. Ist diese "
+"Zeit noch frei?"
+
+msgid ""
+"{date} and {time} are replaced with the chosen slot. Leave empty to use a "
+"ready-made text in the language of each page."
+msgstr ""
+"{date} und {time} werden durch das gewählte Zeitfenster ersetzt. Lass das "
+"Feld leer, um einen fertigen Text in der Sprache der jeweiligen Seite zu "
+"verwenden."
+
+msgid "Save free-slot settings"
+msgstr "Einstellungen für freie Zeitfenster speichern"
+
+msgid "Alert settings saved."
+msgstr "Benachrichtigungseinstellungen gespeichert."
+
+msgid "Alerts are off. Problems are still shown on this page."
+msgstr ""
+"Benachrichtigungen sind deaktiviert. Probleme werden weiterhin auf dieser "
+"Seite angezeigt."
+
+msgid ""
+"Test e-mail sent to %s. If it does not arrive within a few minutes, check "
+"the spam folder or set up an SMTP plugin."
+msgstr ""
+"Test-E-Mail an %s gesendet. Wenn sie nicht innerhalb weniger Minuten "
+"ankommt, prüfe den Spam-Ordner oder richte ein SMTP-Plugin ein."
+
+msgid "E-mail alerts"
+msgstr "E-Mail-Benachrichtigungen"
+
+msgid ""
+"Get one e-mail when the calendar on your site stops updating — the Google "
+"connection is lost, a calendar link fails for over an hour, or automatic "
+"checks stop running — and one when it works again."
+msgstr ""
+"Erhalte eine E-Mail, wenn der Kalender auf deiner Website nicht mehr "
+"aktualisiert wird – die Google-Verbindung ist verloren, ein Kalenderlink "
+"schlägt länger als eine Stunde fehl oder die automatischen Prüfungen laufen "
+"nicht mehr – und eine weitere, sobald wieder alles funktioniert."
+
+msgid "Right now: no problems."
+msgstr "Aktuell: keine Probleme."
+
+msgid "Right now:"
+msgstr "Aktuell:"
+
+msgid "Send e-mail alerts"
+msgstr "E-Mail-Benachrichtigungen senden"
+
+msgid "Send to"
+msgstr "Empfänger"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Send a test e-mail"
+msgstr "Test-E-Mail senden"
+
+msgid "Search engines"
+msgstr "Suchmaschinen"
+
+msgid ""
+"Describe upcoming events to Google and other search engines (Schema.org "
+"“Event”), so they can appear in search results. Only events whose calendar "
+"is set to “Show events” and that are not private."
+msgstr ""
+"Anstehende Termine für Google und andere Suchmaschinen beschreiben "
+"(Schema.org „Event“), damit sie in den Suchergebnissen erscheinen können. "
+"Nur nicht private Termine aus Kalendern, die auf „Termine anzeigen“ stehen."
+
+msgid "Address used when an event has no location"
+msgstr "Adresse für Termine ohne Ort"
+
+msgid "e.g. studio address"
+msgstr "z. B. Adresse des Studios"
+
+msgid "Google account: not connected (optional)"
+msgstr "Google-Konto: nicht verbunden (optional)"
+
+msgid ""
+"Calendar links work without it. Connect Google only if you want live updates"
+" within seconds and private calendars without sharing a secret link — see "
+"“Google Cloud setup” below."
+msgstr ""
+"Kalenderlinks funktionieren auch ohne. Verbinde Google nur, wenn du "
+"Aktualisierungen innerhalb von Sekunden und private Kalender ohne Weitergabe"
+" eines geheimen Links möchtest – siehe „Google Cloud einrichten“ unten."
+
+msgid ""
+"Either add a calendar link (iCal) below — quickest — or follow “Google Cloud"
+" setup” at the bottom to connect a Google account directly."
+msgstr ""
+"Füge entweder unten einen Kalenderlink (iCal) hinzu – am schnellsten – oder "
+"folge ganz unten „Google Cloud einrichten“, um ein Google-Konto direkt zu "
+"verbinden."
+
+msgid "hidden on the site"
+msgstr "auf der Website ausgeblendet"
+
+msgid "shown as “Busy”"
+msgstr "als „Belegt“ angezeigt"
+
+msgid ""
+"Steady Calendar: no calendar to show yet. Connect Google or add a calendar "
+"link under Steady Calendar in the admin. (Only administrators see this "
+"message.)"
+msgstr ""
+"Steady Calendar: Noch kein Kalender zum Anzeigen vorhanden. Verbinde Google "
+"oder füge im Adminbereich unter Steady Calendar einen Kalenderlink hinzu. "
+"(Nur Administratoren sehen diese Meldung.)"
+
+msgid "Booking request"
+msgstr "Buchungsanfrage"
+
+msgid "Previous days"
+msgstr "Vorherige Tage"
+
+msgid "Next days"
+msgstr "Nächste Tage"
+
+msgid "No free time"
+msgstr "Keine freien Zeiten"
+
+msgid "No free time on these days."
+msgstr "An diesen Tagen gibt es keine freien Zeiten."
+
+msgid "Next free day:"
+msgstr "Nächster freier Tag:"
+
+msgid "No free time in the coming weeks. Please contact us directly."
+msgstr ""
+"In den kommenden Wochen gibt es keine freien Zeiten. Bitte kontaktieren Sie "
+"uns direkt."
+
+msgid "Request this time"
+msgstr "Diese Zeit anfragen"
+
+msgid "Send a request — we will confirm the time:"
+msgstr "Senden Sie eine Anfrage – wir bestätigen den Termin:"
+
+msgid "Book online"
+msgstr "Online buchen"
+
+msgid "The message is copied — paste it into the chat."
+msgstr "Die Nachricht wurde kopiert – fügen Sie sie in den Chat ein."
+
+msgid "Contact us to book this time."
+msgstr "Kontaktieren Sie uns, um diesen Termin zu buchen."
+
+msgid ""
+"Administrators only: add an e-mail, WhatsApp, Telegram, Instagram or booking"
+" link under Steady Calendar → Free slots, so visitors can send a request."
+msgstr ""
+"Nur für Administratoren: Füge unter Steady Calendar → Freie Zeitfenster eine"
+" E-Mail-Adresse, WhatsApp, Telegram, Instagram oder einen Buchungslink "
+"hinzu, damit Besucher eine Anfrage senden können."
+
+msgid "Free times"
+msgstr "Freie Zeiten"
+
+msgid ""
+"Free times are shown here. If you do not see them, please enable JavaScript "
+"or contact us directly."
+msgstr ""
+"Hier werden die freien Zeiten angezeigt. Falls Sie sie nicht sehen, "
+"aktivieren Sie bitte JavaScript oder kontaktieren Sie uns direkt."
+
+msgid ""
+"No calendars yet. Go to Steady Calendar in the admin menu to add a calendar "
+"link or connect Google."
+msgstr ""
+"Noch keine Kalender. Öffne Steady Calendar im Admin-Menü, um einen "
+"Kalenderlink hinzuzufügen oder Google zu verbinden."
+
+msgid "Leave all unticked to use every calendar."
+msgstr "Lass alle Häkchen weg, um alle Kalender zu verwenden."
+
+msgid "hidden, blocks free slots only"
+msgstr "ausgeblendet, blockiert nur freie Zeitfenster"
+
+msgid "Events (calendar)"
+msgstr "Termine (Kalender)"
+
+msgid "Free slots for booking"
+msgstr "Freie Zeitfenster zur Buchung"
+
+msgid ""
+"Visitors see only free times, never your events. Working hours and request "
+"options: Steady Calendar → Free slots."
+msgstr ""
+"Besucher sehen nur freie Zeiten, niemals deine Termine. Arbeitszeiten und "
+"Anfrageoptionen: Steady Calendar → Freie Zeitfenster."
+
+msgid "free slots. The interactive view appears on the published page."
+msgstr ""
+"freie Zeitfenster. Die interaktive Ansicht erscheint auf der "
+"veröffentlichten Seite."
+
+msgid "Connect a calendar"
+msgstr "Kalender verbinden"
+
+msgid ""
+"Choose one way or use both: calendars from all sources can be shown "
+"together."
+msgstr ""
+"Wähle einen Weg oder nutze beide: Kalender aus allen Quellen können zusammen"
+" angezeigt werden."
+
+msgid "By link (iCal)"
+msgstr "Per Link (iCal)"
+
+msgid ""
+"Quickest: copy the iCal link of any calendar — Google, Outlook, Apple "
+"iCloud, Airbnb, Booking.com — and paste it. No setup, no account access. "
+"Changes appear within 15 minutes."
+msgstr ""
+"Am schnellsten: Kopiere den iCal-Link eines beliebigen Kalenders — Google, "
+"Outlook, Apple iCloud, Airbnb, Booking.com — und füge ihn ein. Keine "
+"Einrichtung, kein Kontozugriff. Änderungen erscheinen innerhalb von 15 "
+"Minuten."
+
+msgid "No links yet."
+msgstr "Noch keine Links."
+
+msgid "Google account"
+msgstr "Google-Konto"
+
+msgid ""
+"Direct connection: changes appear on the site within seconds, and private "
+"calendars work without sharing a secret link. Needs a one-time Google Cloud "
+"setup (about 10 minutes)."
+msgstr ""
+"Direkte Verbindung: Änderungen erscheinen in Sekunden auf der Website, und "
+"private Kalender funktionieren ohne geheimen Link. Erfordert eine einmalige "
+"Einrichtung in Google Cloud (etwa 10 Minuten)."
+
+msgid "Connected: %s"
+msgstr "Verbunden: %s"
+
+msgid "Google settings"
+msgstr "Google-Einstellungen"
+
+msgid "Not connected."
+msgstr "Nicht verbunden."
+
+msgid "Set up Google connection"
+msgstr "Google-Verbindung einrichten"
+
+msgid "Check all links now"
+msgstr "Alle Links jetzt prüfen"
+
+msgid "%d link connected."
+msgid_plural "%d links connected."
+msgstr[0] "%d Link verbunden."
+msgstr[1] "%d Links verbunden."
+
+msgid "Show “%s” on the site as"
+msgstr "„%s“ auf der Website anzeigen als"
+
+msgid "Rename events"
+msgstr "Termine umbenennen"
+
+msgid ""
+"Leave a field empty to keep the original title. Useful to translate a "
+"holiday calendar for a language version of the site, or to shorten long "
+"titles. Applies everywhere this calendar is shown."
+msgstr ""
+"Lass ein Feld leer, um den ursprünglichen Titel zu behalten. Praktisch, um "
+"einen Feiertagskalender für eine Sprachversion der Website zu übersetzen "
+"oder lange Titel zu kürzen. Gilt überall, wo dieser Kalender angezeigt wird."
+
+msgid "Title in the calendar"
+msgstr "Titel im Kalender"
+
+msgid "Shown on the site as"
+msgstr "Auf der Website angezeigt als"
+
+msgid "%d renamed"
+msgid_plural "%d renamed"
+msgstr[0] "%d umbenannt"
+msgstr[1] "%d umbenannt"
+
+msgid "Colour"
+msgstr "Farbe"
+
+msgid ""
+"With calendar colours: show a legend under a calendar that combines several "
+"calendars (visitors can switch each one off)"
+msgstr ""
+"Bei Kalenderfarben: eine Legende unter einem Kalender anzeigen, der mehrere "
+"Kalender vereint (Besucher können jeden einzeln ausblenden)"
+
+msgid "Calendars shown"
+msgstr "Angezeigte Kalender"
+
+msgid "Day"
+msgstr "Tag"
+
+msgid "15 minutes"
+msgstr "15 Minuten"
+
+msgid "30 minutes"
+msgstr "30 Minuten"
+
+msgid "1 hour"
+msgstr "1 Stunde"
+
+msgid "2 hours"
+msgstr "2 Stunden"
+
+msgid "Day and week view"
+msgstr "Tages- und Wochenansicht"
+
+msgid "Rows every"
+msgstr "Zeilen alle"
+
+msgid ""
+"Which hours the time grid shows and how they are divided. Events outside "
+"these hours are still listed in the month and list views."
+msgstr ""
+"Welche Stunden das Zeitraster zeigt und wie sie unterteilt sind. Termine "
+"außerhalb dieser Zeiten erscheinen weiterhin in der Monats- und "
+"Listenansicht."
+
+msgctxt "text case"
+msgid "Normal"
+msgstr "Normal"
+
+msgctxt "spacing"
+msgid "Normal"
+msgstr "Normal"

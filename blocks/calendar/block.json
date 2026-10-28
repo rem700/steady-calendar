@@ -1,0 +1,66 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "steady-calendar/calendar",
+	"title": "Steady Calendar",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Shows events from Google Calendar or any iCal link — or your free time slots — styled like your theme.",
+	"keywords": [
+		"google",
+		"calendar",
+		"events",
+		"schedule",
+		"ical",
+		"booking",
+		"availability"
+	],
+	"textdomain": "steady-calendar",
+	"attributes": {
+		"mode": {
+			"type": "string",
+			"default": ""
+		},
+		"view": {
+			"type": "string",
+			"default": ""
+		},
+		"calendars": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "string"
+			}
+		},
+		"eventColors": {
+			"type": "string",
+			"default": ""
+		},
+		"appearance": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"text": true,
+			"background": true,
+			"link": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontFamily": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "steady-calendar-block-editor"
+}
