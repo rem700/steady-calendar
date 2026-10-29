@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Steady Calendar
  * Description:       Reliable calendar display for WordPress: Google Calendar or any iCal link, free-slot booking requests, stable connection and clear status.
- * Version:           0.6.6
+ * Version:           0.6.7
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Katya
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'STEADY_CAL_VERSION', '0.6.6' );
+define( 'STEADY_CAL_VERSION', '0.6.7' );
 define( 'STEADY_CAL_FILE', __FILE__ );
 define( 'STEADY_CAL_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -82,7 +82,8 @@ register_deactivation_hook(
 add_action(
 	'plugins_loaded',
 	static function (): void {
-		load_plugin_textdomain( 'steady-calendar', false, dirname( plugin_basename( STEADY_CAL_FILE ) ) . '/languages' );
+		// Bundled translations, for languages not yet available from translate.wordpress.org.
+		load_plugin_textdomain( 'steady-calendar', false, dirname( plugin_basename( STEADY_CAL_FILE ) ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
 
 		SteadyCalendar\Event_Store::maybe_install();
 

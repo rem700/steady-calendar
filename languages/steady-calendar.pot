@@ -1,8 +1,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Steady Calendar 0.6.4\n"
-"POT-Creation-Date: 2026-10-28 21:52+0000\n"
+"Project-Id-Version: Steady Calendar 0.6.7\n"
+"POT-Creation-Date: 2026-10-29 15:41+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -71,9 +71,8 @@ msgstr ""
 
 #: includes/class-admin.php:177
 msgid ""
-"This does not look like a Google OAuth Client ID. It should end with "
-"“.apps.googleusercontent.com”. Make sure you copied the Client ID, not the "
-"project ID or the secret."
+"This does not look like a Google OAuth Client ID. It should end with “%s”. "
+"Make sure you copied the Client ID, not the project ID or the secret."
 msgstr ""
 
 #: includes/class-admin.php:180

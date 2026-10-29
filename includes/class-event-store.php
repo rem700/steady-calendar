@@ -105,7 +105,7 @@ final class Event_Store {
 
 	public static function uninstall(): void {
 		global $wpdb;
-		$wpdb->query( 'DROP TABLE IF EXISTS ' . self::table() ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared
+		$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', self::table() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		delete_option( self::DB_OPTION );
 	}
 
@@ -228,11 +228,12 @@ final class Event_Store {
 				}
 			}
 
-			$sql = "INSERT INTO {$table} (" . implode( ',', $columns ) . ') VALUES ' . implode( ',', $placeholders )
+			// Column names come from the COLUMNS constant, never from input.
+			$sql = 'INSERT INTO %i (' . implode( ',', $columns ) . ') VALUES ' . implode( ',', $placeholders )
 				. ' ON DUPLICATE KEY UPDATE ' . implode( ',', $updates );
 
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared -- placeholders built above.
-			if ( false === $wpdb->query( $wpdb->prepare( $sql, $values ) ) ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- placeholders built above.
+			if ( false === $wpdb->query( $wpdb->prepare( $sql, array_merge( array( $table ), $values ) ) ) ) {
 				return false;
 			}
 		}
@@ -248,7 +249,7 @@ final class Event_Store {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$deleted = (int) $wpdb->query(
-			$wpdb->prepare( 'DELETE FROM ' . self::table() . ' WHERE cal_hash = %s AND run_id <> %d', self::cal_hash( $calendar_id ), $run_id ) // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->prepare( 'DELETE FROM %i WHERE cal_hash = %s AND run_id <> %d', self::table(), self::cal_hash( $calendar_id ), $run_id )
 		);
 		self::touch();
 		return $deleted;
@@ -258,7 +259,7 @@ final class Event_Store {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$deleted = (int) $wpdb->query(
-			$wpdb->prepare( 'DELETE FROM ' . self::table() . ' WHERE cal_hash = %s', self::cal_hash( $calendar_id ) ) // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->prepare( 'DELETE FROM %i WHERE cal_hash = %s', self::table(), self::cal_hash( $calendar_id ) )
 		);
 		self::touch();
 		return $deleted;
@@ -272,12 +273,12 @@ final class Event_Store {
 		$table = self::table();
 		self::touch();
 		if ( array() === $keep ) {
-			return (int) $wpdb->query( "DELETE FROM {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared
+			return (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		}
 		$hashes       = array_map( array( self::class, 'cal_hash' ), $keep );
 		$placeholders = implode( ',', array_fill( 0, count( $hashes ), '%s' ) );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-		return (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE cal_hash NOT IN ({$placeholders})", $hashes ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,PluginCheck.Security.DirectDB.UnescapedDBParameter -- only %s placeholders are interpolated.
+		return (int) $wpdb->query( $wpdb->prepare( "DELETE FROM %i WHERE cal_hash NOT IN ({$placeholders})", array_merge( array( $table ), $hashes ) ) );
 	}
 
 	/**
@@ -290,7 +291,8 @@ final class Event_Store {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$rows = $wpdb->get_col(
 			$wpdb->prepare(
-				'SELECT summary FROM ' . self::table() . " WHERE cal_hash = %s AND summary <> '' AND visibility NOT IN ('private','confidential') GROUP BY summary ORDER BY MIN(start_ts) ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				"SELECT summary FROM %i WHERE cal_hash = %s AND summary <> '' AND visibility NOT IN ('private','confidential') GROUP BY summary ORDER BY MIN(start_ts) ASC LIMIT %d",
+				self::table(),
 				self::cal_hash( $calendar_id ),
 				$limit
 			)
@@ -302,7 +304,7 @@ final class Event_Store {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		return (int) $wpdb->get_var(
-			$wpdb->prepare( 'SELECT COUNT(*) FROM ' . self::table() . ' WHERE cal_hash = %s', self::cal_hash( $calendar_id ) ) // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE cal_hash = %s', self::table(), self::cal_hash( $calendar_id ) )
 		);
 	}
 
@@ -320,12 +322,12 @@ final class Event_Store {
 		$now          = $now ?? time();
 		$hashes       = array_map( array( self::class, 'cal_hash' ), $calendar_ids );
 		$placeholders = implode( ',', array_fill( 0, count( $hashes ), '%s' ) );
-		$args         = array_merge( $hashes, array( $now, $limit ) );
+		$args         = array_merge( array( self::table() ), $hashes, array( $now, $limit ) );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery,PluginCheck.Security.DirectDB.UnescapedDBParameter -- only %s placeholders are interpolated.
 		$rows = $wpdb->get_results(
-			$wpdb->prepare(
-				'SELECT * FROM ' . self::table() . " WHERE cal_hash IN ({$placeholders}) AND end_ts > %d AND status <> 'cancelled' ORDER BY start_ts ASC, id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+			$wpdb->prepare( // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+				"SELECT * FROM %i WHERE cal_hash IN ({$placeholders}) AND end_ts > %d AND status <> 'cancelled' ORDER BY start_ts ASC, id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 				$args
 			),
 			ARRAY_A
@@ -346,12 +348,12 @@ final class Event_Store {
 		global $wpdb;
 		$hashes       = array_map( array( self::class, 'cal_hash' ), $calendar_ids );
 		$placeholders = implode( ',', array_fill( 0, count( $hashes ), '%s' ) );
-		$args         = array_merge( $hashes, array( $from, $to, $limit ) );
+		$args         = array_merge( array( self::table() ), $hashes, array( $from, $to, $limit ) );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery,PluginCheck.Security.DirectDB.UnescapedDBParameter -- only %s placeholders are interpolated.
 		$rows = $wpdb->get_results(
-			$wpdb->prepare(
-				'SELECT * FROM ' . self::table() . " WHERE cal_hash IN ({$placeholders}) AND end_ts > %d AND start_ts < %d AND status <> 'cancelled' ORDER BY start_ts ASC, id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+			$wpdb->prepare( // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+				"SELECT * FROM %i WHERE cal_hash IN ({$placeholders}) AND end_ts > %d AND start_ts < %d AND status <> 'cancelled' ORDER BY start_ts ASC, id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 				$args
 			),
 			ARRAY_A

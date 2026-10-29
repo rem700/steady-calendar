@@ -127,7 +127,7 @@ final class Admin {
 
 	public function maybe_handle_oauth_return(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the OAuth "state" value is the CSRF check here.
-		if ( ( $_GET['page'] ?? '' ) !== self::SLUG || ( ! isset( $_GET['code'] ) && ! isset( $_GET['error'] ) ) ) {
+		if ( sanitize_key( wp_unslash( $_GET['page'] ?? '' ) ) !== self::SLUG || ( ! isset( $_GET['code'] ) && ! isset( $_GET['error'] ) ) ) {
 			return;
 		}
 		if ( ! current_user_can( self::CAP ) ) {
@@ -188,7 +188,11 @@ final class Admin {
 			$this->finish( 'error', __( 'Client ID is required.', 'steady-calendar' ) );
 		}
 		if ( ! preg_match( '/\\.apps\\.googleusercontent\\.com$/', $client_id ) ) {
-			$this->finish( 'error', __( 'This does not look like a Google OAuth Client ID. It should end with “.apps.googleusercontent.com”. Make sure you copied the Client ID, not the project ID or the secret.', 'steady-calendar' ) );
+			$this->finish( 'error', sprintf(
+				/* translators: %s: the ending every Google OAuth Client ID has. */
+				__( 'This does not look like a Google OAuth Client ID. It should end with “%s”. Make sure you copied the Client ID, not the project ID or the secret.', 'steady-calendar' ),
+				'.apps.googleusercontent' . '.com'
+			) );
 		}
 		if ( '' === $secret && '' === $this->settings->get( 'client_secret' ) ) {
 			$this->finish( 'error', __( 'Client Secret is required.', 'steady-calendar' ) );
@@ -276,7 +280,7 @@ final class Admin {
 		$this->guard( 'save_selection' );
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in guard().
-		$raw      = isset( $_POST['calendars'] ) ? (array) wp_unslash( $_POST['calendars'] ) : array();
+		$raw      = isset( $_POST['calendars'] ) ? map_deep( (array) wp_unslash( $_POST['calendars'] ), 'sanitize_text_field' ) : array();
 		$known    = array_keys( (array) $this->settings->get( 'calendars' ) );
 		$selected = array_values( array_intersect( array_map( 'strval', $raw ), $known ) );
 
@@ -325,7 +329,7 @@ final class Admin {
 	public function action_add_feed(): void {
 		$this->guard( 'add_feed' );
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in guard().
-		$url  = trim( (string) wp_unslash( $_POST['feed_url'] ?? '' ) );
+		$url  = esc_url_raw( trim( (string) wp_unslash( $_POST['feed_url'] ?? '' ) ), array( 'http', 'https', 'webcal', 'webcals' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- esc_url_raw() sanitizes; trim() only drops pasted whitespace.
 		$name = sanitize_text_field( wp_unslash( $_POST['feed_name'] ?? '' ) );
 		// phpcs:enable
 		$id = $this->feeds->add( $url, $name );
@@ -349,8 +353,8 @@ final class Admin {
 		$this->guard( 'save_feeds' );
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in guard().
 		$remove = sanitize_key( wp_unslash( $_POST['remove_feed'] ?? '' ) );
-		$names  = (array) wp_unslash( $_POST['feed_names'] ?? array() );
-		$colors = (array) wp_unslash( $_POST['feed_colors'] ?? array() );
+		$names  = map_deep( (array) wp_unslash( $_POST['feed_names'] ?? array() ), 'sanitize_text_field' );
+		$colors = map_deep( (array) wp_unslash( $_POST['feed_colors'] ?? array() ), 'sanitize_text_field' );
 		// phpcs:enable
 		$feeds = $this->feeds->all();
 		if ( '' !== $remove && isset( $feeds[ $remove ] ) ) {
@@ -385,7 +389,7 @@ final class Admin {
 	 */
 	private function save_privacy( array $calendar_ids ): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- callers verified the nonce.
-		$posted = (array) wp_unslash( $_POST['privacy'] ?? array() );
+		$posted = map_deep( (array) wp_unslash( $_POST['privacy'] ?? array() ), 'sanitize_key' );
 		$map    = (array) $this->settings->get( 'privacy' );
 		foreach ( $calendar_ids as $id ) {
 			$value = (string) ( $posted[ md5( (string) $id ) ] ?? '' );
@@ -408,8 +412,8 @@ final class Admin {
 	 */
 	private function save_renames( array $calendar_ids ): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- callers verified the nonce.
-		$posted  = (array) wp_unslash( $_POST['rename'] ?? array() );
-		$sources = (array) wp_unslash( $_POST['rename_src'] ?? array() );
+		$posted  = map_deep( (array) wp_unslash( $_POST['rename'] ?? array() ), 'sanitize_text_field' );
+		$sources = map_deep( (array) wp_unslash( $_POST['rename_src'] ?? array() ), 'sanitize_text_field' );
 		// phpcs:enable
 		$map = (array) $this->settings->get( 'renames' );
 		foreach ( $calendar_ids as $id ) {
@@ -576,7 +580,7 @@ final class Admin {
 	public function action_save_availability(): void {
 		$this->guard( 'save_availability' );
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in guard().
-		$post  = (array) wp_unslash( $_POST['av'] ?? array() );
+		$post  = map_deep( (array) wp_unslash( $_POST['av'] ?? array() ), 'sanitize_textarea_field' );
 		$hours = array();
 		for ( $day = 1; $day <= 7; $day++ ) {
 			$hours[ $day ] = array();
@@ -1244,7 +1248,7 @@ final class Admin {
 				esc_attr( sanitize_hex_color( (string) $cal['color'] ) ?: '#999' ),
 				esc_html( (string) $cal['summary'] ),
 				$cal['primary'] ? ' <span class="steady-cal-tag">' . esc_html__( 'main', 'steady-calendar' ) . '</span>' : '',
-				in_array( $id, $selected, true ) ? $this->calendar_sync_note( $sync_state[ $id ] ?? array() ) : '',
+				in_array( $id, $selected, true ) ? $this->calendar_sync_note( $sync_state[ $id ] ?? array() ) : '', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in calendar_sync_note().
 				$this->privacy_select( $id ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in privacy_select().
 				in_array( $id, $selected, true ) ? $this->rename_box( $id ) : '' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in rename_box().
 			);

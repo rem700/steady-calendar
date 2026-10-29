@@ -148,7 +148,8 @@ final class Settings {
 	}
 
 	public static function title_key( string $title ): string {
-		$title = trim( preg_replace( '/\s+/u', ' ', $title ) );
+		// Same cleaning as the admin form applies, so a title matches its rename either way.
+		$title = trim( preg_replace( '/\s+/u', ' ', sanitize_text_field( $title ) ) );
 		return function_exists( 'mb_strtolower' ) ? mb_strtolower( $title, 'UTF-8' ) : strtolower( $title );
 	}
 

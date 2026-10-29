@@ -1,14 +1,14 @@
 === Steady Calendar ===
-Contributors: (your-wordpress-org-username)
+Contributors: dmitryzar
 Tags: google calendar, ical, calendar, events, booking
 Requires at least: 6.4
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.6.6
+Stable tag: 0.6.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show Google Calendar or any iCal calendar on your site — or just your free time for bookings — with a connection that stays up and an e-mail when it doesn't.
+Show Google Calendar or any iCal link on your site, or just your free time for bookings. Stays connected and e-mails you if it doesn't.
 
 == Description ==
 
@@ -50,6 +50,9 @@ FullCalendar (MIT licence, bundled in assets/vendor/fullcalendar) draws the cale
 Requests are made when an administrator connects, refreshes or syncs, and automatically every 15 minutes to check selected calendars for changes. Google Terms of Service: https://policies.google.com/terms — Privacy Policy: https://policies.google.com/privacy
 
 == Changelog ==
+
+= 0.6.7 =
+* Prepared for the WordPress.org plugin directory: database queries use identifier placeholders, admin input is sanitized on arrival.
 
 = 0.6.6 =
 * Time-grid rows of an hour or more are labelled as ranges (10:00–12:00), so the end of the day is visible.
