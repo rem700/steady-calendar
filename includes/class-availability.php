@@ -7,10 +7,10 @@
  * A "request" button then opens e-mail, WhatsApp, Telegram, Instagram or any booking
  * link with the chosen time filled in; nothing is written to Google.
  *
- * @package SteadyCalendar
+ * @package CalmoraCalendar
  */
 
-namespace SteadyCalendar;
+namespace CalmoraCalendar;
 
 use DateTimeImmutable;
 use Exception;
@@ -157,7 +157,7 @@ final class Availability {
 	 */
 	private function horizon( array $calendar_ids, array $opts ): array {
 		$bucket    = (int) floor( time() / self::CACHE_TTL );
-		$cache_key = 'steady_cal_av_' . md5( wp_json_encode( array( $calendar_ids, $opts, Event_Store::data_version(), $bucket, wp_timezone_string() ) ) );
+		$cache_key = 'calmora_cal_av_' . md5( wp_json_encode( array( $calendar_ids, $opts, Event_Store::data_version(), $bucket, wp_timezone_string() ) ) );
 		$cached    = get_transient( $cache_key );
 		if ( is_array( $cached ) ) {
 			return $cached;

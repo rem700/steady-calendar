@@ -1,10 +1,10 @@
-=== Steady Calendar ===
+=== Calmora Calendar ===
 Contributors: dmitryzar
 Tags: google calendar, ical, calendar, events, booking
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.6.7
+Stable tag: 0.6.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Show Google Calendar or any iCal link on your site, or just your free time for b
 
 == Description ==
 
-Steady Calendar displays events from Google Calendar and from any iCal / ICS / webcal link (Outlook, Apple iCloud, Airbnb, Booking.com, Teamup, holidays…) on your WordPress site.
+Calmora Calendar displays events from Google Calendar and from any iCal / ICS / webcal link (Outlook, Apple iCloud, Airbnb, Booking.com, Teamup, holidays…) on your WordPress site.
 
 * Calendar links (iCal) work without any Google setup; recurring events, exceptions and time zones (including Outlook's) are handled.
 * Per calendar: show events, show only "Busy", or hide it (it then only blocks free slots).
@@ -27,7 +27,7 @@ Steady Calendar displays events from Google Calendar and from any iCal / ICS / w
 * Secrets and tokens are encrypted at rest.
 * No bundled Google SDK, so no conflicts with other plugins that ship one.
 
-Show it with the **Steady Calendar** block or the `[steady_calendar]` shortcode:
+Show it with the **Calmora Calendar** block or the `[calmora_calendar]` shortcode:
 
 * Month, week and list views with a view switcher; list view on phones.
 * Looks like your theme out of the box: fonts and colours are taken from the theme (block themes: theme.json palette; classic themes: the page's link colour).
@@ -43,13 +43,18 @@ This plugin connects to Google to read the calendars you choose (only if you con
 * oauth2.googleapis.com — exchanges and refreshes access tokens; revokes access when you disconnect or delete the plugin.
 * www.googleapis.com/calendar/v3 — reads your calendar list and the events of the calendars you select, and opens/closes change-notification channels.
 
-With instant updates on, Google sends short notifications (no event content, only "something changed") to this site's REST endpoint /wp-json/steady-calendar/v1/push.
+With instant updates on, Google sends short notifications (no event content, only "something changed") to this site's REST endpoint /wp-json/calmora-calendar/v1/push.
 
 FullCalendar (MIT licence, bundled in assets/vendor/fullcalendar) draws the calendar. No external scripts or fonts are loaded.
 
 Requests are made when an administrator connects, refreshes or syncs, and automatically every 15 minutes to check selected calendars for changes. Google Terms of Service: https://policies.google.com/terms — Privacy Policy: https://policies.google.com/privacy
 
 == Changelog ==
+
+= 0.6.8 =
+* Renamed to Calmora Calendar (slug calmora-calendar).
+* Removed the custom CSS setting; use the styling options or the theme's Additional CSS instead.
+* Translation files are no longer bundled; translations come from translate.wordpress.org.
 
 = 0.6.7 =
 * Prepared for the WordPress.org plugin directory: database queries use identifier placeholders, admin input is sanitized on arrival.

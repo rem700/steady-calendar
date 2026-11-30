@@ -12,17 +12,17 @@
  *  - a calendar or calendar link has failed to update for over an hour;
  *  - automatic checks have stopped running altogether (WP-Cron disabled or broken).
  *
- * @package SteadyCalendar
+ * @package CalmoraCalendar
  */
 
-namespace SteadyCalendar;
+namespace CalmoraCalendar;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Alerts {
 
-	private const STATE_OPTION = 'steady_calendar_alert_state';
-	private const CHECK_FLAG   = 'steady_cal_alert_check';
+	private const STATE_OPTION = 'calmora_calendar_alert_state';
+	private const CHECK_FLAG   = 'calmora_cal_alert_check';
 	private const GRACE        = HOUR_IN_SECONDS;
 	private const STALE        = 6 * HOUR_IN_SECONDS;
 
@@ -37,8 +37,8 @@ final class Alerts {
 	}
 
 	public function register(): void {
-		add_action( 'steady_calendar_after_sync', array( $this, 'evaluate' ) );
-		add_action( 'steady_calendar_after_feeds_sync', array( $this, 'evaluate' ) );
+		add_action( 'calmora_calendar_after_sync', array( $this, 'evaluate' ) );
+		add_action( 'calmora_calendar_after_feeds_sync', array( $this, 'evaluate' ) );
 		// Also checked now and then on ordinary page views: if scheduled tasks have
 		// stopped, the hooks above never fire, and that is exactly what must be reported.
 		add_action( 'shutdown', array( $this, 'maybe_evaluate' ) );
@@ -163,7 +163,7 @@ final class Alerts {
 			$out['google'] = Google_Client::unreadable_message();
 		} elseif ( $linked && $s->get( 'needs_reconnect' ) ) {
 			/* translators: %s: reason from Google, e.g. "access was revoked". */
-			$out['google'] = sprintf( __( 'The connection to Google was lost: %s Open the plugin page and click “Reconnect Google account”.', 'steady-calendar' ), (string) $s->get( 'last_error' ) );
+			$out['google'] = sprintf( __( 'The connection to Google was lost: %s Open the plugin page and click “Reconnect Google account”.', 'calmora-calendar' ), (string) $s->get( 'last_error' ) );
 		}
 
 		if ( $linked && ! isset( $out['google'] ) ) {
@@ -193,7 +193,7 @@ final class Alerts {
 			$last_check = $now - $overdue;
 			$out['cron'] = sprintf(
 				/* translators: %s: human-readable time span, e.g. "8 hours". */
-				__( 'Automatic checks for calendar changes have not run for %s, so the site may show outdated events. WordPress runs scheduled tasks when someone visits the site; if “DISABLE_WP_CRON” is set in wp-config.php, make sure a real cron job calls wp-cron.php, or ask your host.', 'steady-calendar' ),
+				__( 'Automatic checks for calendar changes have not run for %s, so the site may show outdated events. WordPress runs scheduled tasks when someone visits the site; if “DISABLE_WP_CRON” is set in wp-config.php, make sure a real cron job calls wp-cron.php, or ask your host.', 'calmora-calendar' ),
 				human_time_diff( $last_check, $now )
 			);
 		}
@@ -206,10 +206,10 @@ final class Alerts {
 	public function send_test() {
 		$sent = $this->mail(
 			/* translators: %s: site name. */
-			sprintf( __( '[%s] Steady Calendar: test e-mail', 'steady-calendar' ), self::site_name() ),
-			__( 'This is a test from Steady Calendar. Alerts about calendar problems will arrive at this address.', 'steady-calendar' )
+			sprintf( __( '[%s] Calmora Calendar: test e-mail', 'calmora-calendar' ), self::site_name() ),
+			__( 'This is a test from Calmora Calendar. Alerts about calendar problems will arrive at this address.', 'calmora-calendar' )
 		);
-		return $sent ? true : __( 'WordPress could not send the e-mail. Many hosts need an SMTP plugin for e-mail to work.', 'steady-calendar' );
+		return $sent ? true : __( 'WordPress could not send the e-mail. Many hosts need an SMTP plugin for e-mail to work.', 'calmora-calendar' );
 	}
 
 	public function state(): array {
@@ -237,21 +237,21 @@ final class Alerts {
 	 */
 	private function send_problem_mail( array $problems ): bool {
 		$lines   = array();
-		$lines[] = __( 'Steady Calendar noticed a problem: the calendar on your site may not be showing current events.', 'steady-calendar' );
+		$lines[] = __( 'Calmora Calendar noticed a problem: the calendar on your site may not be showing current events.', 'calmora-calendar' );
 		$lines[] = '';
 		foreach ( $problems as $message ) {
 			$lines[] = '• ' . $message;
 		}
 		$lines[] = '';
-		$lines[] = __( 'The site keeps showing the last events it received until this is fixed.', 'steady-calendar' );
+		$lines[] = __( 'The site keeps showing the last events it received until this is fixed.', 'calmora-calendar' );
 		/* translators: %s: link to the plugin settings page. */
-		$lines[] = sprintf( __( 'Details and fixes: %s', 'steady-calendar' ), Admin::page_url() );
+		$lines[] = sprintf( __( 'Details and fixes: %s', 'calmora-calendar' ), Admin::page_url() );
 		$lines[] = '';
-		$lines[] = __( 'You will get one more e-mail when everything works again.', 'steady-calendar' );
+		$lines[] = __( 'You will get one more e-mail when everything works again.', 'calmora-calendar' );
 
 		return $this->mail(
 			/* translators: %s: site name. */
-			sprintf( __( '[%s] Steady Calendar: calendar updates need attention', 'steady-calendar' ), self::site_name() ),
+			sprintf( __( '[%s] Calmora Calendar: calendar updates need attention', 'calmora-calendar' ), self::site_name() ),
 			implode( "\n", $lines )
 		);
 	}
@@ -259,8 +259,8 @@ final class Alerts {
 	private function send_resolved_mail(): void {
 		$this->mail(
 			/* translators: %s: site name. */
-			sprintf( __( '[%s] Steady Calendar: everything works again', 'steady-calendar' ), self::site_name() ),
-			__( 'The calendar problems reported earlier are solved. Your site shows current events again.', 'steady-calendar' ) . "\n\n" . Admin::page_url()
+			sprintf( __( '[%s] Calmora Calendar: everything works again', 'calmora-calendar' ), self::site_name() ),
+			__( 'The calendar problems reported earlier are solved. Your site shows current events again.', 'calmora-calendar' ) . "\n\n" . Admin::page_url()
 		);
 	}
 

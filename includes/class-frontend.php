@@ -7,10 +7,10 @@
  *  - Events marked private/confidential in Google show only as "Busy", without details.
  *  - Descriptions are reduced to a small set of safe HTML tags.
  *
- * @package SteadyCalendar
+ * @package CalmoraCalendar
  */
 
-namespace SteadyCalendar;
+namespace CalmoraCalendar;
 
 use DateTimeImmutable;
 use Exception;
@@ -21,10 +21,10 @@ defined( 'ABSPATH' ) || exit;
 
 final class Frontend {
 
-	public const SHORTCODE  = 'steady_calendar';
+	public const SHORTCODE  = 'calmora_calendar';
 	/** Set once a free-slots view exists; until then the slot endpoint stays closed. */
-	public const AV_USED_OPTION = 'steady_calendar_availability_used';
-	public const BLOCK      = 'steady-calendar/calendar';
+	public const AV_USED_OPTION = 'calmora_calendar_availability_used';
+	public const BLOCK      = 'calmora-calendar/calendar';
 	private const MAX_RANGE = 400 * DAY_IN_SECONDS;
 	private const CACHE_TTL = 10 * MINUTE_IN_SECONDS;
 
@@ -147,38 +147,38 @@ final class Frontend {
 	 */
 
 	public function register_assets_and_block(): void {
-		$url = plugin_dir_url( STEADY_CAL_FILE );
+		$url = plugin_dir_url( CALMORA_CAL_FILE );
 
 		// Only a tiny loader goes into the page. It fetches the calendar scripts when a
 		// calendar is about to scroll into view, so pages (and calendars far down a page)
 		// do not pay for them up front. The free-slots view does not need FullCalendar at all.
-		wp_register_script( 'steady-calendar-loader', $url . 'assets/loader.js', array(), STEADY_CAL_VERSION, true );
+		wp_register_script( 'calmora-calendar-loader', $url . 'assets/loader.js', array(), CALMORA_CAL_VERSION, true );
 		wp_add_inline_script(
-			'steady-calendar-loader',
-			'window.steadyCalendarLoader = ' . wp_json_encode(
+			'calmora-calendar-loader',
+			'window.calmoraCalendarLoader = ' . wp_json_encode(
 				array(
 					'fc'  => array(
 						$url . 'assets/vendor/fullcalendar/fullcalendar.min.js?ver=6.1.22',
 						$url . 'assets/vendor/fullcalendar/locales-all.min.js?ver=6.1.22',
 					),
-					'app' => $url . 'assets/calendar.js?ver=' . STEADY_CAL_VERSION,
+					'app' => $url . 'assets/calendar.js?ver=' . CALMORA_CAL_VERSION,
 				)
 			) . ';',
 			'before'
 		);
-		wp_register_style( 'steady-calendar', $url . 'assets/calendar.css', array(), STEADY_CAL_VERSION );
+		wp_register_style( 'calmora-calendar', $url . 'assets/calendar.css', array(), CALMORA_CAL_VERSION );
 
 		wp_register_script(
-			'steady-calendar-block-editor',
+			'calmora-calendar-block-editor',
 			$url . 'blocks/calendar/editor.js',
 			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-api-fetch', 'wp-server-side-render' ),
-			STEADY_CAL_VERSION,
+			CALMORA_CAL_VERSION,
 			true
 		);
-		wp_set_script_translations( 'steady-calendar-block-editor', 'steady-calendar' );
+		wp_set_script_translations( 'calmora-calendar-block-editor', 'calmora-calendar' );
 
 		register_block_type(
-			STEADY_CAL_DIR . 'blocks/calendar',
+			CALMORA_CAL_DIR . 'blocks/calendar',
 			array( 'render_callback' => array( $this, 'render_block' ) )
 		);
 	}
@@ -200,7 +200,7 @@ final class Frontend {
 			'event_colors' => '',
 			'class'        => '',
 		);
-		// Every appearance option can also be set on the shortcode, e.g. [steady_calendar event_style="soft" radius="0"].
+		// Every appearance option can also be set on the shortcode, e.g. [calmora_calendar event_style="soft" radius="0"].
 		foreach ( array_keys( Appearance::schema() ) as $key ) {
 			$defaults[ $key ] = '';
 		}
@@ -257,7 +257,7 @@ final class Frontend {
 				$look['accent'] = $theme_accent;
 			}
 		}
-		$class = trim( 'steady-calendar ' . ( 'availability' === $mode ? 'steady-calendar--availability ' : '' ) . Appearance::classes( $look ) . ' ' . $extra_class );
+		$class = trim( 'calmora-calendar ' . ( 'availability' === $mode ? 'calmora-calendar--availability ' : '' ) . Appearance::classes( $look ) . ' ' . $extra_class );
 		$style = Appearance::css_vars( $look );
 		$wrapper_attributes = 'block' === $context
 			? get_block_wrapper_attributes(
@@ -271,8 +271,8 @@ final class Frontend {
 		if ( array() === $calendars ) {
 			// Visitors see nothing; editors get a hint instead of a silent gap.
 			if ( current_user_can( 'manage_options' ) ) {
-				return '<div ' . $wrapper_attributes . '><p class="steady-calendar__notice">'
-					. esc_html__( 'Steady Calendar: no calendar to show yet. Connect Google or add a calendar link under Steady Calendar in the admin. (Only administrators see this message.)', 'steady-calendar' )
+				return '<div ' . $wrapper_attributes . '><p class="calmora-calendar__notice">'
+					. esc_html__( 'Calmora Calendar: no calendar to show yet. Connect Google or add a calendar link under Calmora Calendar in the admin. (Only administrators see this message.)', 'calmora-calendar' )
 					. '</p></div>';
 			}
 			return '';
@@ -287,7 +287,7 @@ final class Frontend {
 		$colors = in_array( $event_colors, array( 'theme', 'google' ), true ) ? $event_colors : $opts['event_colors'];
 
 		$config = array(
-			'endpoint'    => rest_url( 'steady-calendar/v1/events' ),
+			'endpoint'    => rest_url( 'calmora-calendar/v1/events' ),
 			'keys'        => array_map( array( Event_Store::class, 'public_key' ), $calendars ),
 			'view'        => self::VIEWS[ $view ],
 			'views'       => array_values( array_map( static fn( $v ) => self::VIEWS[ $v ], $views ) ),
@@ -309,24 +309,24 @@ final class Frontend {
 			'look'        => Appearance::script_options( $look ),
 			'now'         => wp_date( 'Y-m-d\TH:i:s' ),
 			'labels'      => array(
-				'busy'          => __( 'Busy', 'steady-calendar' ),
-				'noTitle'       => __( '(no title)', 'steady-calendar' ),
-				'allDay'        => __( 'All day', 'steady-calendar' ),
-				'location'      => __( 'Location', 'steady-calendar' ),
-				'addToCalendar' => __( 'Add to my Google Calendar', 'steady-calendar' ),
-				'close'         => __( 'Close', 'steady-calendar' ),
-				'loadError'     => __( 'Events could not be loaded right now. Please try again later.', 'steady-calendar' ),
-				'openMap'       => __( 'Open in Google Maps', 'steady-calendar' ),
-				'legend'        => __( 'Calendars shown', 'steady-calendar' ),
+				'busy'          => __( 'Busy', 'calmora-calendar' ),
+				'noTitle'       => __( '(no title)', 'calmora-calendar' ),
+				'allDay'        => __( 'All day', 'calmora-calendar' ),
+				'location'      => __( 'Location', 'calmora-calendar' ),
+				'addToCalendar' => __( 'Add to my Google Calendar', 'calmora-calendar' ),
+				'close'         => __( 'Close', 'calmora-calendar' ),
+				'loadError'     => __( 'Events could not be loaded right now. Please try again later.', 'calmora-calendar' ),
+				'openMap'       => __( 'Open in Google Maps', 'calmora-calendar' ),
+				'legend'        => __( 'Calendars shown', 'calmora-calendar' ),
 			),
 			// View button names: our own wording when this language has a plugin translation
 			// (FullCalendar's are sometimes odd, e.g. "Agenda" for the list); otherwise FullCalendar's.
-			'viewNames'   => ( is_textdomain_loaded( 'steady-calendar' ) || 0 === strpos( determine_locale(), 'en' ) ) ? array(
-				'today' => __( 'Today', 'steady-calendar' ),
-				'month' => __( 'Month', 'steady-calendar' ),
-				'week'  => __( 'Week', 'steady-calendar' ),
-				'day'   => __( 'Day', 'steady-calendar' ),
-				'list'  => __( 'List', 'steady-calendar' ),
+			'viewNames'   => ( is_textdomain_loaded( 'calmora-calendar' ) || 0 === strpos( determine_locale(), 'en' ) ) ? array(
+				'today' => __( 'Today', 'calmora-calendar' ),
+				'month' => __( 'Month', 'calmora-calendar' ),
+				'week'  => __( 'Week', 'calmora-calendar' ),
+				'day'   => __( 'Day', 'calmora-calendar' ),
+				'list'  => __( 'List', 'calmora-calendar' ),
 			) : null,
 		);
 
@@ -340,10 +340,10 @@ final class Frontend {
 			$this->collect_schema( $calendars );
 		}
 
-		wp_enqueue_style( 'steady-calendar' );
-		wp_enqueue_script( 'steady-calendar-loader' );
+		wp_enqueue_style( 'calmora-calendar' );
+		wp_enqueue_script( 'calmora-calendar-loader' );
 
-		$attributes = $wrapper_attributes . ' data-steady-calendar="' . esc_attr( (string) wp_json_encode( $config ) ) . '"';
+		$attributes = $wrapper_attributes . ' data-calmora-calendar="' . esc_attr( (string) wp_json_encode( $config ) ) . '"';
 		$inner      = 'availability' === $mode ? $this->availability_fallback() : $this->fallback_list( $calendars, $opts );
 		return '<div ' . $attributes . '>' . $inner . '</div>';
 	}
@@ -361,9 +361,9 @@ final class Frontend {
 			$info = $this->settings->source_info( $id );
 			$name = $info['name'];
 			if ( 'busy' === $this->settings->privacy( $id ) ) {
-				$name = __( 'Busy', 'steady-calendar' );
+				$name = __( 'Busy', 'calmora-calendar' );
 			} elseif ( false !== strpos( $name, '@' ) ) {
-				$name = __( 'Calendar', 'steady-calendar' );
+				$name = __( 'Calendar', 'calmora-calendar' );
 			}
 			$out[] = array(
 				'key'   => Event_Store::public_key( $id ),
@@ -383,7 +383,7 @@ final class Frontend {
 		$av = $this->availability->options();
 
 		$config['mode']     = 'availability';
-		$config['endpoint'] = rest_url( 'steady-calendar/v1/availability' );
+		$config['endpoint'] = rest_url( 'calmora-calendar/v1/availability' );
 		// The slot endpoint only answers for exactly this set of calendars (signed), so the
 		// busy pattern of a single (perhaps hidden) calendar cannot be requested on its own.
 		$config['sig'] = self::sign_keys( $config['keys'] );
@@ -399,29 +399,29 @@ final class Frontend {
 			'url'       => $av['url'],
 		);
 		/* translators: {date} and {time} are replaced with the chosen day and time; keep them as they are. */
-		$config['message'] = '' !== $av['message'] ? $av['message'] : __( 'Hello! I would like to book {date}, {time}. Is this time still free?', 'steady-calendar' );
-		$config['subject'] = __( 'Booking request', 'steady-calendar' );
+		$config['message'] = '' !== $av['message'] ? $av['message'] : __( 'Hello! I would like to book {date}, {time}. Is this time still free?', 'calmora-calendar' );
+		$config['subject'] = __( 'Booking request', 'calmora-calendar' );
 		$config['canEdit'] = current_user_can( 'manage_options' );
 		$config['labels']  = array_merge(
 			$config['labels'],
 			array(
-				'prev'        => __( 'Previous days', 'steady-calendar' ),
-				'next'        => __( 'Next days', 'steady-calendar' ),
-				'noSlots'     => __( 'No free time', 'steady-calendar' ),
-				'noneInRange' => __( 'No free time on these days.', 'steady-calendar' ),
-				'nextFree'    => __( 'Next free day:', 'steady-calendar' ),
-				'noMore'      => __( 'No free time in the coming weeks. Please contact us directly.', 'steady-calendar' ),
-				'chosen'      => __( 'Request this time', 'steady-calendar' ),
-				'how'         => __( 'Send a request — we will confirm the time:', 'steady-calendar' ),
-				'email'       => __( 'E-mail', 'steady-calendar' ),
+				'prev'        => __( 'Previous days', 'calmora-calendar' ),
+				'next'        => __( 'Next days', 'calmora-calendar' ),
+				'noSlots'     => __( 'No free time', 'calmora-calendar' ),
+				'noneInRange' => __( 'No free time on these days.', 'calmora-calendar' ),
+				'nextFree'    => __( 'Next free day:', 'calmora-calendar' ),
+				'noMore'      => __( 'No free time in the coming weeks. Please contact us directly.', 'calmora-calendar' ),
+				'chosen'      => __( 'Request this time', 'calmora-calendar' ),
+				'how'         => __( 'Send a request — we will confirm the time:', 'calmora-calendar' ),
+				'email'       => __( 'E-mail', 'calmora-calendar' ),
 				'whatsapp'    => 'WhatsApp',
 				'telegram'    => 'Telegram',
 				'instagram'   => 'Instagram',
-				'url'         => __( 'Book online', 'steady-calendar' ),
-				'copied'      => __( 'The message is copied — paste it into the chat.', 'steady-calendar' ),
-				'noAction'    => __( 'Contact us to book this time.', 'steady-calendar' ),
-				'setupHint'   => __( 'Administrators only: add an e-mail, WhatsApp, Telegram, Instagram or booking link under Steady Calendar → Free slots, so visitors can send a request.', 'steady-calendar' ),
-				'slotsFor'    => __( 'Free times', 'steady-calendar' ),
+				'url'         => __( 'Book online', 'calmora-calendar' ),
+				'copied'      => __( 'The message is copied — paste it into the chat.', 'calmora-calendar' ),
+				'noAction'    => __( 'Contact us to book this time.', 'calmora-calendar' ),
+				'setupHint'   => __( 'Administrators only: add an e-mail, WhatsApp, Telegram, Instagram or booking link under Calmora Calendar → Free slots, so visitors can send a request.', 'calmora-calendar' ),
+				'slotsFor'    => __( 'Free times', 'calmora-calendar' ),
 			)
 		);
 		unset( $config['view'], $config['views'], $config['colors'], $config['mobileList'], $config['viewNames'] );
@@ -429,7 +429,7 @@ final class Frontend {
 	}
 
 	private function availability_fallback(): string {
-		return '<p class="steady-calendar__fallback">' . esc_html__( 'Free times are shown here. If you do not see them, please enable JavaScript or contact us directly.', 'steady-calendar' ) . '</p>';
+		return '<p class="calmora-calendar__fallback">' . esc_html__( 'Free times are shown here. If you do not see them, please enable JavaScript or contact us directly.', 'calmora-calendar' ) . '</p>';
 	}
 
 	/*
@@ -480,7 +480,7 @@ final class Frontend {
 			),
 			JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
 		);
-		echo "\n<script type=\"application/ld+json\" class=\"steady-calendar-schema\">" . $json . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo "\n<script type=\"application/ld+json\" class=\"calmora-calendar-schema\">" . $json . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 
 	private function schema_event( array $row, array $opts, string $page ): array {
@@ -538,16 +538,16 @@ final class Frontend {
 	private function fallback_list( array $calendars, array $opts ): string {
 		$events = $this->store->upcoming( $calendars, 10 );
 		if ( array() === $events ) {
-			return '<p class="steady-calendar__fallback">' . esc_html__( 'No upcoming events.', 'steady-calendar' ) . '</p>';
+			return '<p class="calmora-calendar__fallback">' . esc_html__( 'No upcoming events.', 'calmora-calendar' ) . '</p>';
 		}
-		$html = '<ul class="steady-calendar__fallback">';
+		$html = '<ul class="calmora-calendar__fallback">';
 		foreach ( $events as $event ) {
 			$private = self::is_private( $event ) || 'busy' === $this->settings->privacy( (string) $event['calendar_id'] );
-			$title   = $private ? __( 'Busy', 'steady-calendar' ) : ( '' !== $event['summary'] ? $this->settings->display_title( (string) $event['calendar_id'], (string) $event['summary'] ) : __( '(no title)', 'steady-calendar' ) );
-			$html   .= '<li><span class="steady-calendar__when">' . esc_html( Admin::format_when( $event ) ) . '</span> '
-				. '<span class="steady-calendar__title">' . esc_html( $title ) . '</span>';
+			$title   = $private ? __( 'Busy', 'calmora-calendar' ) : ( '' !== $event['summary'] ? $this->settings->display_title( (string) $event['calendar_id'], (string) $event['summary'] ) : __( '(no title)', 'calmora-calendar' ) );
+			$html   .= '<li><span class="calmora-calendar__when">' . esc_html( Admin::format_when( $event ) ) . '</span> '
+				. '<span class="calmora-calendar__title">' . esc_html( $title ) . '</span>';
 			if ( ! $private && $opts['show_details'] && '' !== $event['location'] ) {
-				$html .= ' <span class="steady-calendar__location">' . esc_html( $event['location'] ) . '</span>';
+				$html .= ' <span class="calmora-calendar__location">' . esc_html( $event['location'] ) . '</span>';
 			}
 			$html .= '</li>';
 		}
@@ -562,7 +562,7 @@ final class Frontend {
 
 	public function register_routes(): void {
 		register_rest_route(
-			'steady-calendar/v1',
+			'calmora-calendar/v1',
 			'/events',
 			array(
 				'methods'             => 'GET',
@@ -591,7 +591,7 @@ final class Frontend {
 		);
 
 		register_rest_route(
-			'steady-calendar/v1',
+			'calmora-calendar/v1',
 			'/availability',
 			array(
 				'methods'             => 'GET',
@@ -620,7 +620,7 @@ final class Frontend {
 		);
 
 		register_rest_route(
-			'steady-calendar/v1',
+			'calmora-calendar/v1',
 			'/calendars',
 			array(
 				'methods'             => 'GET',
@@ -650,7 +650,7 @@ final class Frontend {
 		$opts      = $this->display_options();
 		$colors    = in_array( $request['colors'], array( 'theme', 'google' ), true ) ? (string) $request['colors'] : $opts['event_colors'];
 
-		$cache_key = 'steady_cal_ev_' . md5( implode( '|', array( implode( ',', $calendars ), $from, $to, $colors, wp_json_encode( $opts ), wp_json_encode( $this->settings->get( 'privacy' ) ), wp_json_encode( $this->settings->get( 'feeds' ) ), wp_json_encode( $this->settings->get( 'renames' ) ), Event_Store::data_version() ) ) );
+		$cache_key = 'calmora_cal_ev_' . md5( implode( '|', array( implode( ',', $calendars ), $from, $to, $colors, wp_json_encode( $opts ), wp_json_encode( $this->settings->get( 'privacy' ) ), wp_json_encode( $this->settings->get( 'feeds' ) ), wp_json_encode( $this->settings->get( 'renames' ) ), Event_Store::data_version() ) ) );
 		$events    = get_transient( $cache_key );
 
 		if ( ! is_array( $events ) ) {

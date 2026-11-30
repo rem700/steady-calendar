@@ -1,0 +1,1632 @@
+# Copyright (C) 2026 Katya
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Calmora Calendar 0.6.8\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/calmora-calendar\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-30T16:29:19+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: calmora-calendar\n"
+
+#. Plugin Name of the plugin
+#: calmora-calendar.php:3
+#: includes/class-admin.php:80
+#: includes/class-admin.php:81
+#: includes/class-admin.php:1034
+#: blocks/calendar/editor.js:300
+msgid "Calmora Calendar"
+msgstr ""
+
+#. Description of the plugin
+#: calmora-calendar.php:4
+msgid "Reliable calendar display for WordPress: Google Calendar or any iCal link, free-slot booking requests, stable connection and clear status."
+msgstr ""
+
+#. Author of the plugin
+#: calmora-calendar.php:8
+msgid "Katya"
+msgstr ""
+
+#: includes/class-admin.php:102
+msgid "Copied"
+msgstr ""
+
+#: includes/class-admin.php:115
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:143
+msgid "The connection attempt expired or did not start from this site. Please click “Connect” again."
+msgstr ""
+
+#: includes/class-admin.php:145
+msgid "Connection cancelled on the Google screen. Nothing was changed."
+msgstr ""
+
+#. translators: %s: error code returned by Google.
+#: includes/class-admin.php:151
+#, php-format
+msgid "Google did not complete the connection (%s). Please try again."
+msgstr ""
+
+#: includes/class-admin.php:163
+msgid "Connected to Google."
+msgstr ""
+
+#: includes/class-admin.php:165
+msgid "Connected to Google. Now choose which calendars to show."
+msgstr ""
+
+#: includes/class-admin.php:188
+msgid "Client ID is required."
+msgstr ""
+
+#. translators: %s: the ending every Google OAuth Client ID has.
+#: includes/class-admin.php:193
+#, php-format
+msgid "This does not look like a Google OAuth Client ID. It should end with “%s”. Make sure you copied the Client ID, not the project ID or the secret."
+msgstr ""
+
+#: includes/class-admin.php:198
+msgid "Client Secret is required."
+msgstr ""
+
+#: includes/class-admin.php:226
+msgid "The saved Client Secret can no longer be read. Please enter it again."
+msgstr ""
+
+#: includes/class-admin.php:230
+msgid "Credentials saved. Please connect your Google account again."
+msgstr ""
+
+#: includes/class-admin.php:232
+msgid "Credentials saved."
+msgstr ""
+
+#: includes/class-admin.php:234
+msgid "Credentials saved. Now click “Connect Google account”."
+msgstr ""
+
+#: includes/class-admin.php:243
+msgid "Enter and save your Client ID and Client Secret first."
+msgstr ""
+
+#: includes/class-admin.php:257
+msgid "Disconnected from Google and removed the cached events. Your calendar choices are kept for when you reconnect."
+msgstr ""
+
+#. translators: %d: number of calendars.
+#: includes/class-admin.php:273
+#, php-format
+msgid "Calendar list updated: %d calendar found."
+msgid_plural "Calendar list updated: %d calendars found."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:294
+msgid "Saved. No calendars are selected, so nothing will be shown on the site."
+msgstr ""
+
+#. translators: %d: number of calendars.
+#: includes/class-admin.php:300
+#, php-format
+msgid "Saved: %d calendar selected."
+msgid_plural "Saved: %d calendars selected."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:311
+msgid "Nothing to sync: connect Google and choose a calendar, or add a calendar link first."
+msgstr ""
+
+#. translators: 1: calendar name, 2: number of events.
+#: includes/class-admin.php:345
+#, php-format
+msgid "Calendar “%1$s” added: %2$d event in the next 12 months. It now appears in every calendar on the site that shows all calendars."
+msgid_plural "Calendar “%1$s” added: %2$d events in the next 12 months. It now appears in every calendar on the site that shows all calendars."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: calendar name.
+#: includes/class-admin.php:366
+#, php-format
+msgid "Calendar “%s” removed, together with its events on the site."
+msgstr ""
+
+#: includes/class-admin.php:382
+msgid "Calendar links saved."
+msgstr ""
+
+#. translators: %s: original event title.
+#: includes/class-admin.php:470
+#, php-format
+msgid "Show “%s” on the site as"
+msgstr ""
+
+#: includes/class-admin.php:473
+msgid "Rename events"
+msgstr ""
+
+#. translators: %d: number of renamed titles.
+#: includes/class-admin.php:476
+#, php-format
+msgid "%d renamed"
+msgid_plural "%d renamed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:479
+msgid "Leave a field empty to keep the original title. Useful to translate a holiday calendar for a language version of the site, or to shorten long titles. Applies everywhere this calendar is shown."
+msgstr ""
+
+#: includes/class-admin.php:480
+msgid "Title in the calendar"
+msgstr ""
+
+#: includes/class-admin.php:480
+msgid "Shown on the site as"
+msgstr ""
+
+#: includes/class-admin.php:487
+msgid "Show events"
+msgstr ""
+
+#: includes/class-admin.php:488
+msgid "Only “Busy”, no details"
+msgstr ""
+
+#: includes/class-admin.php:489
+msgid "Hidden — only blocks free slots"
+msgstr ""
+
+#: includes/class-admin.php:494
+#: includes/class-admin.php:516
+msgid "What visitors see"
+msgstr ""
+
+#: includes/class-admin.php:507
+msgid "Calendar links (iCal)"
+msgstr ""
+
+#: includes/class-admin.php:508
+msgid "Show any calendar that offers an iCal / ICS / webcal link: Outlook, Apple iCloud, Airbnb, Booking.com, Teamup, public holidays — or Google’s “secret address in iCal format” without any Google Cloud setup. Links are stored encrypted and checked for changes every 15 minutes."
+msgstr ""
+
+#: includes/class-admin.php:514
+#: includes/class-admin.php:527
+msgid "Name"
+msgstr ""
+
+#: includes/class-admin.php:515
+msgid "Status"
+msgstr ""
+
+#: includes/class-admin.php:517
+#: includes/class-admin.php:531
+msgid "Remove"
+msgstr ""
+
+#: includes/class-admin.php:529
+msgid "Very large calendar: only the first 5000 events are shown."
+msgstr ""
+
+#: includes/class-admin.php:533
+msgid "Colour"
+msgstr ""
+
+#: includes/class-admin.php:537
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-admin.php:542
+msgid "Check all links now"
+msgstr ""
+
+#: includes/class-admin.php:547
+#: includes/class-admin.php:1076
+msgid "Add a calendar link"
+msgstr ""
+
+#: includes/class-admin.php:550
+msgid "iCal link"
+msgstr ""
+
+#: includes/class-admin.php:554
+msgid "Name (optional)"
+msgstr ""
+
+#: includes/class-admin.php:555
+msgid "Taken from the calendar if empty"
+msgstr ""
+
+#: includes/class-admin.php:557
+msgid "Add calendar"
+msgstr ""
+
+#: includes/class-admin.php:560
+msgid "Where do I find the iCal link?"
+msgstr ""
+
+#: includes/class-admin.php:562
+msgid "Google Calendar: Settings → click the calendar → “Integrate calendar” → “Secret address in iCal format” (private calendars) or “Public address in iCal format”."
+msgstr ""
+
+#: includes/class-admin.php:563
+msgid "Outlook.com / Microsoft 365: Settings → Calendar → Shared calendars → Publish a calendar → copy the ICS link."
+msgstr ""
+
+#: includes/class-admin.php:564
+msgid "Apple iCloud: in the Calendar app, share the calendar as a “Public Calendar” and copy the webcal:// link."
+msgstr ""
+
+#: includes/class-admin.php:565
+msgid "Airbnb: Calendar → Availability → Connect calendars → Export calendar. Booking.com: Rates & Availability → Sync calendars → Export."
+msgstr ""
+
+#: includes/class-admin.php:598
+msgid "Free-slot settings saved."
+msgstr ""
+
+#: includes/class-admin.php:608
+msgid "Free slots"
+msgstr ""
+
+#: includes/class-admin.php:610
+msgid "Show visitors when you are free instead of what you are doing: add the <strong>Calmora Calendar</strong> block and choose “Free slots”, or use <code>[calmora_calendar mode=\"availability\"]</code>. Visitors see only free times — never your events — and send a request with one click. Calendars set to “Hidden” still block time here."
+msgstr ""
+
+#: includes/class-admin.php:620
+msgid "Working hours"
+msgstr ""
+
+#: includes/class-admin.php:621
+msgid "Leave a day empty if you do not take bookings that day. The second range is optional (for example, after a lunch break). Times are in the site’s time zone."
+msgstr ""
+
+#: includes/class-admin.php:634
+#: includes/class-admin.php:893
+msgid "From"
+msgstr ""
+
+#: includes/class-admin.php:635
+#: includes/class-admin.php:895
+msgid "To"
+msgstr ""
+
+#: includes/class-admin.php:642
+msgid "Slots"
+msgstr ""
+
+#: includes/class-admin.php:644
+msgid "Length of a slot"
+msgstr ""
+
+#: includes/class-admin.php:644
+msgid "minutes"
+msgstr ""
+
+#: includes/class-admin.php:645
+msgid "New slot starts every"
+msgstr ""
+
+#: includes/class-admin.php:645
+msgid "minutes (0 = right after the previous one)"
+msgstr ""
+
+#: includes/class-admin.php:646
+msgid "Free time around busy events"
+msgstr ""
+
+#: includes/class-admin.php:646
+msgid "minutes before and after"
+msgstr ""
+
+#: includes/class-admin.php:647
+msgid "Earliest booking"
+msgstr ""
+
+#: includes/class-admin.php:647
+msgid "hours from now"
+msgstr ""
+
+#: includes/class-admin.php:648
+msgid "Show free slots for"
+msgstr ""
+
+#: includes/class-admin.php:648
+msgid "days ahead"
+msgstr ""
+
+#: includes/class-admin.php:663
+msgid "How visitors send a request"
+msgstr ""
+
+#: includes/class-admin.php:664
+msgid "Fill in one or more. The visitor picks a slot and gets a ready message with the date and time."
+msgstr ""
+
+#: includes/class-admin.php:667
+#: includes/class-frontend.php:416
+msgid "E-mail"
+msgstr ""
+
+#: includes/class-admin.php:668
+msgid "Phone number with country code."
+msgstr ""
+
+#: includes/class-admin.php:669
+msgid "Telegram does not let websites pre-fill a message, so the text is copied for the visitor to paste."
+msgstr ""
+
+#: includes/class-admin.php:670
+msgid "Opens a direct message; the text is copied for the visitor to paste."
+msgstr ""
+
+#: includes/class-admin.php:671
+msgid "Own booking link"
+msgstr ""
+
+#: includes/class-admin.php:671
+msgid "Optional placeholders: {date} {time} {start} {end}."
+msgstr ""
+
+#: includes/class-admin.php:686
+msgid "Message text"
+msgstr ""
+
+#. translators: {date} and {time} are placeholders; keep them as they are.
+#. translators: {date} and {time} are replaced with the chosen day and time; keep them as they are.
+#: includes/class-admin.php:688
+#: includes/class-frontend.php:402
+msgid "Hello! I would like to book {date}, {time}. Is this time still free?"
+msgstr ""
+
+#: includes/class-admin.php:690
+msgid "{date} and {time} are replaced with the chosen slot. Leave empty to use a ready-made text in the language of each page."
+msgstr ""
+
+#: includes/class-admin.php:694
+msgid "Save free-slot settings"
+msgstr ""
+
+#: includes/class-admin.php:718
+msgid "Alert settings saved."
+msgstr ""
+
+#: includes/class-admin.php:718
+msgid "Alerts are off. Problems are still shown on this page."
+msgstr ""
+
+#. translators: %s: e-mail address.
+#: includes/class-admin.php:725
+#, php-format
+msgid "Test e-mail sent to %s. If it does not arrive within a few minutes, check the spam folder or set up an SMTP plugin."
+msgstr ""
+
+#: includes/class-admin.php:736
+msgid "E-mail alerts"
+msgstr ""
+
+#: includes/class-admin.php:737
+msgid "Get one e-mail when the calendar on your site stops updating — the Google connection is lost, a calendar link fails for over an hour, or automatic checks stop running — and one when it works again."
+msgstr ""
+
+#: includes/class-admin.php:739
+msgid "Right now: no problems."
+msgstr ""
+
+#: includes/class-admin.php:741
+msgid "Right now:"
+msgstr ""
+
+#: includes/class-admin.php:753
+msgid "Send e-mail alerts"
+msgstr ""
+
+#: includes/class-admin.php:757
+msgid "Send to"
+msgstr ""
+
+#: includes/class-admin.php:761
+msgid "Save"
+msgstr ""
+
+#: includes/class-admin.php:763
+msgid "Send a test e-mail"
+msgstr ""
+
+#: includes/class-admin.php:791
+msgid "Display settings saved. Calendars on the site use them unless a block overrides them."
+msgstr ""
+
+#: includes/class-admin.php:828
+msgid "Show on your site"
+msgstr ""
+
+#: includes/class-admin.php:831
+msgid "In the block editor, add the <strong>Calmora Calendar</strong> block — every option below can be changed per block in its sidebar. Elsewhere use the shortcode <code>[calmora_calendar]</code>."
+msgstr ""
+
+#: includes/class-admin.php:835
+msgid "Shortcode examples and calendar keys"
+msgstr ""
+
+#: includes/class-admin.php:844
+msgid "Any appearance option can be added to the shortcode, for example:"
+msgstr ""
+
+#: includes/class-admin.php:850
+msgid "Views and content"
+msgstr ""
+
+#: includes/class-admin.php:852
+#: includes/class-frontend.php:326
+#: blocks/calendar/editor.js:258
+msgid "Month"
+msgstr ""
+
+#: includes/class-admin.php:853
+#: includes/class-frontend.php:327
+#: blocks/calendar/editor.js:259
+msgid "Week"
+msgstr ""
+
+#: includes/class-admin.php:854
+#: includes/class-frontend.php:328
+#: blocks/calendar/editor.js:260
+msgid "Day"
+msgstr ""
+
+#: includes/class-admin.php:855
+#: includes/class-frontend.php:329
+#: blocks/calendar/editor.js:261
+msgid "List"
+msgstr ""
+
+#: includes/class-admin.php:857
+#: blocks/calendar/editor.js:254
+msgid "Starting view"
+msgstr ""
+
+#: includes/class-admin.php:862
+msgid "Views visitors can switch to"
+msgstr ""
+
+#: includes/class-admin.php:867
+#: blocks/calendar/editor.js:268
+msgid "Event colours"
+msgstr ""
+
+#: includes/class-admin.php:868
+msgid "Theme / settings colour"
+msgstr ""
+
+#: includes/class-admin.php:869
+#: blocks/calendar/editor.js:273
+msgid "Colours from Google Calendar"
+msgstr ""
+
+#: includes/class-admin.php:873
+msgid "With calendar colours: show a legend under a calendar that combines several calendars (visitors can switch each one off)"
+msgstr ""
+
+#: includes/class-admin.php:878
+msgid "Details"
+msgstr ""
+
+#: includes/class-admin.php:880
+msgid "Show location and description when a visitor opens an event (private events always show only “Busy”)"
+msgstr ""
+
+#: includes/class-admin.php:882
+msgid "Switch to the list view on narrow screens (phones)"
+msgstr ""
+
+#: includes/class-admin.php:885
+msgid "15 minutes"
+msgstr ""
+
+#: includes/class-admin.php:886
+msgid "30 minutes"
+msgstr ""
+
+#: includes/class-admin.php:887
+msgid "1 hour"
+msgstr ""
+
+#: includes/class-admin.php:888
+msgid "2 hours"
+msgstr ""
+
+#: includes/class-admin.php:892
+msgid "Day and week view"
+msgstr ""
+
+#: includes/class-admin.php:897
+msgid "Rows every"
+msgstr ""
+
+#: includes/class-admin.php:902
+msgid "Which hours the time grid shows and how they are divided. Events outside these hours are still listed in the month and list views."
+msgstr ""
+
+#: includes/class-admin.php:903
+msgid "Dates, times and week start"
+msgstr ""
+
+#: includes/class-admin.php:907
+msgid "Follow the language of the page (recommended for multilingual sites): month names, 24- or 12-hour clock and the first day of the week come from that language automatically"
+msgstr ""
+
+#: includes/class-admin.php:912
+msgid "Use the time format and “Week Starts On” from Settings → General for every language"
+msgstr ""
+
+#: includes/class-admin.php:917
+msgid "Search engines"
+msgstr ""
+
+#: includes/class-admin.php:919
+msgid "Describe upcoming events to Google and other search engines (Schema.org “Event”), so they can appear in search results. Only events whose calendar is set to “Show events” and that are not private."
+msgstr ""
+
+#: includes/class-admin.php:920
+msgid "Address used when an event has no location"
+msgstr ""
+
+#: includes/class-admin.php:922
+msgid "e.g. studio address"
+msgstr ""
+
+#: includes/class-admin.php:927
+msgid "Colours"
+msgstr ""
+
+#: includes/class-admin.php:928
+msgid "Leave a colour empty to take it from your theme automatically. Swatches are your theme’s palette."
+msgstr ""
+
+#: includes/class-admin.php:931
+#: blocks/calendar/editor.js:143
+msgid "Accent"
+msgstr ""
+
+#: includes/class-admin.php:932
+#: blocks/calendar/editor.js:144
+msgid "Event background"
+msgstr ""
+
+#: includes/class-admin.php:933
+#: blocks/calendar/editor.js:145
+msgid "Event text"
+msgstr ""
+
+#: includes/class-admin.php:934
+#: blocks/calendar/editor.js:146
+msgid "Buttons"
+msgstr ""
+
+#: includes/class-admin.php:935
+#: includes/class-admin.php:958
+#: blocks/calendar/editor.js:147
+#: blocks/calendar/editor.js:167
+msgid "Button text"
+msgstr ""
+
+#: includes/class-admin.php:936
+#: blocks/calendar/editor.js:148
+msgid "Today highlight"
+msgstr ""
+
+#: includes/class-admin.php:937
+#: includes/class-admin.php:961
+#: blocks/calendar/editor.js:149
+#: blocks/calendar/editor.js:193
+msgid "Grid lines"
+msgstr ""
+
+#: includes/class-admin.php:938
+#: blocks/calendar/editor.js:150
+msgid "Calendar background"
+msgstr ""
+
+#: includes/class-admin.php:939
+#: blocks/calendar/editor.js:151
+msgid "Title"
+msgstr ""
+
+#: includes/class-admin.php:948
+msgid "automatic"
+msgstr ""
+
+#: includes/class-admin.php:955
+#: blocks/calendar/editor.js:157
+msgid "Title font"
+msgstr ""
+
+#: includes/class-admin.php:955
+msgid "Same as theme headings"
+msgstr ""
+
+#: includes/class-admin.php:955
+#: blocks/calendar/editor.js:159
+msgid "Same as body text"
+msgstr ""
+
+#: includes/class-admin.php:956
+#: blocks/calendar/editor.js:161
+msgid "Title size"
+msgstr ""
+
+#: includes/class-admin.php:957
+#: blocks/calendar/editor.js:164
+msgid "Event text size"
+msgstr ""
+
+#: includes/class-admin.php:958
+#: blocks/calendar/editor.js:168
+msgctxt "text case"
+msgid "Normal"
+msgstr ""
+
+#: includes/class-admin.php:958
+#: blocks/calendar/editor.js:169
+msgid "UPPERCASE"
+msgstr ""
+
+#: includes/class-admin.php:959
+#: blocks/calendar/editor.js:182
+msgid "Event style"
+msgstr ""
+
+#: includes/class-admin.php:959
+#: includes/class-admin.php:960
+#: blocks/calendar/editor.js:183
+#: blocks/calendar/editor.js:189
+msgid "Filled"
+msgstr ""
+
+#: includes/class-admin.php:959
+#: blocks/calendar/editor.js:184
+msgid "Soft tint"
+msgstr ""
+
+#: includes/class-admin.php:959
+#: includes/class-admin.php:960
+#: blocks/calendar/editor.js:185
+#: blocks/calendar/editor.js:190
+msgid "Outline"
+msgstr ""
+
+#: includes/class-admin.php:959
+#: blocks/calendar/editor.js:186
+msgid "Dot"
+msgstr ""
+
+#: includes/class-admin.php:960
+#: blocks/calendar/editor.js:188
+msgid "Button style"
+msgstr ""
+
+#: includes/class-admin.php:960
+#: blocks/calendar/editor.js:191
+msgid "Text only"
+msgstr ""
+
+#: includes/class-admin.php:961
+#: blocks/calendar/editor.js:194
+msgid "Full grid"
+msgstr ""
+
+#: includes/class-admin.php:961
+#: blocks/calendar/editor.js:195
+msgid "Horizontal only"
+msgstr ""
+
+#: includes/class-admin.php:961
+#: blocks/calendar/editor.js:196
+msgid "No lines (tiles)"
+msgstr ""
+
+#: includes/class-admin.php:962
+#: blocks/calendar/editor.js:198
+msgid "Spacing"
+msgstr ""
+
+#: includes/class-admin.php:962
+#: blocks/calendar/editor.js:199
+msgid "Compact"
+msgstr ""
+
+#: includes/class-admin.php:962
+#: blocks/calendar/editor.js:200
+msgctxt "spacing"
+msgid "Normal"
+msgstr ""
+
+#: includes/class-admin.php:962
+#: blocks/calendar/editor.js:201
+msgid "Roomy"
+msgstr ""
+
+#: includes/class-admin.php:963
+#: blocks/calendar/editor.js:203
+msgid "Shadow"
+msgstr ""
+
+#: includes/class-admin.php:963
+#: blocks/calendar/editor.js:204
+msgid "None"
+msgstr ""
+
+#: includes/class-admin.php:963
+#: blocks/calendar/editor.js:205
+msgid "Soft card"
+msgstr ""
+
+#: includes/class-admin.php:964
+#: blocks/calendar/editor.js:211
+msgid "Toolbar layout"
+msgstr ""
+
+#: includes/class-admin.php:964
+#: blocks/calendar/editor.js:212
+msgid "Title in the centre"
+msgstr ""
+
+#: includes/class-admin.php:964
+#: blocks/calendar/editor.js:213
+msgid "Title on the left"
+msgstr ""
+
+#: includes/class-admin.php:965
+#: blocks/calendar/editor.js:215
+msgid "“Today” button"
+msgstr ""
+
+#: includes/class-admin.php:965
+#: includes/class-admin.php:966
+#: includes/class-admin.php:967
+#: includes/class-admin.php:968
+#: includes/class-admin.php:969
+#: blocks/calendar/editor.js:131
+#: blocks/calendar/editor.js:240
+msgid "Show"
+msgstr ""
+
+#: includes/class-admin.php:965
+#: includes/class-admin.php:966
+#: includes/class-admin.php:967
+#: includes/class-admin.php:968
+#: includes/class-admin.php:969
+#: blocks/calendar/editor.js:132
+msgid "Hide"
+msgstr ""
+
+#: includes/class-admin.php:966
+#: blocks/calendar/editor.js:216
+msgid "View switcher"
+msgstr ""
+
+#: includes/class-admin.php:967
+#: blocks/calendar/editor.js:217
+msgid "Weekends"
+msgstr ""
+
+#: includes/class-admin.php:968
+#: blocks/calendar/editor.js:218
+msgid "Week numbers"
+msgstr ""
+
+#: includes/class-admin.php:969
+#: blocks/calendar/editor.js:219
+msgid "Times in month view"
+msgstr ""
+
+#: includes/class-admin.php:973
+msgid "Typography, shape and toolbar"
+msgstr ""
+
+#: includes/class-admin.php:987
+msgid "Corner radius"
+msgstr ""
+
+#: includes/class-admin.php:993
+msgid "Save display settings"
+msgstr ""
+
+#: includes/class-admin.php:1001
+msgid "Instant updates are on."
+msgstr ""
+
+#. translators: %d: number of events.
+#: includes/class-admin.php:1013
+#, php-format
+msgid "Synced: %d event in the local copy."
+msgid_plural "Synced: %d events in the local copy."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:1017
+msgid "Problems:"
+msgstr ""
+
+#: includes/class-admin.php:1062
+msgid "Connect a calendar"
+msgstr ""
+
+#: includes/class-admin.php:1063
+msgid "Choose one way or use both: calendars from all sources can be shown together."
+msgstr ""
+
+#: includes/class-admin.php:1068
+msgid "By link (iCal)"
+msgstr ""
+
+#: includes/class-admin.php:1069
+msgid "Quickest: copy the iCal link of any calendar — Google, Outlook, Apple iCloud, Airbnb, Booking.com — and paste it. No setup, no account access. Changes appear within 15 minutes."
+msgstr ""
+
+#: includes/class-admin.php:1072
+msgid "No links yet."
+msgstr ""
+
+#. translators: %d: number of calendar links.
+#: includes/class-admin.php:1074
+#, php-format
+msgid "%d link connected."
+msgid_plural "%d links connected."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:1081
+msgid "Google account"
+msgstr ""
+
+#: includes/class-admin.php:1082
+msgid "Direct connection: changes appear on the site within seconds, and private calendars work without sharing a secret link. Needs a one-time Google Cloud setup (about 10 minutes)."
+msgstr ""
+
+#. translators: %s: Google account e-mail.
+#: includes/class-admin.php:1085
+#, php-format
+msgid "Connected: %s"
+msgstr ""
+
+#: includes/class-admin.php:1086
+msgid "Google settings"
+msgstr ""
+
+#: includes/class-admin.php:1088
+#: includes/class-admin.php:1091
+msgid "Not connected."
+msgstr ""
+
+#: includes/class-admin.php:1089
+#: includes/class-admin.php:1189
+msgid "Connect Google account"
+msgstr ""
+
+#: includes/class-admin.php:1092
+msgid "Set up Google connection"
+msgstr ""
+
+#: includes/class-admin.php:1120
+msgid "Connection lost"
+msgstr ""
+
+#: includes/class-admin.php:1123
+msgid "Google account: not connected (optional)"
+msgstr ""
+
+#: includes/class-admin.php:1126
+msgid "Not set up yet"
+msgstr ""
+
+#: includes/class-admin.php:1129
+msgid "Not connected"
+msgstr ""
+
+#: includes/class-admin.php:1132
+msgid "Connected, with a recent problem"
+msgstr ""
+
+#. translators: %d: number of calendars with sync problems.
+#: includes/class-admin.php:1137
+#, php-format
+msgid "Connected, but %d calendar has a sync problem (see below)"
+msgid_plural "Connected, but %d calendars have sync problems (see below)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:1142
+msgid "Connected"
+msgstr ""
+
+#. translators: 1: Google account email, 2: human-readable time span, e.g. "3 days".
+#: includes/class-admin.php:1153
+#, php-format
+msgid "Google account: %1$s · connected %2$s ago"
+msgstr ""
+
+#. translators: %s: human-readable time span.
+#: includes/class-admin.php:1172
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/class-admin.php:1180
+msgid "Calendar links work without it. Connect Google only if you want live updates within seconds and private calendars without sharing a secret link — see “Google Cloud setup” below."
+msgstr ""
+
+#: includes/class-admin.php:1182
+#: includes/class-admin.php:1193
+msgid "Sync now"
+msgstr ""
+
+#: includes/class-admin.php:1185
+msgid "Either add a calendar link (iCal) below — quickest — or follow “Google Cloud setup” at the bottom to connect a Google account directly."
+msgstr ""
+
+#: includes/class-admin.php:1187
+msgid "Enter the Client Secret again in “Google Cloud setup” below, then reconnect."
+msgstr ""
+
+#: includes/class-admin.php:1189
+msgid "Reconnect Google account"
+msgstr ""
+
+#: includes/class-admin.php:1195
+msgid "Refresh calendar list"
+msgstr ""
+
+#: includes/class-admin.php:1196
+msgid "Reconnect"
+msgstr ""
+
+#: includes/class-admin.php:1197
+msgid "Disconnect"
+msgstr ""
+
+#: includes/class-admin.php:1213
+msgid "Calendars to show"
+msgstr ""
+
+#. translators: %s: human-readable time span.
+#: includes/class-admin.php:1219
+#, php-format
+msgid "List fetched from Google %s ago. Private calendars work too: only events from the calendars you tick here will ever be read."
+msgstr ""
+
+#: includes/class-admin.php:1227
+#: blocks/calendar/editor.js:282
+msgid "Calendars"
+msgstr ""
+
+#: includes/class-admin.php:1241
+msgid "main"
+msgstr ""
+
+#: includes/class-admin.php:1249
+msgid "Save selection"
+msgstr ""
+
+#: includes/class-admin.php:1256
+msgid "No calendars selected yet, so nothing is being synced."
+msgstr ""
+
+#. translators: 1: number of events, 2: number of calendars.
+#: includes/class-admin.php:1270
+#, php-format
+msgid "%1$s from %2$s"
+msgstr ""
+
+#. translators: %d: number of events.
+#: includes/class-admin.php:1272
+#: includes/class-admin.php:1398
+#, php-format
+msgid "%d event"
+msgid_plural "%d events"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of calendars.
+#: includes/class-admin.php:1274
+#, php-format
+msgid "%d calendar"
+msgid_plural "%d calendars"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: human-readable time span.
+#: includes/class-admin.php:1278
+#, php-format
+msgid "checked with Google %s ago"
+msgstr ""
+
+#: includes/class-admin.php:1279
+#: includes/class-admin.php:1391
+msgid "not synced yet"
+msgstr ""
+
+#. translators: %s: human-readable time span.
+#: includes/class-admin.php:1283
+#, php-format
+msgid "next automatic check in %s"
+msgstr ""
+
+#: includes/class-admin.php:1284
+msgid "next automatic check is due (runs on the next site visit)"
+msgstr ""
+
+#: includes/class-admin.php:1287
+msgid "Events:"
+msgstr ""
+
+#: includes/class-admin.php:1297
+msgid "Changes are still picked up by the regular check every 15 minutes."
+msgstr ""
+
+#: includes/class-admin.php:1298
+msgid "Instant updates:"
+msgstr ""
+
+#. translators: 1: reason, 2: fallback note.
+#: includes/class-admin.php:1306
+#, php-format
+msgid "off, because %1$s. %2$s"
+msgstr ""
+
+#. translators: %s: human-readable time span.
+#: includes/class-admin.php:1321
+#, php-format
+msgid "Next automatic attempt in %s."
+msgstr ""
+
+#: includes/class-admin.php:1325
+msgid "Try instant updates again"
+msgstr ""
+
+#: includes/class-admin.php:1344
+msgid "starting with the next check."
+msgstr ""
+
+#. translators: 1: number of calendars with instant updates, 2: number of selected calendars.
+#: includes/class-admin.php:1352
+#, php-format
+msgid "on for %1$d of %2$d calendars"
+msgstr ""
+
+#. translators: %s: human-readable time span.
+#: includes/class-admin.php:1358
+#, php-format
+msgid "last change notice from Google %s ago"
+msgstr ""
+
+#: includes/class-admin.php:1359
+msgid "no change notices received yet"
+msgstr ""
+
+#. translators: %s: human-readable time span.
+#: includes/class-admin.php:1362
+#, php-format
+msgid "renewed automatically, next renewal in %s"
+msgstr ""
+
+#. translators: %d: number of calendars.
+#: includes/class-admin.php:1368
+#, php-format
+msgid "%d calendar does not support instant updates (typical for holiday calendars) and is checked every 15 minutes"
+msgid_plural "%d calendars do not support instant updates (typical for holiday calendars) and are checked every 15 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "N events", 2: human-readable time span.
+#: includes/class-admin.php:1397
+#, php-format
+msgid "%1$s · checked %2$s ago"
+msgstr ""
+
+#: includes/class-admin.php:1412
+msgid "Coming up (from the local copy)"
+msgstr ""
+
+#: includes/class-admin.php:1413
+msgid "This is exactly what the site will read. Visitors do not see this preview."
+msgstr ""
+
+#: includes/class-admin.php:1416
+msgid "No upcoming events in the selected calendars."
+msgstr ""
+
+#: includes/class-admin.php:1421
+msgid "When"
+msgstr ""
+
+#: includes/class-admin.php:1422
+msgid "Event"
+msgstr ""
+
+#: includes/class-admin.php:1423
+#: includes/class-frontend.php:366
+#: blocks/calendar/editor.js:238
+msgid "Calendar"
+msgstr ""
+
+#: includes/class-admin.php:1429
+#: includes/class-frontend.php:313
+#: includes/class-frontend.php:546
+msgid "(no title)"
+msgstr ""
+
+#: includes/class-admin.php:1432
+msgid "hidden on the site"
+msgstr ""
+
+#: includes/class-admin.php:1434
+msgid "shown as “Busy”"
+msgstr ""
+
+#: includes/class-admin.php:1468
+msgid "all day"
+msgstr ""
+
+#: includes/class-admin.php:1488
+msgid "Google Cloud setup"
+msgstr ""
+
+#. translators: %s: link to Google Cloud Console.
+#: includes/class-admin.php:1495
+#, php-format
+msgid "Open %s and create a project (any name)."
+msgstr ""
+
+#: includes/class-admin.php:1499
+msgid "APIs & Services → Library → find “Google Calendar API” → Enable."
+msgstr ""
+
+#: includes/class-admin.php:1500
+msgid "Google Auth Platform (OAuth consent screen) → user type “External” → fill in app name and your email. Under Data access, add the scope “…/auth/calendar.readonly”."
+msgstr ""
+
+#: includes/class-admin.php:1501
+msgid "Clients → Create client → type “Web application”. Under “Authorized redirect URIs” add exactly this address:"
+msgstr ""
+
+#: includes/class-admin.php:1505
+msgid "Copy"
+msgstr ""
+
+#: includes/class-admin.php:1507
+msgid "Copy the Client ID and Client Secret into the form below and save."
+msgstr ""
+
+#: includes/class-admin.php:1510
+msgid "Important:"
+msgstr ""
+
+#: includes/class-admin.php:1511
+msgid "on the Audience page, click “Publish app” to move it to “In production”. While the app is in “Testing”, Google cuts off access every 7 days. Google will show an “unverified app” warning when you connect — that is expected for your own private app: click “Advanced” → “Go to … (unsafe)”."
+msgstr ""
+
+#: includes/class-admin.php:1521
+msgid "Client ID"
+msgstr ""
+
+#: includes/class-admin.php:1526
+msgid "Client Secret"
+msgstr ""
+
+#: includes/class-admin.php:1527
+msgid "Saved — leave empty to keep it"
+msgstr ""
+
+#: includes/class-admin.php:1529
+msgid "Stored encrypted with your site’s security keys. Never shown again after saving."
+msgstr ""
+
+#: includes/class-admin.php:1533
+msgid "Save credentials"
+msgstr ""
+
+#: includes/class-admin.php:1577
+msgid "You are not allowed to change Calmora Calendar settings."
+msgstr ""
+
+#. translators: %s: reason from Google, e.g. "access was revoked".
+#: includes/class-alerts.php:166
+#, php-format
+msgid "The connection to Google was lost: %s Open the plugin page and click “Reconnect Google account”."
+msgstr ""
+
+#. translators: %s: human-readable time span, e.g. "8 hours".
+#: includes/class-alerts.php:196
+#, php-format
+msgid "Automatic checks for calendar changes have not run for %s, so the site may show outdated events. WordPress runs scheduled tasks when someone visits the site; if “DISABLE_WP_CRON” is set in wp-config.php, make sure a real cron job calls wp-cron.php, or ask your host."
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-alerts.php:209
+#, php-format
+msgid "[%s] Calmora Calendar: test e-mail"
+msgstr ""
+
+#: includes/class-alerts.php:210
+msgid "This is a test from Calmora Calendar. Alerts about calendar problems will arrive at this address."
+msgstr ""
+
+#: includes/class-alerts.php:212
+msgid "WordPress could not send the e-mail. Many hosts need an SMTP plugin for e-mail to work."
+msgstr ""
+
+#: includes/class-alerts.php:240
+msgid "Calmora Calendar noticed a problem: the calendar on your site may not be showing current events."
+msgstr ""
+
+#: includes/class-alerts.php:246
+msgid "The site keeps showing the last events it received until this is fixed."
+msgstr ""
+
+#. translators: %s: link to the plugin settings page.
+#: includes/class-alerts.php:248
+#, php-format
+msgid "Details and fixes: %s"
+msgstr ""
+
+#: includes/class-alerts.php:250
+msgid "You will get one more e-mail when everything works again."
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-alerts.php:254
+#, php-format
+msgid "[%s] Calmora Calendar: calendar updates need attention"
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-alerts.php:262
+#, php-format
+msgid "[%s] Calmora Calendar: everything works again"
+msgstr ""
+
+#: includes/class-alerts.php:263
+msgid "The calendar problems reported earlier are solved. Your site shows current events again."
+msgstr ""
+
+#: includes/class-feeds.php:97
+msgid "This does not look like a calendar link. It should start with https:// or webcal:// — in Google Calendar, Outlook or Apple Calendar look for “iCal”, “ICS” or “Subscribe” / “Publish calendar”."
+msgstr ""
+
+#: includes/class-feeds.php:101
+msgid "You have reached the maximum number of calendar links."
+msgstr ""
+
+#: includes/class-feeds.php:105
+msgid "This calendar link has already been added."
+msgstr ""
+
+#: includes/class-feeds.php:114
+msgid "The calendar link did not return any content."
+msgstr ""
+
+#: includes/class-feeds.php:203
+#: includes/class-sync.php:123
+msgid "Another sync is already running. Try again in a minute."
+msgstr ""
+
+#: includes/class-feeds.php:303
+#: includes/class-sync.php:352
+msgid "Could not save events to the database."
+msgstr ""
+
+#: includes/class-feeds.php:367
+msgid "This address cannot be used: it must be a public web address (not a local or private network address)."
+msgstr ""
+
+#: includes/class-feeds.php:369
+msgid "The calendar server did not answer in time. It will be tried again automatically."
+msgstr ""
+
+#. translators: %s: technical error message.
+#: includes/class-feeds.php:372
+#, php-format
+msgid "Could not download the calendar (%s). It will be tried again automatically."
+msgstr ""
+
+#: includes/class-feeds.php:387
+msgid "The calendar server refused access. If this is a private (secret) link, it may have been reset — copy the current link from your calendar app and add it again."
+msgstr ""
+
+#: includes/class-feeds.php:390
+msgid "The calendar was not found at this link. It may have been deleted, unpublished, or the link changed."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/class-feeds.php:394
+#, php-format
+msgid "The calendar server answered with an error (HTTP %d). It will be tried again automatically."
+msgstr ""
+
+#: includes/class-feeds.php:399
+msgid "This link opens a web page, not a calendar file. Use the link labelled “iCal”, “ICS” or “Subscribe”, not the address of the calendar’s web page."
+msgstr ""
+
+#: includes/class-frontend.php:275
+msgid "Calmora Calendar: no calendar to show yet. Connect Google or add a calendar link under Calmora Calendar in the admin. (Only administrators see this message.)"
+msgstr ""
+
+#: includes/class-frontend.php:312
+#: includes/class-frontend.php:364
+#: includes/class-frontend.php:546
+msgid "Busy"
+msgstr ""
+
+#: includes/class-frontend.php:314
+msgid "All day"
+msgstr ""
+
+#: includes/class-frontend.php:315
+msgid "Location"
+msgstr ""
+
+#: includes/class-frontend.php:316
+msgid "Add to my Google Calendar"
+msgstr ""
+
+#: includes/class-frontend.php:317
+msgid "Close"
+msgstr ""
+
+#: includes/class-frontend.php:318
+msgid "Events could not be loaded right now. Please try again later."
+msgstr ""
+
+#: includes/class-frontend.php:319
+msgid "Open in Google Maps"
+msgstr ""
+
+#: includes/class-frontend.php:320
+msgid "Calendars shown"
+msgstr ""
+
+#: includes/class-frontend.php:325
+msgid "Today"
+msgstr ""
+
+#: includes/class-frontend.php:403
+msgid "Booking request"
+msgstr ""
+
+#: includes/class-frontend.php:408
+msgid "Previous days"
+msgstr ""
+
+#: includes/class-frontend.php:409
+msgid "Next days"
+msgstr ""
+
+#: includes/class-frontend.php:410
+msgid "No free time"
+msgstr ""
+
+#: includes/class-frontend.php:411
+msgid "No free time on these days."
+msgstr ""
+
+#: includes/class-frontend.php:412
+msgid "Next free day:"
+msgstr ""
+
+#: includes/class-frontend.php:413
+msgid "No free time in the coming weeks. Please contact us directly."
+msgstr ""
+
+#: includes/class-frontend.php:414
+msgid "Request this time"
+msgstr ""
+
+#: includes/class-frontend.php:415
+msgid "Send a request — we will confirm the time:"
+msgstr ""
+
+#: includes/class-frontend.php:420
+msgid "Book online"
+msgstr ""
+
+#: includes/class-frontend.php:421
+msgid "The message is copied — paste it into the chat."
+msgstr ""
+
+#: includes/class-frontend.php:422
+msgid "Contact us to book this time."
+msgstr ""
+
+#: includes/class-frontend.php:423
+msgid "Administrators only: add an e-mail, WhatsApp, Telegram, Instagram or booking link under Calmora Calendar → Free slots, so visitors can send a request."
+msgstr ""
+
+#: includes/class-frontend.php:424
+msgid "Free times"
+msgstr ""
+
+#: includes/class-frontend.php:432
+msgid "Free times are shown here. If you do not see them, please enable JavaScript or contact us directly."
+msgstr ""
+
+#: includes/class-frontend.php:541
+msgid "No upcoming events."
+msgstr ""
+
+#: includes/class-google-client.php:34
+msgid "Stored credentials can no longer be decrypted (the security keys in wp-config.php were changed). Please enter the Client Secret again and reconnect."
+msgstr ""
+
+#: includes/class-google-client.php:95
+msgid "Google did not return a long-term access token. Remove Calmora Calendar from your Google account’s third-party access page and connect again."
+msgstr ""
+
+#: includes/class-google-client.php:138
+msgid "Not connected to Google."
+msgstr ""
+
+#: includes/class-google-client.php:331
+msgid "Google returned an unexpected response while issuing an access token."
+msgstr ""
+
+#. translators: %s: technical error from the HTTP request.
+#: includes/class-google-client.php:353
+#, php-format
+msgid "Could not reach Google: %s. This is usually temporary; if it keeps happening, your host may be blocking outgoing connections."
+msgstr ""
+
+#: includes/class-google-client.php:419
+msgid "Google revoked access. Common causes: the Google Cloud app is still in “Testing” mode (access then expires after 7 days), the account password was changed, or access was removed in the Google account settings. Publish the app to “In production” and reconnect."
+msgstr ""
+
+#: includes/class-google-client.php:426
+msgid "Google rejected the Client ID or Client Secret. Check both values in the settings below — they must come from the same OAuth client in Google Cloud."
+msgstr ""
+
+#: includes/class-google-client.php:433
+msgid "The redirect URI does not match. Copy the redirect URI shown below into your OAuth client in Google Cloud exactly as written."
+msgstr ""
+
+#: includes/class-google-client.php:439
+msgid "Google no longer accepts the saved access. Please reconnect."
+msgstr ""
+
+#: includes/class-google-client.php:443
+msgid "Google Calendar API is not enabled in your Google Cloud project. Enable it under APIs & Services → Library."
+msgstr ""
+
+#: includes/class-google-client.php:447
+msgid "Calendar access was not granted. Reconnect and tick the calendar permission on the Google consent screen."
+msgstr ""
+
+#: includes/class-google-client.php:451
+msgid "Google is temporarily limiting requests. Calmora Calendar will retry automatically."
+msgstr ""
+
+#: includes/class-google-client.php:455
+msgid "Google is having temporary problems. Calmora Calendar will retry automatically."
+msgstr ""
+
+#. translators: 1: HTTP status code, 2: Google error code, 3: Google error description.
+#: includes/class-google-client.php:461
+#, php-format
+msgid "Google returned an error (%1$d %2$s): %3$s"
+msgstr ""
+
+#: includes/class-google-client.php:464
+msgid "no details"
+msgstr ""
+
+#: includes/class-push.php:87
+msgid "the site is not served over HTTPS, and Google only sends notifications to HTTPS addresses"
+msgstr ""
+
+#: includes/class-push.php:89
+msgid "the site runs on a local address that Google cannot reach"
+msgstr ""
+
+#. translators: %s: error text from Google.
+#: includes/class-push.php:347
+#, php-format
+msgid "Google refused to send notifications to this site’s address. Google may require the domain to be verified for this Google Cloud project (Search Console). Google said: %s"
+msgstr ""
+
+#. translators: %s: error text from Google.
+#: includes/class-push.php:354
+#, php-format
+msgid "Google did not accept the notification address. It must be a public HTTPS address with a valid certificate. Google said: %s"
+msgstr ""
+
+#. translators: %s: error text from Google.
+#: includes/class-push.php:360
+#, php-format
+msgid "Google could not start instant updates: %s"
+msgstr ""
+
+#: includes/class-sync.php:66
+msgid "Every 15 minutes (Calmora Calendar)"
+msgstr ""
+
+#: includes/class-sync.php:267
+#: includes/class-sync.php:302
+msgid "Google did not return a sync token."
+msgstr ""
+
+#: includes/class-sync.php:368
+msgid "Google says this calendar no longer exists or is no longer shared with this account. Click “Refresh calendar list”."
+msgstr ""
+
+#: blocks/calendar/editor.js:36
+msgid "No calendars yet. Go to Calmora Calendar in the admin menu to add a calendar link or connect Google."
+msgstr ""
+
+#: blocks/calendar/editor.js:44
+msgid "Leave all unticked to use every calendar."
+msgstr ""
+
+#: blocks/calendar/editor.js:48
+msgid "hidden, blocks free slots only"
+msgstr ""
+
+#: blocks/calendar/editor.js:95
+msgid "Default (site settings)"
+msgstr ""
+
+#: blocks/calendar/editor.js:138
+msgid "Calendar colours"
+msgstr ""
+
+#: blocks/calendar/editor.js:156
+msgid "Typography & shape"
+msgstr ""
+
+#: blocks/calendar/editor.js:158
+msgid "Same as headings in the theme"
+msgstr ""
+
+#: blocks/calendar/editor.js:172
+msgid "Corner radius (px)"
+msgstr ""
+
+#: blocks/calendar/editor.js:210
+msgid "Toolbar & content"
+msgstr ""
+
+#: blocks/calendar/editor.js:243
+msgid "Events (calendar)"
+msgstr ""
+
+#: blocks/calendar/editor.js:244
+msgid "Free slots for booking"
+msgstr ""
+
+#: blocks/calendar/editor.js:247
+msgid "Visitors see only free times, never your events. Working hours and request options: Calmora Calendar → Free slots."
+msgstr ""
+
+#: blocks/calendar/editor.js:257
+#: blocks/calendar/editor.js:271
+msgid "Default (from plugin settings)"
+msgstr ""
+
+#: blocks/calendar/editor.js:272
+msgid "Theme accent colour"
+msgstr ""
+
+#: blocks/calendar/editor.js:303
+msgid "free slots. The interactive view appears on the published page."
+msgstr ""
+
+#: blocks/calendar/editor.js:304
+msgid "upcoming events preview. The interactive calendar appears on the published page."
+msgstr ""

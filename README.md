@@ -1,4 +1,4 @@
-# Steady Calendar
+# Calmora Calendar
 
 A WordPress plugin that shows Google Calendar or any iCal / ICS / webcal link on your site. It can also show only your free time for bookings. The connection is built to stay up, and you get an e-mail when it doesn't.
 
@@ -22,7 +22,7 @@ It is meant as a more reliable, better-looking alternative to Simple Calendar an
 - Secrets and tokens are encrypted at rest with libsodium.
 
 **Display**
-- Gutenberg block **Steady Calendar** and the `[steady_calendar]` shortcode.
+- Gutenberg block **Calmora Calendar** and the `[calmora_calendar]` shortcode.
 - Views:
   - month, week, day and list views, with a switcher;
   - list view on phones;
@@ -53,13 +53,13 @@ It is meant as a more reliable, better-looking alternative to Simple Calendar an
 
 ## Installation
 
-1. Download this repository as a ZIP. The folder inside must be named `steady-calendar`.
+1. Download this repository as a ZIP. The folder inside must be named `calmora-calendar`.
 2. In WordPress, go to **Plugins → Add New → Upload Plugin** and upload the ZIP.
-3. Open **Steady Calendar** in the admin menu. Either paste an iCal link, or connect a Google account.
-4. Add the **Steady Calendar** block to a page, or use the shortcode:
+3. Open **Calmora Calendar** in the admin menu. Either paste an iCal link, or connect a Google account.
+4. Add the **Calmora Calendar** block to a page, or use the shortcode:
 
 ```
-[steady_calendar]
+[calmora_calendar]
 ```
 
 ## Translations

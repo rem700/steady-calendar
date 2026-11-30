@@ -7,10 +7,10 @@
  * inherited. Options become CSS custom properties and modifier classes on the
  * calendar wrapper; assets/calendar.css does the rest.
  *
- * @package SteadyCalendar
+ * @package CalmoraCalendar
  */
 
-namespace SteadyCalendar;
+namespace CalmoraCalendar;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,15 +23,15 @@ final class Appearance {
 	public static function schema(): array {
 		return array(
 			// Colours (hex or a theme palette reference like "var(--wp--preset--color--primary)").
-			'accent'         => array( 'type' => 'color', 'var' => '--steady-accent' ),
-			'event_bg'       => array( 'type' => 'color', 'var' => '--steady-event-bg' ),
-			'event_text'     => array( 'type' => 'color', 'var' => '--steady-event-text' ),
-			'button_bg'      => array( 'type' => 'color', 'var' => '--steady-button-bg' ),
-			'button_text'    => array( 'type' => 'color', 'var' => '--steady-button-text' ),
-			'today_bg'       => array( 'type' => 'color', 'var' => '--steady-today-bg' ),
-			'grid_color'     => array( 'type' => 'color', 'var' => '--steady-grid' ),
-			'surface'        => array( 'type' => 'color', 'var' => '--steady-surface' ),
-			'heading_color'  => array( 'type' => 'color', 'var' => '--steady-heading-color' ),
+			'accent'         => array( 'type' => 'color', 'var' => '--calmora-accent' ),
+			'event_bg'       => array( 'type' => 'color', 'var' => '--calmora-event-bg' ),
+			'event_text'     => array( 'type' => 'color', 'var' => '--calmora-event-text' ),
+			'button_bg'      => array( 'type' => 'color', 'var' => '--calmora-button-bg' ),
+			'button_text'    => array( 'type' => 'color', 'var' => '--calmora-button-text' ),
+			'today_bg'       => array( 'type' => 'color', 'var' => '--calmora-today-bg' ),
+			'grid_color'     => array( 'type' => 'color', 'var' => '--calmora-grid' ),
+			'surface'        => array( 'type' => 'color', 'var' => '--calmora-surface' ),
+			'heading_color'  => array( 'type' => 'color', 'var' => '--calmora-heading-color' ),
 
 			// Typography.
 			'heading_font'   => array( 'type' => 'choice', 'values' => array( 'body', 'heading' ), 'class' => 'sc-heading-font-' ),
@@ -40,7 +40,7 @@ final class Appearance {
 			'uppercase'      => array( 'type' => 'choice', 'values' => array( 'yes', 'no' ), 'class' => 'sc-uppercase-' ),
 
 			// Shape & layout.
-			'radius'         => array( 'type' => 'number', 'min' => 0, 'max' => 32, 'var' => '--steady-radius', 'unit' => 'px' ),
+			'radius'         => array( 'type' => 'number', 'min' => 0, 'max' => 32, 'var' => '--calmora-radius', 'unit' => 'px' ),
 			'event_style'    => array( 'type' => 'choice', 'values' => array( 'filled', 'soft', 'outline', 'dot' ), 'class' => 'sc-event-' ),
 			'button_style'   => array( 'type' => 'choice', 'values' => array( 'filled', 'outline', 'text' ), 'class' => 'sc-button-' ),
 			'grid'           => array( 'type' => 'choice', 'values' => array( 'full', 'horizontal', 'none' ), 'class' => 'sc-grid-' ),

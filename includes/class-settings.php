@@ -4,16 +4,16 @@
  *
  * Secrets (client secret, tokens) are always encrypted at rest via Crypto.
  *
- * @package SteadyCalendar
+ * @package CalmoraCalendar
  */
 
-namespace SteadyCalendar;
+namespace CalmoraCalendar;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Settings {
 
-	public const OPTION = 'steady_calendar_settings';
+	public const OPTION = 'calmora_calendar_settings';
 
 	/** Keys whose values are encrypted before saving. */
 	private const SECRET_KEYS = array( 'client_secret', 'refresh_token', 'access_token' );

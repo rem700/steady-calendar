@@ -5,10 +5,10 @@
  * The site reads events from this table only, so page loads never wait for
  * Google and a temporary Google outage never empties the calendar on the site.
  *
- * @package SteadyCalendar
+ * @package CalmoraCalendar
  */
 
-namespace SteadyCalendar;
+namespace CalmoraCalendar;
 
 use DateTimeImmutable;
 use DateTimeZone;
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 final class Event_Store {
 
 	public const DB_VERSION = '1';
-	private const DB_OPTION = 'steady_calendar_db_version';
+	private const DB_OPTION = 'calmora_calendar_db_version';
 	private const BATCH     = 100;
 
 	/** Columns written on every upsert, in order. */
@@ -49,7 +49,7 @@ final class Event_Store {
 
 	public static function table(): string {
 		global $wpdb;
-		return $wpdb->prefix . 'steady_cal_events';
+		return $wpdb->prefix . 'calmora_cal_events';
 	}
 
 	/**
@@ -113,11 +113,11 @@ final class Event_Store {
 	 * Changes whenever stored events change; used as a cache key for the public endpoint.
 	 */
 	public static function data_version(): int {
-		return (int) get_option( 'steady_calendar_data_version', 0 );
+		return (int) get_option( 'calmora_calendar_data_version', 0 );
 	}
 
 	private static function touch(): void {
-		update_option( 'steady_calendar_data_version', time() . wp_rand( 100, 999 ), true );
+		update_option( 'calmora_calendar_data_version', time() . wp_rand( 100, 999 ), true );
 	}
 
 	/**
