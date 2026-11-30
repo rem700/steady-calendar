@@ -185,13 +185,4 @@ final class Appearance {
 			'toolbar'      => $resolved['toolbar'],
 		);
 	}
-
-	/**
-	 * Site-wide custom CSS, stripped of anything that could break out of a <style> tag.
-	 */
-	public static function sanitize_css( string $css ): string {
-		$css = wp_strip_all_tags( $css );
-		$css = str_ireplace( array( '</style', '<script', 'expression(', 'javascript:', '@import' ), '', $css );
-		return trim( substr( $css, 0, 20000 ) );
-	}
 }

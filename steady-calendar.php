@@ -82,9 +82,6 @@ register_deactivation_hook(
 add_action(
 	'plugins_loaded',
 	static function (): void {
-		// Bundled translations, for languages not yet available from translate.wordpress.org.
-		load_plugin_textdomain( 'steady-calendar', false, dirname( plugin_basename( STEADY_CAL_FILE ) ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
-
 		SteadyCalendar\Event_Store::maybe_install();
 
 		$s = steady_calendar_services();

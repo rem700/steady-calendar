@@ -103,7 +103,6 @@ final class Frontend {
 			'mobile_list'  => true,
 			'formats'      => 'language', // language = follow the page language's conventions; site = WordPress settings
 			'appearance'   => array(),  // See Appearance::schema(); empty values = from the theme.
-			'custom_css'   => '',
 			'schema'       => true,     // Schema.org Event markup for search engines.
 			'schema_place' => '',       // Location used in that markup when an event has none.
 			'legend'       => true,     // Legend with per-calendar toggles when several coloured calendars are combined.
@@ -126,7 +125,6 @@ final class Frontend {
 		}
 		$opts['event_colors'] = 'google' === $opts['event_colors'] ? 'google' : 'theme';
 		$opts['appearance']   = Appearance::sanitize( $opts['appearance'] );
-		$opts['custom_css']   = Appearance::sanitize_css( (string) $opts['custom_css'] );
 		$opts['formats']      = 'site' === $opts['formats'] ? 'site' : 'language';
 		$opts['show_details'] = (bool) $opts['show_details'];
 		$opts['mobile_list']  = (bool) $opts['mobile_list'];
@@ -177,7 +175,7 @@ final class Frontend {
 			STEADY_CAL_VERSION,
 			true
 		);
-		wp_set_script_translations( 'steady-calendar-block-editor', 'steady-calendar', STEADY_CAL_DIR . 'languages' );
+		wp_set_script_translations( 'steady-calendar-block-editor', 'steady-calendar' );
 
 		register_block_type(
 			STEADY_CAL_DIR . 'blocks/calendar',
@@ -344,11 +342,6 @@ final class Frontend {
 
 		wp_enqueue_style( 'steady-calendar' );
 		wp_enqueue_script( 'steady-calendar-loader' );
-		static $css_added = false;
-		if ( ! $css_added && '' !== $opts['custom_css'] ) {
-			wp_add_inline_style( 'steady-calendar', $opts['custom_css'] );
-			$css_added = true;
-		}
 
 		$attributes = $wrapper_attributes . ' data-steady-calendar="' . esc_attr( (string) wp_json_encode( $config ) ) . '"';
 		$inner      = 'availability' === $mode ? $this->availability_fallback() : $this->fallback_list( $calendars, $opts );

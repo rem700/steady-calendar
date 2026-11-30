@@ -31,7 +31,7 @@ Show it with the **Steady Calendar** block or the `[steady_calendar]` shortcode:
 
 * Month, week and list views with a view switcher; list view on phones.
 * Looks like your theme out of the box: fonts and colours are taken from the theme (block themes: theme.json palette; classic themes: the page's link colour).
-* Extensive styling: accent, event, button, today, grid, background and title colours; title font and size; event text size; corner radius; event style (filled, soft, outline, dot); button style; grid style; spacing; shadow; toolbar layout and content — site-wide in the settings, per block in the editor sidebar, or as shortcode attributes. Plus custom CSS.
+* Extensive styling: accent, event, button, today, grid, background and title colours; title font and size; event text size; corner radius; event style (filled, soft, outline, dot); button style; grid style; spacing; shadow; toolbar layout and content — site-wide in the settings, per block in the editor sidebar, or as shortcode attributes.
 * Private events show only as "Busy". Calendar addresses never appear in the page.
 * Event details dialog with "Add to my Google Calendar" (works with any language).
 

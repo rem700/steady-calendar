@@ -29,7 +29,7 @@ It is meant as a more reliable, better-looking alternative to Simple Calendar an
   - clicking a date opens that day.
 - The time grid can be limited to working hours, for example 10:00–18:00 in 2-hour rows. Rows are labelled as ranges.
 - The calendar adapts to its container width instead of the screen width.
-- Out of the box it takes fonts and colours from the theme. Detailed styling options exist site-wide, per block, or as shortcode attributes, plus custom CSS.
+- Out of the box it takes fonts and colours from the theme. Detailed styling options exist site-wide, per block, or as shortcode attributes.
 - An event dialog with "Add to my Google Calendar".
 - Events can be renamed per calendar. For example, a holiday feed can be translated for one language version of the site.
 
@@ -64,7 +64,7 @@ It is meant as a more reliable, better-looking alternative to Simple Calendar an
 
 ## Translations
 
-The plugin ships with English, German, Hungarian, Russian and Ukrainian. On multilingual sites, such as ones using Polylang, each language version of a page can show its own calendar.
+The plugin is fully internationalized; translations are delivered through translate.wordpress.org (a `.pot` file is included in `languages/`). On multilingual sites, such as ones using Polylang, each language version of a page can show its own calendar.
 
 ## External services
 

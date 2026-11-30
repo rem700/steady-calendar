@@ -783,7 +783,6 @@ final class Admin {
 			'grid_end'     => Frontend::clock( (string) ( $post['grid_end'] ?? '' ), '24:00' ),
 			'grid_step'    => (int) ( $post['grid_step'] ?? 30 ),
 			'appearance'   => Appearance::sanitize( (array) ( $post['appearance'] ?? array() ) ),
-			'custom_css'   => Appearance::sanitize_css( (string) ( $post['custom_css'] ?? '' ) ),
 			'schema'       => ! empty( $post['schema'] ),
 			'schema_place' => sanitize_text_field( (string) ( $post['schema_place'] ?? '' ) ),
 			'legend'       => ! empty( $post['legend'] ),
@@ -990,14 +989,6 @@ final class Admin {
 			(int) ( $look['radius'] ?? $defaults['radius'] )
 		);
 		echo '</tbody></table>';
-
-		// --- Custom CSS ---
-		echo '<h3>' . esc_html__( 'Custom CSS', 'steady-calendar' ) . '</h3>';
-		echo '<p class="steady-cal-muted">' . wp_kses(
-			__( 'For fine-tuning. Loaded only on pages with a calendar. Useful selectors: <code>.steady-calendar</code>, <code>.fc-toolbar-title</code>, <code>.fc-event</code>, <code>.fc-day-today</code>, <code>.steady-calendar__dialog</code>. Variables: <code>--steady-accent</code>, <code>--steady-radius</code>.', 'steady-calendar' ),
-			array( 'code' => array() )
-		) . '</p>';
-		printf( '<textarea name="custom_css" rows="6" class="large-text code" spellcheck="false">%s</textarea>', esc_textarea( $opts['custom_css'] ) );
 
 		submit_button( __( 'Save display settings', 'steady-calendar' ) );
 		echo '</form></section>';
