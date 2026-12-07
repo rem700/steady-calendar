@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Calmora Calendar
  * Description:       Reliable calendar display for WordPress: Google Calendar or any iCal link, free-slot booking requests, stable connection and clear status.
- * Version:           0.6.8
+ * Version:           0.6.9
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Katya
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CALMORA_CAL_VERSION', '0.6.8' );
+define( 'CALMORA_CAL_VERSION', '0.6.9' );
 define( 'CALMORA_CAL_FILE', __FILE__ );
 define( 'CALMORA_CAL_DIR', plugin_dir_path( __FILE__ ) );
 

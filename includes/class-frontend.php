@@ -625,7 +625,9 @@ final class Frontend {
 			array(
 				'methods'             => 'GET',
 				'callback'            => array( $this, 'rest_calendars' ),
-				'permission_callback' => static fn() => current_user_can( 'edit_posts' ),
+				// Calendar names can contain email addresses and include hidden or busy-only
+				// calendars, so the list is limited to users who manage the plugin settings.
+				'permission_callback' => static fn() => current_user_can( 'manage_options' ),
 			)
 		);
 	}

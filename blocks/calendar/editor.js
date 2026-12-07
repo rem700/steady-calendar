@@ -21,13 +21,20 @@
 		useEffect( function () {
 			wp.apiFetch( { path: '/calmora-calendar/v1/calendars' } )
 				.then( setCalendars )
-				.catch( function () {
-					setCalendars( [] );
+				.catch( function ( err ) {
+					setCalendars( err && 'rest_forbidden' === err.code ? 'forbidden' : [] );
 				} );
 		}, [] );
 
 		if ( null === calendars ) {
 			return el( c.Spinner );
+		}
+		if ( 'forbidden' === calendars ) {
+			return el(
+				'p',
+				null,
+				__( 'Only administrators can choose calendars. Without a choice, the block shows every calendar.', 'calmora-calendar' )
+			);
 		}
 		if ( ! calendars.length ) {
 			return el(

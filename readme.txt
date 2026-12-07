@@ -4,7 +4,7 @@ Tags: google calendar, ical, calendar, events, booking
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.6.8
+Stable tag: 0.6.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,9 @@ FullCalendar (MIT licence, bundled in assets/vendor/fullcalendar) draws the cale
 Requests are made when an administrator connects, refreshes or syncs, and automatically every 15 minutes to check selected calendars for changes. Google Terms of Service: https://policies.google.com/terms — Privacy Policy: https://policies.google.com/privacy
 
 == Changelog ==
+
+= 0.6.9 =
+* The block editor's calendar list (REST route calendars) now requires the manage_options capability.
 
 = 0.6.8 =
 * Renamed to Calmora Calendar (slug calmora-calendar).
