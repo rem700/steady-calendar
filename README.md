@@ -1,4 +1,4 @@
-# Steady Calendar
+# Calmora Calendar
 
 A WordPress plugin that shows Google Calendar or any iCal / ICS / webcal link on your site. It can also show only your free time for bookings. The connection is built to stay up, and you get an e-mail when it doesn't.
 
@@ -22,14 +22,14 @@ It is meant as a more reliable, better-looking alternative to Simple Calendar an
 - Secrets and tokens are encrypted at rest with libsodium.
 
 **Display**
-- Gutenberg block **Steady Calendar** and the `[steady_calendar]` shortcode.
+- Gutenberg block **Calmora Calendar** and the `[calmora_calendar]` shortcode.
 - Views:
   - month, week, day and list views, with a switcher;
   - list view on phones;
   - clicking a date opens that day.
 - The time grid can be limited to working hours, for example 10:00–18:00 in 2-hour rows. Rows are labelled as ranges.
 - The calendar adapts to its container width instead of the screen width.
-- Out of the box it takes fonts and colours from the theme. Detailed styling options exist site-wide, per block, or as shortcode attributes, plus custom CSS.
+- Out of the box it takes fonts and colours from the theme. Detailed styling options exist site-wide, per block, or as shortcode attributes.
 - An event dialog with "Add to my Google Calendar".
 - Events can be renamed per calendar. For example, a holiday feed can be translated for one language version of the site.
 
@@ -53,18 +53,18 @@ It is meant as a more reliable, better-looking alternative to Simple Calendar an
 
 ## Installation
 
-1. Download this repository as a ZIP. The folder inside must be named `steady-calendar`.
+1. Download this repository as a ZIP. The folder inside must be named `calmora-calendar`.
 2. In WordPress, go to **Plugins → Add New → Upload Plugin** and upload the ZIP.
-3. Open **Steady Calendar** in the admin menu. Either paste an iCal link, or connect a Google account.
-4. Add the **Steady Calendar** block to a page, or use the shortcode:
+3. Open **Calmora Calendar** in the admin menu. Either paste an iCal link, or connect a Google account.
+4. Add the **Calmora Calendar** block to a page, or use the shortcode:
 
 ```
-[steady_calendar]
+[calmora_calendar]
 ```
 
 ## Translations
 
-The plugin ships with English, German, Hungarian, Russian and Ukrainian. On multilingual sites, such as ones using Polylang, each language version of a page can show its own calendar.
+The plugin is fully internationalized; translations are delivered through translate.wordpress.org (a `.pot` file is included in `languages/`). On multilingual sites, such as ones using Polylang, each language version of a page can show its own calendar.
 
 ## External services
 

@@ -9,10 +9,10 @@
  * Push is an accelerator, not a dependency: if it is unavailable (no HTTPS, Google
  * refuses, endpoint blocked) the 15-minute check keeps everything correct.
  *
- * @package SteadyCalendar
+ * @package CalmoraCalendar
  */
 
-namespace SteadyCalendar;
+namespace CalmoraCalendar;
 
 use WP_Error;
 use WP_REST_Request;
@@ -22,9 +22,9 @@ defined( 'ABSPATH' ) || exit;
 
 final class Push {
 
-	public const REST_NAMESPACE = 'steady-calendar/v1';
+	public const REST_NAMESPACE = 'calmora-calendar/v1';
 	public const REST_ROUTE     = '/push';
-	private const OPTION        = 'steady_calendar_push';
+	private const OPTION        = 'calmora_calendar_push';
 	private const TTL           = 7 * DAY_IN_SECONDS;
 	private const RENEW_BEFORE  = DAY_IN_SECONDS;
 	private const RETRY_AFTER   = 6 * HOUR_IN_SECONDS;
@@ -46,7 +46,7 @@ final class Push {
 	public function register(): void {
 		add_action( 'rest_api_init', array( $this, 'register_route' ) );
 		// Renew/open channels on the same cron tick that checks for changes.
-		add_action( 'steady_calendar_after_sync', array( $this, 'maintain_after_sync' ) );
+		add_action( 'calmora_calendar_after_sync', array( $this, 'maintain_after_sync' ) );
 	}
 
 	public function register_route(): void {
@@ -69,7 +69,7 @@ final class Push {
 		 *
 		 * @param string $address
 		 */
-		return (string) apply_filters( 'steady_calendar_push_address', rest_url( self::REST_NAMESPACE . self::REST_ROUTE ) );
+		return (string) apply_filters( 'calmora_calendar_push_address', rest_url( self::REST_NAMESPACE . self::REST_ROUTE ) );
 	}
 
 	/**
@@ -84,9 +84,9 @@ final class Push {
 
 		$reason = true;
 		if ( 'https' !== $scheme ) {
-			$reason = __( 'the site is not served over HTTPS, and Google only sends notifications to HTTPS addresses', 'steady-calendar' );
+			$reason = __( 'the site is not served over HTTPS, and Google only sends notifications to HTTPS addresses', 'calmora-calendar' );
 		} elseif ( 'localhost' === $host || preg_match( '/^(127\.|10\.|192\.168\.|::1)|\.(local|test|localhost)$/', $host ) ) {
-			$reason = __( 'the site runs on a local address that Google cannot reach', 'steady-calendar' );
+			$reason = __( 'the site runs on a local address that Google cannot reach', 'calmora-calendar' );
 		}
 
 		/**
@@ -94,7 +94,7 @@ final class Push {
 		 *
 		 * @param true|string $reason True when supported, otherwise the reason.
 		 */
-		return apply_filters( 'steady_calendar_push_supported', $reason );
+		return apply_filters( 'calmora_calendar_push_supported', $reason );
 	}
 
 	/*
@@ -344,20 +344,20 @@ final class Push {
 		if ( in_array( $reason, array( 'push.webhookUrlUnauthorized', 'webhookUrlUnauthorized', 'unauthorizedWebHookCallbackChannel' ), true ) || ( 401 === $status && false !== stripos( $raw, 'webhook' ) ) ) {
 			return sprintf(
 				/* translators: %s: error text from Google. */
-				__( 'Google refused to send notifications to this site’s address. Google may require the domain to be verified for this Google Cloud project (Search Console). Google said: %s', 'steady-calendar' ),
+				__( 'Google refused to send notifications to this site’s address. Google may require the domain to be verified for this Google Cloud project (Search Console). Google said: %s', 'calmora-calendar' ),
 				$raw
 			);
 		}
 		if ( 400 === $status && false !== stripos( $raw, 'https' ) ) {
 			return sprintf(
 				/* translators: %s: error text from Google. */
-				__( 'Google did not accept the notification address. It must be a public HTTPS address with a valid certificate. Google said: %s', 'steady-calendar' ),
+				__( 'Google did not accept the notification address. It must be a public HTTPS address with a valid certificate. Google said: %s', 'calmora-calendar' ),
 				$raw
 			);
 		}
 		return sprintf(
 			/* translators: %s: error text from Google. */
-			__( 'Google could not start instant updates: %s', 'steady-calendar' ),
+			__( 'Google could not start instant updates: %s', 'calmora-calendar' ),
 			$raw
 		);
 	}

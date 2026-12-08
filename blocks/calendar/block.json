@@ -1,8 +1,8 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "steady-calendar/calendar",
-	"title": "Steady Calendar",
+	"name": "calmora-calendar/calendar",
+	"title": "Calmora Calendar",
 	"category": "widgets",
 	"icon": "calendar-alt",
 	"description": "Shows events from Google Calendar or any iCal link — or your free time slots — styled like your theme.",
@@ -15,7 +15,7 @@
 		"booking",
 		"availability"
 	],
-	"textdomain": "steady-calendar",
+	"textdomain": "calmora-calendar",
 	"attributes": {
 		"mode": {
 			"type": "string",
@@ -62,5 +62,5 @@
 			"padding": true
 		}
 	},
-	"editorScript": "steady-calendar-block-editor"
+	"editorScript": "calmora-calendar-block-editor"
 }

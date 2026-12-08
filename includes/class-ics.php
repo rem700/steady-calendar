@@ -12,10 +12,10 @@
  *
  * Pure PHP without WordPress calls, so it can be tested on its own.
  *
- * @package SteadyCalendar
+ * @package CalmoraCalendar
  */
 
-namespace SteadyCalendar;
+namespace CalmoraCalendar;
 
 use DateInterval;
 use DateTimeImmutable;

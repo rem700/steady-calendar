@@ -1,7 +1,7 @@
-.steady-cal { max-width: 860px; }
+.calmora-cal { max-width: 860px; }
 
-.steady-cal-status,
-.steady-cal-card {
+.calmora-cal-status,
+.calmora-cal-card {
 	background: #fff;
 	border: 1px solid #c3c4c7;
 	border-radius: 4px;
@@ -9,16 +9,16 @@
 	margin: 16px 0;
 }
 
-.steady-cal-status { border-left-width: 4px; }
-.steady-cal-status.is-ok   { border-left-color: #00a32a; }
-.steady-cal-status.is-warn { border-left-color: #dba617; }
-.steady-cal-status.is-bad  { border-left-color: #d63638; }
-.steady-cal-status.is-idle { border-left-color: #8c8f94; }
+.calmora-cal-status { border-left-width: 4px; }
+.calmora-cal-status.is-ok   { border-left-color: #00a32a; }
+.calmora-cal-status.is-warn { border-left-color: #dba617; }
+.calmora-cal-status.is-bad  { border-left-color: #d63638; }
+.calmora-cal-status.is-idle { border-left-color: #8c8f94; }
 
-.steady-cal-status h2,
-.steady-cal-card h2 { margin: 0 0 8px; font-size: 1.15em; }
+.calmora-cal-status h2,
+.calmora-cal-card h2 { margin: 0 0 8px; font-size: 1.15em; }
 
-.steady-cal-dot {
+.calmora-cal-dot {
 	display: inline-block;
 	width: 10px;
 	height: 10px;
@@ -27,21 +27,21 @@
 	vertical-align: 1px;
 	background: #8c8f94;
 }
-.is-ok   .steady-cal-dot { background: #00a32a; }
-.is-warn .steady-cal-dot { background: #dba617; }
-.is-bad  .steady-cal-dot { background: #d63638; }
+.is-ok   .calmora-cal-dot { background: #00a32a; }
+.is-warn .calmora-cal-dot { background: #dba617; }
+.is-bad  .calmora-cal-dot { background: #d63638; }
 
-.steady-cal-error { color: #b32d2e; }
-.steady-cal-muted { color: #646970; }
+.calmora-cal-error { color: #b32d2e; }
+.calmora-cal-muted { color: #646970; }
 
-.steady-cal-buttons { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 12px; }
-.steady-cal-inline { display: inline-block; margin: 0; }
-.steady-cal-status > .steady-cal-inline { margin-top: 8px; }
+.calmora-cal-buttons { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 12px; }
+.calmora-cal-inline { display: inline-block; margin: 0; }
+.calmora-cal-status > .calmora-cal-inline { margin-top: 8px; }
 
-.steady-cal-list { display: grid; gap: 8px; margin: 12px 0 16px; }
-.steady-cal-list label { display: flex; align-items: center; gap: 8px; }
-.steady-cal-swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
-.steady-cal-tag {
+.calmora-cal-list { display: grid; gap: 8px; margin: 12px 0 16px; }
+.calmora-cal-list label { display: flex; align-items: center; gap: 8px; }
+.calmora-cal-swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.calmora-cal-tag {
 	font-size: 11px;
 	padding: 1px 6px;
 	border-radius: 8px;
@@ -49,59 +49,59 @@
 	color: #50575e;
 }
 
-.steady-cal-card summary { cursor: pointer; list-style-position: outside; }
-.steady-cal-card summary h2 { display: inline; }
-.steady-cal-steps { margin-top: 12px; }
-.steady-cal-steps li { margin-bottom: 8px; }
-.steady-cal-copy { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
-.steady-cal-copy code { word-break: break-all; }
+.calmora-cal-card summary { cursor: pointer; list-style-position: outside; }
+.calmora-cal-card summary h2 { display: inline; }
+.calmora-cal-steps { margin-top: 12px; }
+.calmora-cal-steps li { margin-bottom: 8px; }
+.calmora-cal-copy { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+.calmora-cal-copy code { word-break: break-all; }
 
-.steady-cal-note { font-size: 12px; margin-left: 4px; }
-.steady-cal-upcoming td { vertical-align: top; }
-.steady-cal-upcoming .steady-cal-swatch { display: inline-block; vertical-align: -1px; }
+.calmora-cal-note { font-size: 12px; margin-left: 4px; }
+.calmora-cal-upcoming td { vertical-align: top; }
+.calmora-cal-upcoming .calmora-cal-swatch { display: inline-block; vertical-align: -1px; }
 
-.steady-cal-display-form h3 { margin: 24px 0 4px; font-size: 1em; }
-.steady-cal-display-form .form-table th { width: 220px; }
-.steady-cal-inline-check { display: inline-block; margin-right: 16px; }
-.steady-cal-shortcodes { margin: 12px 0; }
-.steady-cal-shortcodes summary { cursor: pointer; }
-.steady-cal-shortcodes code { user-select: all; }
+.calmora-cal-display-form h3 { margin: 24px 0 4px; font-size: 1em; }
+.calmora-cal-display-form .form-table th { width: 220px; }
+.calmora-cal-inline-check { display: inline-block; margin-right: 16px; }
+.calmora-cal-shortcodes { margin: 12px 0; }
+.calmora-cal-shortcodes summary { cursor: pointer; }
+.calmora-cal-shortcodes code { user-select: all; }
 
 /* Calendar rows with a "what visitors see" selector. */
-.steady-cal-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 4px 0; border-bottom: 1px solid #f0f0f1; }
-.steady-cal-row label { flex: 1 1 320px; }
-.steady-cal-privacy { max-width: 100%; }
+.calmora-cal-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 4px 0; border-bottom: 1px solid #f0f0f1; }
+.calmora-cal-row label { flex: 1 1 320px; }
+.calmora-cal-privacy { max-width: 100%; }
 
 /* Calendar links. */
-.steady-cal-feeds { margin: 12px 0; }
-.steady-cal-feeds td { vertical-align: top; }
-.steady-cal-feeds .steady-cal-swatch { display: inline-block; vertical-align: middle; }
-.steady-cal-feeds input[type="text"] { max-width: 100%; }
-.steady-cal-add-feed h3 { margin: 20px 0 4px; font-size: 1em; }
-.steady-cal-help { margin-top: 12px; }
-.steady-cal-help summary { cursor: pointer; }
+.calmora-cal-feeds { margin: 12px 0; }
+.calmora-cal-feeds td { vertical-align: top; }
+.calmora-cal-feeds .calmora-cal-swatch { display: inline-block; vertical-align: middle; }
+.calmora-cal-feeds input[type="text"] { max-width: 100%; }
+.calmora-cal-add-feed h3 { margin: 20px 0 4px; font-size: 1em; }
+.calmora-cal-help { margin-top: 12px; }
+.calmora-cal-help summary { cursor: pointer; }
 
 /* Free slots & alerts. */
-.steady-cal-av-form h3 { margin: 24px 0 4px; font-size: 1em; }
-.steady-cal-av-form .form-table th { width: 220px; }
-.steady-cal-hours th { padding-top: 12px; padding-bottom: 12px; }
-.steady-cal-hours td { padding-top: 6px; padding-bottom: 6px; }
-.steady-cal-range { display: inline-flex; align-items: center; gap: 4px; margin: 2px 16px 2px 0; white-space: nowrap; }
-.steady-cal-problems { margin: 4px 0 12px 18px; list-style: disc; }
+.calmora-cal-av-form h3 { margin: 24px 0 4px; font-size: 1em; }
+.calmora-cal-av-form .form-table th { width: 220px; }
+.calmora-cal-hours th { padding-top: 12px; padding-bottom: 12px; }
+.calmora-cal-hours td { padding-top: 6px; padding-bottom: 6px; }
+.calmora-cal-range { display: inline-flex; align-items: center; gap: 4px; margin: 2px 16px 2px 0; white-space: nowrap; }
+.calmora-cal-problems { margin: 4px 0 12px 18px; list-style: disc; }
 
 /* Two ways to connect. */
-.steady-cal-source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
-.steady-cal-source { border: 1px solid #dcdcde; border-radius: 4px; padding: 12px 16px 16px; background: #f6f7f7; }
-.steady-cal-source.is-on { border-color: #00a32a; background: #f0f8f1; }
-.steady-cal-source h3 { margin: 0 0 6px; font-size: 1.05em; }
-.steady-cal-source p { margin: 0 0 10px; }
-.steady-cal-source-state { font-weight: 600; }
-.steady-cal-source .steady-cal-inline { margin: 0; }
+.calmora-cal-source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+.calmora-cal-source { border: 1px solid #dcdcde; border-radius: 4px; padding: 12px 16px 16px; background: #f6f7f7; }
+.calmora-cal-source.is-on { border-color: #00a32a; background: #f0f8f1; }
+.calmora-cal-source h3 { margin: 0 0 6px; font-size: 1.05em; }
+.calmora-cal-source p { margin: 0 0 10px; }
+.calmora-cal-source-state { font-weight: 600; }
+.calmora-cal-source .calmora-cal-inline { margin: 0; }
 
 /* Rename events. */
-.steady-cal-renames { margin-top: 8px; }
-.steady-cal-renames summary { cursor: pointer; color: #2271b1; }
-.steady-cal-renames table { margin-top: 6px; }
-.steady-cal-renames td { vertical-align: middle; }
-.steady-cal-row .steady-cal-renames { flex: 1 1 100%; }
-.steady-cal-color-input { width: 28px; height: 24px; padding: 0; border: 1px solid #c3c4c7; border-radius: 3px; vertical-align: middle; cursor: pointer; }
+.calmora-cal-renames { margin-top: 8px; }
+.calmora-cal-renames summary { cursor: pointer; color: #2271b1; }
+.calmora-cal-renames table { margin-top: 6px; }
+.calmora-cal-renames td { vertical-align: middle; }
+.calmora-cal-row .calmora-cal-renames { flex: 1 1 100%; }
+.calmora-cal-color-input { width: 28px; height: 24px; padding: 0; border: 1px solid #c3c4c7; border-radius: 3px; vertical-align: middle; cursor: pointer; }

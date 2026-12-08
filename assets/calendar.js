@@ -1,5 +1,5 @@
 /**
- * Steady Calendar front end.
+ * Calmora Calendar front end.
  *
  * Colours are not hard-coded: they are derived from the page the calendar sits on
  * (text colour, link colour or the theme accent passed by the server), so the
@@ -69,9 +69,9 @@
 		return { r: 255, g: 255, b: 255, a: 1 };
 	}
 
-	/** The theme's accent: server-provided --steady-accent, else link colour, else button colour. */
+	/** The theme's accent: server-provided --calmora-accent, else link colour, else button colour. */
 	function accentOf( host, text ) {
-		var declared = getComputedStyle( host ).getPropertyValue( '--steady-accent' ).trim();
+		var declared = getComputedStyle( host ).getPropertyValue( '--calmora-accent' ).trim();
 		if ( declared ) {
 			var d = resolve( host, declared );
 			if ( d ) {
@@ -121,35 +121,35 @@
 	function applyTheme( host ) {
 		var cs = getComputedStyle( host );
 		var text = parseRgb( cs.color ) || BLACK;
-		var surface = declared( host, '--steady-surface' );
+		var surface = declared( host, '--calmora-surface' );
 		var bg = surface && surface.a > 0.5 ? surface : backgroundOf( host );
 		var accent = accentOf( host, text );
 		var dark = luminance( bg ) < 0.4;
 		var shade = dark ? WHITE : BLACK;
 
-		var eventBg = declared( host, '--steady-event-bg' ) || accent;
-		var eventText = declared( host, '--steady-event-text' ) || readableOn( eventBg );
-		var buttonBg = declared( host, '--steady-button-bg' ) || accent;
-		var buttonText = declared( host, '--steady-button-text' ) || readableOn( buttonBg );
-		var grid = declared( host, '--steady-grid' );
-		var today = declared( host, '--steady-today-bg' );
-		var heading = declared( host, '--steady-heading-color' );
+		var eventBg = declared( host, '--calmora-event-bg' ) || accent;
+		var eventText = declared( host, '--calmora-event-text' ) || readableOn( eventBg );
+		var buttonBg = declared( host, '--calmora-button-bg' ) || accent;
+		var buttonText = declared( host, '--calmora-button-text' ) || readableOn( buttonBg );
+		var grid = declared( host, '--calmora-grid' );
+		var today = declared( host, '--calmora-today-bg' );
+		var heading = declared( host, '--calmora-heading-color' );
 
 		var vars = {
-			'--steady-text-c': rgba( text, 1 ),
-			'--steady-bg-c': rgba( bg, 1 ),
-			'--steady-accent-c': rgba( accent, 1 ),
-			'--steady-event-bg-c': rgba( eventBg, 1 ),
-			'--steady-event-text-c': rgba( eventText, 1 ),
-			'--steady-button-bg-c': rgba( buttonBg, 1 ),
-			'--steady-button-text-c': rgba( buttonText, 1 ),
-			'--steady-button-hover-c': rgba( mix( buttonBg, shade, 0.18 ), 1 ),
-			'--steady-grid-c': grid ? rgba( grid, grid.a ) : rgba( text, 0.16 ),
-			'--steady-today-c': today ? rgba( today, today.a ) : rgba( accent, dark ? 0.22 : 0.1 ),
-			'--steady-heading-c': heading ? rgba( heading, 1 ) : 'inherit',
-			'--steady-subtle-c': rgba( text, dark ? 0.08 : 0.05 ),
-			'--steady-muted-c': rgba( text, 0.68 ),
-			'--steady-soft-overlay': rgba( bg, dark ? 0.72 : 0.84 ),
+			'--calmora-text-c': rgba( text, 1 ),
+			'--calmora-bg-c': rgba( bg, 1 ),
+			'--calmora-accent-c': rgba( accent, 1 ),
+			'--calmora-event-bg-c': rgba( eventBg, 1 ),
+			'--calmora-event-text-c': rgba( eventText, 1 ),
+			'--calmora-button-bg-c': rgba( buttonBg, 1 ),
+			'--calmora-button-text-c': rgba( buttonText, 1 ),
+			'--calmora-button-hover-c': rgba( mix( buttonBg, shade, 0.18 ), 1 ),
+			'--calmora-grid-c': grid ? rgba( grid, grid.a ) : rgba( text, 0.16 ),
+			'--calmora-today-c': today ? rgba( today, today.a ) : rgba( accent, dark ? 0.22 : 0.1 ),
+			'--calmora-heading-c': heading ? rgba( heading, 1 ) : 'inherit',
+			'--calmora-subtle-c': rgba( text, dark ? 0.08 : 0.05 ),
+			'--calmora-muted-c': rgba( text, 0.68 ),
+			'--calmora-soft-overlay': rgba( bg, dark ? 0.72 : 0.84 ),
 		};
 
 		// Heading font: borrow whatever the theme uses for <h2> in this spot.
@@ -159,10 +159,10 @@
 			h.textContent = 'x';
 			host.appendChild( h );
 			var hs = getComputedStyle( h );
-			vars[ '--steady-heading-font' ] = hs.fontFamily;
-			vars[ '--steady-heading-weight' ] = hs.fontWeight;
-			vars[ '--steady-heading-transform' ] = hs.textTransform;
-			vars[ '--steady-heading-spacing' ] = hs.letterSpacing;
+			vars[ '--calmora-heading-font' ] = hs.fontFamily;
+			vars[ '--calmora-heading-weight' ] = hs.fontWeight;
+			vars[ '--calmora-heading-transform' ] = hs.textTransform;
+			vars[ '--calmora-heading-spacing' ] = hs.letterSpacing;
 			host.removeChild( h );
 		}
 
@@ -297,20 +297,20 @@
 
 	function makeDialog( host, cfg ) {
 		var dlg = document.createElement( 'dialog' );
-		dlg.className = 'steady-calendar__dialog';
+		dlg.className = 'calmora-calendar__dialog';
 		dlg.setAttribute( 'aria-labelledby', 'sc-dlg-title-' + host.dataset.scId );
 		dlg.innerHTML =
-			'<div class="steady-calendar__dialog-inner">' +
-			'<button type="button" class="steady-calendar__close" aria-label=""><span aria-hidden="true">×</span></button>' +
-			'<h3 class="steady-calendar__dialog-title"></h3>' +
-			'<p class="steady-calendar__dialog-when"></p>' +
-			'<p class="steady-calendar__dialog-location"></p>' +
-			'<div class="steady-calendar__dialog-description"></div>' +
-			'<p class="steady-calendar__dialog-actions"><a class="steady-calendar__add" target="_blank" rel="noopener noreferrer"></a></p>' +
+			'<div class="calmora-calendar__dialog-inner">' +
+			'<button type="button" class="calmora-calendar__close" aria-label=""><span aria-hidden="true">×</span></button>' +
+			'<h3 class="calmora-calendar__dialog-title"></h3>' +
+			'<p class="calmora-calendar__dialog-when"></p>' +
+			'<p class="calmora-calendar__dialog-location"></p>' +
+			'<div class="calmora-calendar__dialog-description"></div>' +
+			'<p class="calmora-calendar__dialog-actions"><a class="calmora-calendar__add" target="_blank" rel="noopener noreferrer"></a></p>' +
 			'</div>';
-		dlg.querySelector( '.steady-calendar__dialog-title' ).id = 'sc-dlg-title-' + host.dataset.scId;
-		dlg.querySelector( '.steady-calendar__close' ).setAttribute( 'aria-label', cfg.labels.close );
-		dlg.querySelector( '.steady-calendar__close' ).addEventListener( 'click', function () {
+		dlg.querySelector( '.calmora-calendar__dialog-title' ).id = 'sc-dlg-title-' + host.dataset.scId;
+		dlg.querySelector( '.calmora-calendar__close' ).setAttribute( 'aria-label', cfg.labels.close );
+		dlg.querySelector( '.calmora-calendar__close' ).addEventListener( 'click', function () {
 			dlg.close();
 		} );
 		dlg.addEventListener( 'click', function ( e ) {
@@ -325,10 +325,10 @@
 
 	function showEvent( dlg, event, cfg, lang, opener ) {
 		var p = event.extendedProps;
-		dlg.querySelector( '.steady-calendar__dialog-title' ).textContent = event.title;
-		dlg.querySelector( '.steady-calendar__dialog-when' ).textContent = formatWhen( event, cfg, lang );
+		dlg.querySelector( '.calmora-calendar__dialog-title' ).textContent = event.title;
+		dlg.querySelector( '.calmora-calendar__dialog-when' ).textContent = formatWhen( event, cfg, lang );
 
-		var loc = dlg.querySelector( '.steady-calendar__dialog-location' );
+		var loc = dlg.querySelector( '.calmora-calendar__dialog-location' );
 		loc.textContent = '';
 		if ( p.location ) {
 			var a = document.createElement( 'a' );
@@ -341,12 +341,12 @@
 		}
 		loc.hidden = ! p.location;
 
-		var desc = dlg.querySelector( '.steady-calendar__dialog-description' );
+		var desc = dlg.querySelector( '.calmora-calendar__dialog-description' );
 		// Description HTML is reduced on the server to a few safe tags (wp_kses).
 		desc.innerHTML = p.description || '';
 		desc.hidden = ! p.description;
 
-		var add = dlg.querySelector( '.steady-calendar__add' );
+		var add = dlg.querySelector( '.calmora-calendar__add' );
 		add.textContent = cfg.labels.addToCalendar;
 		add.href = p.addUrl || '#';
 		add.parentNode.hidden = ! p.addUrl;
@@ -376,7 +376,7 @@
 
 		var cfg;
 		try {
-			cfg = JSON.parse( host.getAttribute( 'data-steady-calendar' ) );
+			cfg = JSON.parse( host.getAttribute( 'data-calmora-calendar' ) );
 		} catch ( e ) {
 			return;
 		}
@@ -395,7 +395,7 @@
 		}
 
 		var mount = document.createElement( 'div' );
-		mount.className = 'steady-calendar__app';
+		mount.className = 'calmora-calendar__app';
 		host.appendChild( mount );
 		var dlg = makeDialog( host, cfg );
 
@@ -409,7 +409,7 @@
 		}
 
 		var errorBox = document.createElement( 'p' );
-		errorBox.className = 'steady-calendar__error';
+		errorBox.className = 'calmora-calendar__error';
 		errorBox.hidden = true;
 		errorBox.textContent = cfg.labels.loadError;
 		host.appendChild( errorBox );
@@ -431,7 +431,7 @@
 			var parts = cfg.grid.step.split( ':' );
 			stepMin = parseInt( parts[ 0 ], 10 ) * 60 + parseInt( parts[ 1 ], 10 );
 			if ( stepMin > 30 ) {
-				host.style.setProperty( '--steady-slot-h', Math.min( 6, 1.5 + ( stepMin - 30 ) / 30 * 1.1 ).toFixed( 2 ) + 'em' );
+				host.style.setProperty( '--calmora-slot-h', Math.min( 6, 1.5 + ( stepMin - 30 ) / 30 * 1.1 ).toFixed( 2 ) + 'em' );
 			}
 		}
 
@@ -464,7 +464,7 @@
 				}
 				var wd = new Intl.DateTimeFormat( lang.intl, { weekday: 'narrow', timeZone: 'UTC' } ).format( arg.date );
 				var span = document.createElement( 'span' );
-				span.className = 'steady-calendar__dh';
+				span.className = 'calmora-calendar__dh';
 				var a = document.createElement( 'b' );
 				a.textContent = wd;
 				var n = document.createElement( 'span' );
@@ -493,7 +493,7 @@
 					}
 				}
 				var span = document.createElement( 'span' );
-				span.className = 'steady-calendar__slot-range';
+				span.className = 'calmora-calendar__slot-range';
 				span.textContent = f.format( arg.date ) + '–' + f.format( end );
 				return { domNodes: [ span ] };
 			},
@@ -637,16 +637,16 @@
 	/** One toggle per combined calendar: colour, name, on/off. */
 	function makeLegend( cfg, hidden, calendar ) {
 		var box = document.createElement( 'div' );
-		box.className = 'steady-calendar__legend';
+		box.className = 'calmora-calendar__legend';
 		box.setAttribute( 'role', 'group' );
 		box.setAttribute( 'aria-label', cfg.labels.legend );
 		cfg.legend.forEach( function ( item ) {
 			var b = document.createElement( 'button' );
 			b.type = 'button';
-			b.className = 'steady-calendar__legend-item';
+			b.className = 'calmora-calendar__legend-item';
 			b.setAttribute( 'aria-pressed', 'true' );
 			var sw = document.createElement( 'span' );
-			sw.className = 'steady-calendar__legend-swatch';
+			sw.className = 'calmora-calendar__legend-swatch';
 			sw.setAttribute( 'aria-hidden', 'true' );
 			if ( item.color ) {
 				sw.style.background = item.color;
@@ -728,13 +728,13 @@
 		var fmtRangeStart = new Intl.DateTimeFormat( lang.intl, { timeZone: 'UTC', day: 'numeric', month: 'short' } );
 		var fmtRangeEnd = new Intl.DateTimeFormat( lang.intl, { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' } );
 
-		var app = el( 'div', 'steady-calendar__av' );
-		var bar = el( 'div', 'steady-calendar__av-bar' );
-		var title = el( 'h2', 'steady-calendar__av-title' );
+		var app = el( 'div', 'calmora-calendar__av' );
+		var bar = el( 'div', 'calmora-calendar__av-bar' );
+		var title = el( 'h2', 'calmora-calendar__av-title' );
 		title.setAttribute( 'aria-live', 'polite' );
-		var nav = el( 'div', 'steady-calendar__av-nav' );
-		var prev = el( 'button', 'steady-calendar__btn steady-calendar__btn--icon' );
-		var next = el( 'button', 'steady-calendar__btn steady-calendar__btn--icon' );
+		var nav = el( 'div', 'calmora-calendar__av-nav' );
+		var prev = el( 'button', 'calmora-calendar__btn calmora-calendar__btn--icon' );
+		var next = el( 'button', 'calmora-calendar__btn calmora-calendar__btn--icon' );
 		prev.type = next.type = 'button';
 		prev.setAttribute( 'aria-label', cfg.labels.prev );
 		next.setAttribute( 'aria-label', cfg.labels.next );
@@ -744,10 +744,10 @@
 		nav.appendChild( next );
 		bar.appendChild( title );
 		bar.appendChild( nav );
-		var grid = el( 'div', 'steady-calendar__av-days' );
-		var note = el( 'div', 'steady-calendar__av-note' );
+		var grid = el( 'div', 'calmora-calendar__av-days' );
+		var note = el( 'div', 'calmora-calendar__av-note' );
 		note.hidden = true;
-		var errorBox = el( 'p', 'steady-calendar__error', cfg.labels.loadError );
+		var errorBox = el( 'p', 'calmora-calendar__error', cfg.labels.loadError );
 		errorBox.hidden = true;
 		app.appendChild( bar );
 		app.appendChild( grid );
@@ -758,7 +758,7 @@
 		if ( cfg.canEdit && ! Object.keys( cfg.actions ).some( function ( k ) {
 			return cfg.actions[ k ];
 		} ) ) {
-			app.appendChild( el( 'p', 'steady-calendar__notice', cfg.labels.setupHint ) );
+			app.appendChild( el( 'p', 'calmora-calendar__notice', cfg.labels.setupHint ) );
 		}
 
 		var dlg = makeRequestDialog( host, cfg );
@@ -795,25 +795,25 @@
 
 			var any = false;
 			data.days.forEach( function ( day ) {
-				var col = el( 'section', 'steady-calendar__av-day' );
+				var col = el( 'section', 'calmora-calendar__av-day' );
 				if ( day.date === today ) {
 					col.classList.add( 'is-today' );
 				}
 				if ( day.date > last ) {
 					col.classList.add( 'is-beyond' );
 				}
-				var h = el( 'h3', 'steady-calendar__av-date', fmtDay.format( wall( day.date ) ) );
+				var h = el( 'h3', 'calmora-calendar__av-date', fmtDay.format( wall( day.date ) ) );
 				col.appendChild( h );
-				var list = el( 'div', 'steady-calendar__av-slots' );
+				var list = el( 'div', 'calmora-calendar__av-slots' );
 				list.setAttribute( 'role', 'list' );
 				list.setAttribute( 'aria-label', cfg.labels.slotsFor + ': ' + fmtLong.format( wall( day.date ) ) );
 				if ( ! day.slots.length ) {
 					col.classList.add( 'is-empty' );
-					list.appendChild( el( 'span', 'steady-calendar__av-none', cfg.labels.noSlots ) );
+					list.appendChild( el( 'span', 'calmora-calendar__av-none', cfg.labels.noSlots ) );
 				}
 				day.slots.forEach( function ( slot ) {
 					any = true;
-					var b = el( 'button', 'steady-calendar__slot', fmtTime.format( wall( day.date, slot.start ) ) );
+					var b = el( 'button', 'calmora-calendar__slot', fmtTime.format( wall( day.date, slot.start ) ) );
 					b.type = 'button';
 					b.setAttribute( 'role', 'listitem' );
 					b.setAttribute( 'aria-label', fmtLong.format( wall( day.date ) ) + ', ' + fmtTime.format( wall( day.date, slot.start ) ) + ' – ' + fmtTime.format( wall( day.date, slot.end ) ) );
@@ -837,7 +837,7 @@
 			if ( ! any ) {
 				if ( data.next ) {
 					note.appendChild( el( 'span', '', cfg.labels.noneInRange + ' ' ) );
-					var jump = el( 'button', 'steady-calendar__btn', cfg.labels.nextFree + ' ' + fmtDay.format( wall( data.next ) ) );
+					var jump = el( 'button', 'calmora-calendar__btn', cfg.labels.nextFree + ' ' + fmtDay.format( wall( data.next ) ) );
 					jump.type = 'button';
 					jump.addEventListener( 'click', function () {
 						load( data.next );
@@ -885,21 +885,21 @@
 
 	function makeRequestDialog( host, cfg ) {
 		var dlg = document.createElement( 'dialog' );
-		dlg.className = 'steady-calendar__dialog steady-calendar__request';
+		dlg.className = 'calmora-calendar__dialog calmora-calendar__request';
 		dlg.innerHTML =
-			'<div class="steady-calendar__dialog-inner">' +
-			'<button type="button" class="steady-calendar__close"><span aria-hidden="true">×</span></button>' +
-			'<h3 class="steady-calendar__dialog-title"></h3>' +
-			'<p class="steady-calendar__dialog-when"></p>' +
-			'<p class="steady-calendar__request-how"></p>' +
-			'<div class="steady-calendar__request-actions"></div>' +
-			'<p class="steady-calendar__request-copied" hidden></p>' +
+			'<div class="calmora-calendar__dialog-inner">' +
+			'<button type="button" class="calmora-calendar__close"><span aria-hidden="true">×</span></button>' +
+			'<h3 class="calmora-calendar__dialog-title"></h3>' +
+			'<p class="calmora-calendar__dialog-when"></p>' +
+			'<p class="calmora-calendar__request-how"></p>' +
+			'<div class="calmora-calendar__request-actions"></div>' +
+			'<p class="calmora-calendar__request-copied" hidden></p>' +
 			'</div>';
 		var id = 'sc-req-title-' + ( ++counter );
 		dlg.setAttribute( 'aria-labelledby', id );
-		dlg.querySelector( '.steady-calendar__dialog-title' ).id = id;
-		dlg.querySelector( '.steady-calendar__close' ).setAttribute( 'aria-label', cfg.labels.close );
-		dlg.querySelector( '.steady-calendar__close' ).addEventListener( 'click', function () {
+		dlg.querySelector( '.calmora-calendar__dialog-title' ).id = id;
+		dlg.querySelector( '.calmora-calendar__close' ).setAttribute( 'aria-label', cfg.labels.close );
+		dlg.querySelector( '.calmora-calendar__close' ).addEventListener( 'click', function () {
 			dlg.close();
 		} );
 		dlg.addEventListener( 'click', function ( e ) {
@@ -926,11 +926,11 @@
 	function openRequest( dlg, cfg, slot, opener ) {
 		var a = cfg.actions || {};
 		var message = fill( cfg.message, slot, false );
-		dlg.querySelector( '.steady-calendar__dialog-title' ).textContent = cfg.labels.chosen;
-		dlg.querySelector( '.steady-calendar__dialog-when' ).textContent = slot.longDate + ', ' + slot.time;
-		var how = dlg.querySelector( '.steady-calendar__request-how' );
-		var box = dlg.querySelector( '.steady-calendar__request-actions' );
-		var copied = dlg.querySelector( '.steady-calendar__request-copied' );
+		dlg.querySelector( '.calmora-calendar__dialog-title' ).textContent = cfg.labels.chosen;
+		dlg.querySelector( '.calmora-calendar__dialog-when' ).textContent = slot.longDate + ', ' + slot.time;
+		var how = dlg.querySelector( '.calmora-calendar__request-how' );
+		var box = dlg.querySelector( '.calmora-calendar__request-actions' );
+		var copied = dlg.querySelector( '.calmora-calendar__request-copied' );
 		box.textContent = '';
 		copied.hidden = true;
 
@@ -953,7 +953,7 @@
 		how.textContent = links.length ? cfg.labels.how : cfg.labels.noAction;
 
 		links.forEach( function ( l ) {
-			var link = el( 'a', 'steady-calendar__btn steady-calendar__request-' + l.key, cfg.labels[ l.key ] );
+			var link = el( 'a', 'calmora-calendar__btn calmora-calendar__request-' + l.key, cfg.labels[ l.key ] );
 			link.href = l.href;
 			if ( l.key !== 'email' ) {
 				link.target = '_blank';
@@ -983,13 +983,13 @@
 
 	/* ---------- start ---------- */
 
-	window.SteadyCalendar = { init: init };
+	window.CalmoraCalendar = { init: init };
 
 	// Normally the loader (assets/loader.js) calls init() when a calendar scrolls near.
 	// Without it (e.g. a theme that enqueues this file directly), start everything now.
-	if ( ! window.steadyCalendarLoader ) {
+	if ( ! window.calmoraCalendarLoader ) {
 		var boot = function () {
-			var nodes = document.querySelectorAll( '[data-steady-calendar]' );
+			var nodes = document.querySelectorAll( '[data-calmora-calendar]' );
 			for ( var i = 0; i < nodes.length; i++ ) {
 				init( nodes[ i ] );
 			}

@@ -5,10 +5,10 @@
  * No Google SDK on purpose: fewer dependencies means fewer conflicts with
  * other plugins that bundle their own (often different) Google library version.
  *
- * @package SteadyCalendar
+ * @package CalmoraCalendar
  */
 
-namespace SteadyCalendar;
+namespace CalmoraCalendar;
 
 use WP_Error;
 
@@ -31,7 +31,7 @@ final class Google_Client {
 	}
 
 	public static function unreadable_message(): string {
-		return __( 'Stored credentials can no longer be decrypted (the security keys in wp-config.php were changed). Please enter the Client Secret again and reconnect.', 'steady-calendar' );
+		return __( 'Stored credentials can no longer be decrypted (the security keys in wp-config.php were changed). Please enter the Client Secret again and reconnect.', 'calmora-calendar' );
 	}
 
 	/**
@@ -91,8 +91,8 @@ final class Google_Client {
 
 		if ( empty( $response['refresh_token'] ) ) {
 			return new WP_Error(
-				'steady_cal_no_refresh_token',
-				__( 'Google did not return a long-term access token. Remove Steady Calendar from your Google account’s third-party access page and connect again.', 'steady-calendar' )
+				'calmora_cal_no_refresh_token',
+				__( 'Google did not return a long-term access token. Remove Calmora Calendar from your Google account’s third-party access page and connect again.', 'calmora-calendar' )
 			);
 		}
 
@@ -123,7 +123,7 @@ final class Google_Client {
 	public function access_token() {
 		if ( $this->settings->secrets_unreadable() ) {
 			$this->settings->record_error( self::unreadable_message(), true );
-			return new WP_Error( 'steady_cal_unreadable', self::unreadable_message() );
+			return new WP_Error( 'calmora_cal_unreadable', self::unreadable_message() );
 		}
 
 		$token   = (string) $this->settings->get( 'access_token' );
@@ -135,7 +135,7 @@ final class Google_Client {
 
 		$refresh = (string) $this->settings->get( 'refresh_token' );
 		if ( '' === $refresh ) {
-			return new WP_Error( 'steady_cal_not_connected', __( 'Not connected to Google.', 'steady-calendar' ) );
+			return new WP_Error( 'calmora_cal_not_connected', __( 'Not connected to Google.', 'calmora-calendar' ) );
 		}
 
 		$response = $this->token_request(
@@ -328,7 +328,7 @@ final class Google_Client {
 		}
 
 		if ( empty( $body['access_token'] ) ) {
-			$error = new WP_Error( 'steady_cal_bad_token_response', __( 'Google returned an unexpected response while issuing an access token.', 'steady-calendar' ) );
+			$error = new WP_Error( 'calmora_cal_bad_token_response', __( 'Google returned an unexpected response while issuing an access token.', 'calmora-calendar' ) );
 			$this->settings->record_error( $error->get_error_message() );
 			return $error;
 		}
@@ -350,11 +350,11 @@ final class Google_Client {
 		if ( is_wp_error( $response ) ) {
 			$message = sprintf(
 				/* translators: %s: technical error from the HTTP request. */
-				__( 'Could not reach Google: %s. This is usually temporary; if it keeps happening, your host may be blocking outgoing connections.', 'steady-calendar' ),
+				__( 'Could not reach Google: %s. This is usually temporary; if it keeps happening, your host may be blocking outgoing connections.', 'calmora-calendar' ),
 				$response->get_error_message()
 			);
 			$this->settings->record_error( $message );
-			return new WP_Error( 'steady_cal_http', $message );
+			return new WP_Error( 'calmora_cal_http', $message );
 		}
 
 		$status = (int) wp_remote_retrieve_response_code( $response );
@@ -373,13 +373,13 @@ final class Google_Client {
 		// 404 (one calendar gone) and 410 (sync token expired) are about a single calendar
 		// and handled by the sync engine; they say nothing about the Google connection itself.
 		if ( 'api' === $context && in_array( $status, array( 404, 410 ), true ) ) {
-			return new WP_Error( 'steady_cal_google_' . $status, $description ?: (string) $status, array( 'status' => $status ) );
+			return new WP_Error( 'calmora_cal_google_' . $status, $description ?: (string) $status, array( 'status' => $status ) );
 		}
 
 		[ $message, $reconnect ] = $this->explain_error( $context, $status, $code, $description );
 		$this->settings->record_error( $message, $reconnect );
 
-		return new WP_Error( 'steady_cal_google_' . ( $code ?: $status ), $message, array( 'status' => $status ) );
+		return new WP_Error( 'calmora_cal_google_' . ( $code ?: $status ), $message, array( 'status' => $status ) );
 	}
 
 	/**
@@ -390,7 +390,7 @@ final class Google_Client {
 	 */
 	private function parse_push_response( $response ) {
 		if ( is_wp_error( $response ) ) {
-			return new WP_Error( 'steady_cal_http', $response->get_error_message() );
+			return new WP_Error( 'calmora_cal_http', $response->get_error_message() );
 		}
 		$status = (int) wp_remote_retrieve_response_code( $response );
 		$body   = json_decode( (string) wp_remote_retrieve_body( $response ), true );
@@ -401,7 +401,7 @@ final class Google_Client {
 		$message = (string) ( $body['error']['message'] ?? '' );
 		$reason  = (string) ( $body['error']['errors'][0]['reason'] ?? '' );
 		return new WP_Error(
-			'steady_cal_push_' . ( $reason ?: $status ),
+			'calmora_cal_push_' . ( $reason ?: $status ),
 			$message ?: sprintf( 'HTTP %d', $status ),
 			array(
 				'status' => $status,
@@ -416,58 +416,58 @@ final class Google_Client {
 	private function explain_error( string $context, int $status, string $code, string $description ): array {
 		if ( 'token' === $context && 'invalid_grant' === $code ) {
 			return array(
-				__( 'Google revoked access. Common causes: the Google Cloud app is still in “Testing” mode (access then expires after 7 days), the account password was changed, or access was removed in the Google account settings. Publish the app to “In production” and reconnect.', 'steady-calendar' ),
+				__( 'Google revoked access. Common causes: the Google Cloud app is still in “Testing” mode (access then expires after 7 days), the account password was changed, or access was removed in the Google account settings. Publish the app to “In production” and reconnect.', 'calmora-calendar' ),
 				true,
 			);
 		}
 
 		if ( 'token' === $context && in_array( $code, array( 'invalid_client', 'unauthorized_client' ), true ) ) {
 			return array(
-				__( 'Google rejected the Client ID or Client Secret. Check both values in the settings below — they must come from the same OAuth client in Google Cloud.', 'steady-calendar' ),
+				__( 'Google rejected the Client ID or Client Secret. Check both values in the settings below — they must come from the same OAuth client in Google Cloud.', 'calmora-calendar' ),
 				true,
 			);
 		}
 
 		if ( 'token' === $context && 'redirect_uri_mismatch' === $code ) {
 			return array(
-				__( 'The redirect URI does not match. Copy the redirect URI shown below into your OAuth client in Google Cloud exactly as written.', 'steady-calendar' ),
+				__( 'The redirect URI does not match. Copy the redirect URI shown below into your OAuth client in Google Cloud exactly as written.', 'calmora-calendar' ),
 				false,
 			);
 		}
 
 		if ( 401 === $status ) {
-			return array( __( 'Google no longer accepts the saved access. Please reconnect.', 'steady-calendar' ), true );
+			return array( __( 'Google no longer accepts the saved access. Please reconnect.', 'calmora-calendar' ), true );
 		}
 
 		if ( 403 === $status && in_array( $code, array( 'accessNotConfigured', 'SERVICE_DISABLED' ), true ) ) {
-			return array( __( 'Google Calendar API is not enabled in your Google Cloud project. Enable it under APIs & Services → Library.', 'steady-calendar' ), false );
+			return array( __( 'Google Calendar API is not enabled in your Google Cloud project. Enable it under APIs & Services → Library.', 'calmora-calendar' ), false );
 		}
 
 		if ( 403 === $status && in_array( $code, array( 'insufficientPermissions', 'ACCESS_TOKEN_SCOPE_INSUFFICIENT' ), true ) ) {
-			return array( __( 'Calendar access was not granted. Reconnect and tick the calendar permission on the Google consent screen.', 'steady-calendar' ), true );
+			return array( __( 'Calendar access was not granted. Reconnect and tick the calendar permission on the Google consent screen.', 'calmora-calendar' ), true );
 		}
 
 		if ( 429 === $status || in_array( $code, array( 'rateLimitExceeded', 'userRateLimitExceeded' ), true ) ) {
-			return array( __( 'Google is temporarily limiting requests. Steady Calendar will retry automatically.', 'steady-calendar' ), false );
+			return array( __( 'Google is temporarily limiting requests. Calmora Calendar will retry automatically.', 'calmora-calendar' ), false );
 		}
 
 		if ( $status >= 500 ) {
-			return array( __( 'Google is having temporary problems. Steady Calendar will retry automatically.', 'steady-calendar' ), false );
+			return array( __( 'Google is having temporary problems. Calmora Calendar will retry automatically.', 'calmora-calendar' ), false );
 		}
 
 		return array(
 			sprintf(
 				/* translators: 1: HTTP status code, 2: Google error code, 3: Google error description. */
-				__( 'Google returned an error (%1$d %2$s): %3$s', 'steady-calendar' ),
+				__( 'Google returned an error (%1$d %2$s): %3$s', 'calmora-calendar' ),
 				$status,
 				$code,
-				$description ?: __( 'no details', 'steady-calendar' )
+				$description ?: __( 'no details', 'calmora-calendar' )
 			),
 			false,
 		);
 	}
 
 	private function state_key(): string {
-		return 'steady_cal_oauth_state_' . get_current_user_id();
+		return 'calmora_cal_oauth_state_' . get_current_user_id();
 	}
 }

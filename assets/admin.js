@@ -10,7 +10,7 @@
 		}
 		var label = button.textContent;
 		navigator.clipboard.writeText( source.textContent.trim() ).then( function () {
-			button.textContent = ( window.steadyCalAdmin && window.steadyCalAdmin.copied ) || 'Copied';
+			button.textContent = ( window.calmoraCalAdmin && window.calmoraCalAdmin.copied ) || 'Copied';
 			setTimeout( function () {
 				button.textContent = label;
 			}, 1500 );
@@ -24,8 +24,8 @@
 		return;
 	}
 	$( function () {
-		var palette = ( window.steadyCalAdmin && window.steadyCalAdmin.palette ) || [];
-		$( '.steady-cal-color' ).wpColorPicker( { palettes: palette.length ? palette : true } );
+		var palette = ( window.calmoraCalAdmin && window.calmoraCalAdmin.palette ) || [];
+		$( '.calmora-cal-color' ).wpColorPicker( { palettes: palette.length ? palette : true } );
 	} );
 } )( window.jQuery );
 

@@ -12,10 +12,10 @@
  * A failure in step 2 never deletes anything: stale rows are removed only after a complete,
  * successful read, so the site keeps showing the last good data during Google outages.
  *
- * @package SteadyCalendar
+ * @package CalmoraCalendar
  */
 
-namespace SteadyCalendar;
+namespace CalmoraCalendar;
 
 use WP_Error;
 
@@ -23,10 +23,10 @@ defined( 'ABSPATH' ) || exit;
 
 final class Sync {
 
-	public const CRON_HOOK     = 'steady_cal_sync';
-	public const CRON_SCHEDULE = 'steady_cal_quarter_hour';
-	private const STATE_OPTION = 'steady_calendar_sync';
-	private const LOCK_OPTION  = 'steady_calendar_sync_lock';
+	public const CRON_HOOK     = 'calmora_cal_sync';
+	public const CRON_SCHEDULE = 'calmora_cal_quarter_hour';
+	private const STATE_OPTION = 'calmora_calendar_sync';
+	private const LOCK_OPTION  = 'calmora_calendar_sync_lock';
 	private const LOCK_TTL     = 10 * MINUTE_IN_SECONDS;
 	private const FULL_EVERY   = 6 * HOUR_IN_SECONDS;
 	private const MAX_EVENTS   = 5000; // Per calendar per window; protects memory on huge calendars.
@@ -46,6 +46,11 @@ final class Sync {
 		add_action( self::CRON_HOOK, array( $this, 'run_from_cron' ) );
 
 		// Also (re)schedule on load: updating by zip upload does not fire the activation hook.
+		// Done on init because scheduling reads the translated schedule label.
+		add_action( 'init', array( $this, 'ensure_scheduled' ) );
+	}
+
+	public function ensure_scheduled(): void {
 		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
 			wp_schedule_event( time() + MINUTE_IN_SECONDS, self::CRON_SCHEDULE, self::CRON_HOOK );
 		}
@@ -58,7 +63,7 @@ final class Sync {
 	public static function add_schedule( $schedules ) {
 		$schedules[ self::CRON_SCHEDULE ] = array(
 			'interval' => 15 * MINUTE_IN_SECONDS,
-			'display'  => __( 'Every 15 minutes (Steady Calendar)', 'steady-calendar' ),
+			'display'  => __( 'Every 15 minutes (Calmora Calendar)', 'calmora-calendar' ),
 		);
 		return $schedules;
 	}
@@ -87,7 +92,7 @@ final class Sync {
 		 *
 		 * @param array $window { past_days: int, future_days: int }
 		 */
-		$window = (array) apply_filters( 'steady_calendar_sync_window', $window );
+		$window = (array) apply_filters( 'calmora_calendar_sync_window', $window );
 
 		$from = $now - max( 0, (int) $window['past_days'] ) * DAY_IN_SECONDS;
 		$to   = $now + max( 1, (int) $window['future_days'] ) * DAY_IN_SECONDS;
@@ -115,7 +120,7 @@ final class Sync {
 			return $result;
 		}
 		if ( ! $this->acquire_lock() ) {
-			$result['errors'][] = __( 'Another sync is already running. Try again in a minute.', 'steady-calendar' );
+			$result['errors'][] = __( 'Another sync is already running. Try again in a minute.', 'calmora-calendar' );
 			return $result;
 		}
 
@@ -164,7 +169,7 @@ final class Sync {
 		 *
 		 * @param array $result Result of the run.
 		 */
-		do_action( 'steady_calendar_after_sync', $result );
+		do_action( 'calmora_calendar_after_sync', $result );
 
 		return $result;
 	}
@@ -259,7 +264,7 @@ final class Sync {
 
 		$new_token = (string) ( $body['nextSyncToken'] ?? '' );
 		if ( '' === $new_token ) {
-			return new WP_Error( 'steady_cal_no_sync_token', __( 'Google did not return a sync token.', 'steady-calendar' ) );
+			return new WP_Error( 'calmora_cal_no_sync_token', __( 'Google did not return a sync token.', 'calmora-calendar' ) );
 		}
 
 		return array(
@@ -294,7 +299,7 @@ final class Sync {
 
 		$token = (string) ( $body['nextSyncToken'] ?? '' );
 		if ( '' === $token ) {
-			return new WP_Error( 'steady_cal_no_sync_token', __( 'Google did not return a sync token.', 'steady-calendar' ) );
+			return new WP_Error( 'calmora_cal_no_sync_token', __( 'Google did not return a sync token.', 'calmora-calendar' ) );
 		}
 		return $token;
 	}
@@ -344,7 +349,7 @@ final class Sync {
 		} while ( '' !== $next );
 
 		if ( ! $this->store->upsert( $rows ) ) {
-			return new WP_Error( 'steady_cal_db', __( 'Could not save events to the database.', 'steady-calendar' ) );
+			return new WP_Error( 'calmora_cal_db', __( 'Could not save events to the database.', 'calmora-calendar' ) );
 		}
 		// Only after a complete read: drop what Google no longer has.
 		$this->store->delete_stale( $calendar_id, $run_id );
@@ -360,7 +365,7 @@ final class Sync {
 	private function fail( array $entry, WP_Error $error ): array {
 		$status = $this->status_of( $error );
 		if ( 404 === $status ) {
-			$entry['error'] = __( 'Google says this calendar no longer exists or is no longer shared with this account. Click “Refresh calendar list”.', 'steady-calendar' );
+			$entry['error'] = __( 'Google says this calendar no longer exists or is no longer shared with this account. Click “Refresh calendar list”.', 'calmora-calendar' );
 		} else {
 			$entry['error'] = $error->get_error_message();
 		}

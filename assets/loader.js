@@ -1,5 +1,5 @@
 /**
- * Steady Calendar loader: the only script that ships with the page.
+ * Calmora Calendar loader: the only script that ships with the page.
  *
  * The calendar scripts (FullCalendar and the plugin's own code) are fetched only when a
  * calendar is close to scrolling into view, so a calendar far down a long page, or on a
@@ -9,7 +9,7 @@
 ( function () {
 	'use strict';
 
-	var conf = window.steadyCalendarLoader;
+	var conf = window.calmoraCalendarLoader;
 	if ( ! conf ) {
 		return;
 	}
@@ -39,7 +39,7 @@
 
 	function modeOf( node ) {
 		try {
-			return JSON.parse( node.getAttribute( 'data-steady-calendar' ) ).mode || 'calendar';
+			return JSON.parse( node.getAttribute( 'data-calmora-calendar' ) ).mode || 'calendar';
 		} catch ( e ) {
 			return 'calendar';
 		}
@@ -53,8 +53,8 @@
 		var scripts = ( modeOf( node ) === 'availability' ? [] : conf.fc ).concat( [ conf.app ] );
 		loadAll( scripts )
 			.then( function () {
-				if ( window.SteadyCalendar ) {
-					window.SteadyCalendar.init( node );
+				if ( window.CalmoraCalendar ) {
+					window.CalmoraCalendar.init( node );
 				}
 			} )
 			.catch( function () {
@@ -63,7 +63,7 @@
 	}
 
 	function boot() {
-		var nodes = document.querySelectorAll( '[data-steady-calendar]' );
+		var nodes = document.querySelectorAll( '[data-calmora-calendar]' );
 		if ( ! nodes.length ) {
 			return;
 		}

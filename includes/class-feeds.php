@@ -12,10 +12,10 @@
  * Feed links often contain a private token, so they are stored encrypted and never
  * appear on the site.
  *
- * @package SteadyCalendar
+ * @package CalmoraCalendar
  */
 
-namespace SteadyCalendar;
+namespace CalmoraCalendar;
 
 use WP_Error;
 
@@ -25,8 +25,8 @@ final class Feeds {
 
 	public const PREFIX         = 'ics:';
 	public const MAX_FEEDS      = 20;
-	private const STATE_OPTION  = 'steady_calendar_feeds_state';
-	private const LOCK_OPTION   = 'steady_calendar_feeds_lock';
+	private const STATE_OPTION  = 'calmora_calendar_feeds_state';
+	private const LOCK_OPTION   = 'calmora_calendar_feeds_lock';
 	private const LOCK_TTL      = 10 * MINUTE_IN_SECONDS;
 	private const FULL_EVERY    = 6 * HOUR_IN_SECONDS;
 	private const MAX_BYTES     = 8 * MB_IN_BYTES;
@@ -94,15 +94,15 @@ final class Feeds {
 	public function add( string $url, string $name ) {
 		$url = self::normalize_url( $url );
 		if ( '' === $url ) {
-			return new WP_Error( 'steady_cal_feed_url', __( 'This does not look like a calendar link. It should start with https:// or webcal:// — in Google Calendar, Outlook or Apple Calendar look for “iCal”, “ICS” or “Subscribe” / “Publish calendar”.', 'steady-calendar' ) );
+			return new WP_Error( 'calmora_cal_feed_url', __( 'This does not look like a calendar link. It should start with https:// or webcal:// — in Google Calendar, Outlook or Apple Calendar look for “iCal”, “ICS” or “Subscribe” / “Publish calendar”.', 'calmora-calendar' ) );
 		}
 		$feeds = (array) $this->settings->get( 'feeds' );
 		if ( count( $feeds ) >= self::MAX_FEEDS ) {
-			return new WP_Error( 'steady_cal_feed_limit', __( 'You have reached the maximum number of calendar links.', 'steady-calendar' ) );
+			return new WP_Error( 'calmora_cal_feed_limit', __( 'You have reached the maximum number of calendar links.', 'calmora-calendar' ) );
 		}
 		foreach ( $this->all() as $feed ) {
 			if ( $feed['url'] === $url ) {
-				return new WP_Error( 'steady_cal_feed_dupe', __( 'This calendar link has already been added.', 'steady-calendar' ) );
+				return new WP_Error( 'calmora_cal_feed_dupe', __( 'This calendar link has already been added.', 'calmora-calendar' ) );
 			}
 		}
 
@@ -111,7 +111,7 @@ final class Feeds {
 			return $download;
 		}
 		if ( 304 === $download['status'] ) {
-			return new WP_Error( 'steady_cal_feed_empty', __( 'The calendar link did not return any content.', 'steady-calendar' ) );
+			return new WP_Error( 'calmora_cal_feed_empty', __( 'The calendar link did not return any content.', 'calmora-calendar' ) );
 		}
 
 		$id = strtolower( wp_generate_password( 10, false, false ) );
@@ -200,7 +200,7 @@ final class Feeds {
 			return $result;
 		}
 		if ( ! $this->acquire_lock() ) {
-			$result['errors'][] = __( 'Another sync is already running. Try again in a minute.', 'steady-calendar' );
+			$result['errors'][] = __( 'Another sync is already running. Try again in a minute.', 'calmora-calendar' );
 			return $result;
 		}
 		$result['ran'] = true;
@@ -238,7 +238,7 @@ final class Feeds {
 		}
 
 		/** This action is documented in includes/class-sync.php */
-		do_action( 'steady_calendar_after_feeds_sync', $result );
+		do_action( 'calmora_calendar_after_feeds_sync', $result );
 		return $result;
 	}
 
@@ -300,7 +300,7 @@ final class Feeds {
 			$rows[] = self::row( $occ, $calendar_id, $run_id );
 		}
 		if ( ! $this->store->upsert( $rows ) ) {
-			return $this->fail( $entry, __( 'Could not save events to the database.', 'steady-calendar' ) );
+			return $this->fail( $entry, __( 'Could not save events to the database.', 'calmora-calendar' ) );
 		}
 		$this->store->delete_stale( $calendar_id, $run_id );
 
@@ -358,20 +358,20 @@ final class Feeds {
 				'redirection'         => 5,
 				'limit_response_size' => self::MAX_BYTES,
 				'headers'             => $headers + array( 'Accept' => 'text/calendar, text/plain;q=0.9, */*;q=0.5' ),
-				'user-agent'          => 'SteadyCalendar/' . STEADY_CAL_VERSION . '; ' . home_url( '/' ),
+				'user-agent'          => 'CalmoraCalendar/' . CALMORA_CAL_VERSION . '; ' . home_url( '/' ),
 			)
 		);
 		if ( is_wp_error( $response ) ) {
 			$message = $response->get_error_message();
 			if ( false !== stripos( $message, 'valid URL' ) ) {
-				$message = __( 'This address cannot be used: it must be a public web address (not a local or private network address).', 'steady-calendar' );
+				$message = __( 'This address cannot be used: it must be a public web address (not a local or private network address).', 'calmora-calendar' );
 			} elseif ( false !== stripos( $message, 'timed out' ) ) {
-				$message = __( 'The calendar server did not answer in time. It will be tried again automatically.', 'steady-calendar' );
+				$message = __( 'The calendar server did not answer in time. It will be tried again automatically.', 'calmora-calendar' );
 			} else {
 				/* translators: %s: technical error message. */
-				$message = sprintf( __( 'Could not download the calendar (%s). It will be tried again automatically.', 'steady-calendar' ), $message );
+				$message = sprintf( __( 'Could not download the calendar (%s). It will be tried again automatically.', 'calmora-calendar' ), $message );
 			}
-			return new WP_Error( 'steady_cal_feed_http', $message );
+			return new WP_Error( 'calmora_cal_feed_http', $message );
 		}
 
 		$status = (int) wp_remote_retrieve_response_code( $response );
@@ -384,19 +384,19 @@ final class Feeds {
 			);
 		}
 		if ( 401 === $status || 403 === $status ) {
-			return new WP_Error( 'steady_cal_feed_denied', __( 'The calendar server refused access. If this is a private (secret) link, it may have been reset — copy the current link from your calendar app and add it again.', 'steady-calendar' ) );
+			return new WP_Error( 'calmora_cal_feed_denied', __( 'The calendar server refused access. If this is a private (secret) link, it may have been reset — copy the current link from your calendar app and add it again.', 'calmora-calendar' ) );
 		}
 		if ( 404 === $status || 410 === $status ) {
-			return new WP_Error( 'steady_cal_feed_gone', __( 'The calendar was not found at this link. It may have been deleted, unpublished, or the link changed.', 'steady-calendar' ) );
+			return new WP_Error( 'calmora_cal_feed_gone', __( 'The calendar was not found at this link. It may have been deleted, unpublished, or the link changed.', 'calmora-calendar' ) );
 		}
 		if ( $status < 200 || $status >= 300 ) {
 			/* translators: %d: HTTP status code. */
-			return new WP_Error( 'steady_cal_feed_status', sprintf( __( 'The calendar server answered with an error (HTTP %d). It will be tried again automatically.', 'steady-calendar' ), $status ) );
+			return new WP_Error( 'calmora_cal_feed_status', sprintf( __( 'The calendar server answered with an error (HTTP %d). It will be tried again automatically.', 'calmora-calendar' ), $status ) );
 		}
 
 		$body = (string) wp_remote_retrieve_body( $response );
 		if ( ! Ics::looks_like_calendar( $body ) ) {
-			return new WP_Error( 'steady_cal_feed_format', __( 'This link opens a web page, not a calendar file. Use the link labelled “iCal”, “ICS” or “Subscribe”, not the address of the calendar’s web page.', 'steady-calendar' ) );
+			return new WP_Error( 'calmora_cal_feed_format', __( 'This link opens a web page, not a calendar file. Use the link labelled “iCal”, “ICS” or “Subscribe”, not the address of the calendar’s web page.', 'calmora-calendar' ) );
 		}
 		return array(
 			'status'        => $status,

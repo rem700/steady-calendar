@@ -6,10 +6,10 @@
  * keyed from the site's AUTH salts in wp-config.php. If those salts change,
  * stored secrets become unreadable and the plugin asks the admin to reconnect.
  *
- * @package SteadyCalendar
+ * @package CalmoraCalendar
  */
 
-namespace SteadyCalendar;
+namespace CalmoraCalendar;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ final class Crypto {
 
 	private static function key(): string {
 		return sodium_crypto_generichash(
-			wp_salt( 'auth' ) . '|steady-calendar',
+			wp_salt( 'auth' ) . '|calmora-calendar',
 			'',
 			SODIUM_CRYPTO_SECRETBOX_KEYBYTES
 		);
